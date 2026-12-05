@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ $compare := .OutputFormats.Get "compare" }}{{ if and $compare (eq .RelPermalink $compare.RelPermalink) }}（対訳）{{ else if eq .Section "original" }}（原文）{{ end }} · {{ site.Title }}{{ end }}</title>
   <link rel="stylesheet" href="{{ "style.css" | relURL }}">
 </head>
-<body>
+<body class="{{ block "body-class" . }}{{ end }}">
   <header class="site-header">
     <a class="site-name" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
     <p>dora.dev capabilities の非公式な日本語訳です。</p>

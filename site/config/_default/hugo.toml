@@ -1,6 +1,8 @@
 title = "DORA 日本語訳"
 locale = "ja"
 enableRobotsTXT = true
+# 原文と日本語が同じ alias を持つ。古いURLは日本語記事へ転送する。
+disableAliases = true
 
 disableKinds = ["taxonomy", "term", "RSS"]
 
@@ -14,6 +16,35 @@ disableKinds = ["taxonomy", "term", "RSS"]
       [markup.goldmark.renderHooks.image]
         useEmbedded = "never"
 
+[outputs]
+  page = ["html", "compare"]
+
+[outputFormats.compare]
+  mediaType = "text/html"
+  baseName = "index"
+  isHTML = true
+  path = "compare"
+  permalinkable = true
+  notAlternative = true
+
+# 原文は一覧に出さず、記事の「原文」ボタンから同じUIで読む。
+[[cascade]]
+  [cascade.build]
+    list = "never"
+    render = "never"
+  [cascade.target]
+    kind = "section"
+    path = "/original"
+[[cascade]]
+  outputs = ["html"]
+  [cascade.build]
+    list = "never"
+    render = "always"
+    publishResources = true
+  [cascade.target]
+    kind = "page"
+    path = "/original/**"
+
 [module]
   [module.hugoVersion]
     min = "0.171.0"
@@ -23,3 +54,6 @@ disableKinds = ["taxonomy", "term", "RSS"]
   [[module.mounts]]
     source = "../capabilities/ja"
     target = "content/capabilities"
+  [[module.mounts]]
+    source = "../capabilities/original"
+    target = "content/original"

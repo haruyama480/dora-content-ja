@@ -1,0 +1,22 @@
+{{- $page := .page -}}
+{{- $orig := .orig -}}
+{{- $side := .side -}}
+{{- $rows := .rows -}}
+{{- $source := $page -}}
+{{- if eq $side "en" }}{{ $source = $orig }}{{ end -}}
+<section class="block" data-key="lead">
+  {{- with $source.Params.headline }}<p class="headline">{{ . | $source.RenderString }}</p>{{ end -}}
+  {{- with $source.Params.summary }}<div class="summary">{{ . | $source.RenderString }}</div>{{ end -}}
+</section>
+{{- range $rows -}}
+  {{- $md := index . $side -}}
+  <section class="block" data-key="{{ .key }}">
+    {{- if $md -}}
+      {{ $source.RenderString $md }}
+    {{- else if eq $side "ja" -}}
+      <p class="missing">この節は未訳です。</p>
+    {{- else -}}
+      <p class="missing">原文にこの見出しはありません。</p>
+    {{- end -}}
+  </section>
+{{- end -}}

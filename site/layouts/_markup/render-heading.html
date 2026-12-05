@@ -1,0 +1,10 @@
+{{- $id := .Anchor -}}
+{{- if eq .Page.Section "original" -}}
+  {{- $id = printf "en-%s" $id -}}
+{{- else -}}
+  {{- $compare := .Page.OutputFormats.Get "compare" -}}
+  {{- if and $compare (eq .Page.RelPermalink $compare.RelPermalink) -}}
+    {{- $id = printf "ja-%s" $id -}}
+  {{- end -}}
+{{- end -}}
+<h{{ .Level }} id="{{ $id }}">{{ .Text | safeHTML }}</h{{ .Level }}>

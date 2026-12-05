@@ -1,0 +1,26 @@
+{{- $slug := path.Base (path.Dir .File.Path) -}}
+{{- $ja := site.GetPage (printf "/capabilities/%s" $slug) -}}
+{{- $orig := site.GetPage (printf "/original/%s" $slug) -}}
+{{- $jaURL := "" -}}
+{{- $compareURL := "" -}}
+{{- $origURL := "" -}}
+{{- with $ja -}}
+  {{- with .OutputFormats.Get "html" }}{{ $jaURL = .RelPermalink }}{{ end -}}
+  {{- with .OutputFormats.Get "compare" }}{{ $compareURL = .RelPermalink }}{{ end -}}
+{{- end -}}
+{{- with $orig -}}
+  {{- with .OutputFormats.Get "html" }}{{ $origURL = .RelPermalink }}{{ end -}}
+{{- end -}}
+{{- if or $jaURL $compareURL $origURL -}}
+<nav class="view-switch" aria-label="表示">
+  {{- with $jaURL -}}
+  <a href="{{ . }}"{{ if eq . $.RelPermalink }} aria-current="page"{{ end }}>日本語</a>
+  {{- end -}}
+  {{- with $compareURL -}}
+  <a href="{{ . }}"{{ if eq . $.RelPermalink }} aria-current="page"{{ end }}>原文と並べる</a>
+  {{- end -}}
+  {{- with $origURL -}}
+  <a href="{{ . }}"{{ if eq . $.RelPermalink }} aria-current="page"{{ end }}>原文</a>
+  {{- end -}}
+</nav>
+{{- end -}}

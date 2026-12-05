@@ -4,6 +4,7 @@
   {{- range $pages }}
   <li>
     <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with .OutputFormats.Get "compare" }} <a class="compare-link" href="{{ .RelPermalink }}">対訳</a>{{ end -}}
     {{- with .Params.category }}<span class="category">{{ . }}</span>{{ end -}}
     {{- if .Params.core }}<span class="category">core</span>{{ end -}}
     {{- with .Params.headline }}<p>{{ . }}</p>{{ end }}

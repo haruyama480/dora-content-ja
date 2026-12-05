@@ -1,0 +1,25 @@
+{{- /* 先頭の導入と、`## ` ごとの節を返す。h3 は節の中に残す。 */ -}}
+{{- $src := printf "\n%s" (. | strings.TrimSpace) -}}
+{{- $parts := split $src "\n## " -}}
+{{- $out := slice -}}
+{{- $seen := dict -}}
+{{- range $i, $part := $parts -}}
+  {{- if eq $i 0 -}}
+    {{- $body := $part | strings.TrimSpace -}}
+    {{- if ne $body "" -}}
+      {{- $out = $out | append (dict "key" "intro" "body" $body) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $heading := index (split $part "\n") 0 | strings.TrimSpace -}}
+    {{- $base := partial "section-key.html" $heading -}}
+    {{- $count := index $seen $base | default 0 -}}
+    {{- $key := $base -}}
+    {{- if gt $count 0 -}}
+      {{- $key = printf "%s~%d" $base (add $count 1) -}}
+    {{- end -}}
+    {{- $seen = merge $seen (dict $base (add $count 1)) -}}
+    {{- $body := printf "## %s" $part | strings.TrimSpace -}}
+    {{- $out = $out | append (dict "key" $key "body" $body) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

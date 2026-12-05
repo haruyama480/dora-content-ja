@@ -1,0 +1,7 @@
+{{- /* 対訳では出典の引用を外し、本文の先頭を原文と揃える。 */ -}}
+{{- $raw := . -}}
+{{- $trim := $raw | strings.TrimSpace -}}
+{{- if hasPrefix $trim "> **出典**" -}}
+  {{- $raw = $raw | replaceRE `(?s)\A\s*(?:>[^\n]*\n)+\s*` "" -}}
+{{- end -}}
+{{- return $raw -}}

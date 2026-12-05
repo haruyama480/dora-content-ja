@@ -1,0 +1,4 @@
+{{- $s := . | strings.TrimSpace | lower -}}
+{{- $s = $s | replaceRE `[?？]+$` "" | strings.TrimSpace -}}
+{{- $s = $s | replaceRE `\s+` " " -}}
+{{- return $s -}}

@@ -16,7 +16,9 @@ site/                     確認用サイト（Hugo。翻訳本文は置かな�
 
 ## 確認用サイト
 
-`site/` の Hugo が `capabilities/ja` をマウントして静的ファイルを出します。翻訳ファイルは `site/` に置きません。`main` への push で GitHub Pages に公開します。
+`site/` の Hugo が `capabilities/ja` と `capabilities/original` をマウントして静的ファイルを出します。翻訳ファイルは `site/` に置きません。`main` への push で GitHub Pages に公開します。
+
+記事ページの上で「日本語」「原文と並べる」「原文」を切り替えます。原文はこのリポジトリの英語コピーを同じUIで表示します。対訳は同じ見出しの節を左右に揃え、片方をスクロールするともう片方も追従します。
 
 https://haruyama480.github.io/dora-content-ja/
 
