@@ -1,0 +1,254 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"reflect"
+	"runtime"
+	"strings"
+	"testing"
+
+	"gopkg.in/yaml.v3"
+)
+
+func repoRoot(t *testing.T) string {
+	t.Helper()
+	_, file, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("caller")
+	}
+	return filepath.Dir(filepath.Dir(file))
+}
+
+func TestLoadAllOriginals(t *testing.T) {
+	root := repoRoot(t)
+	slugs, err := listSlugs(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(slugs) != 34 {
+		t.Fatalf("slugs = %d, want 34", len(slugs))
+	}
+	for _, slug := range slugs {
+		art, err := loadArticle(filepath.Join(root, "capabilities", "original"), slug)
+		if err != nil {
+			t.Errorf("%s: %v", slug, err)
+			continue
+		}
+		if artTitle(art.front) == "" {
+			t.Errorf("%s: title がない", slug)
+		}
+		if strings.Contains(art.body, "\n---\n") {
+			continue
+		}
+	}
+}
+
+func TestFrontMatterKeepsUntouchedFields(t *testing.T) {
+	root := repoRoot(t)
+	slugs, err := listSlugs(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, slug := range slugs {
+		art, err := loadArticle(filepath.Join(root, "capabilities", "original"), slug)
+		if err != nil {
+			t.Fatal(err)
+		}
+		headline := "訳した見出し: そのまま残すフィールドを壊さない"
+		summary := "訳した概要です。\n\n- 一つ目\n- 二つ目"
+		out, err := replaceTranslated(art.front, headline, summary)
+		if err != nil {
+			t.Errorf("%s: %v", slug, err)
+			continue
+		}
+		if err := sameExceptTranslation(art.front, out); err != nil {
+			t.Errorf("%s: %v\n%s", slug, err, out)
+		}
+		var meta struct {
+			Headline string `yaml:"headline"`
+			Summary  string `yaml:"summary"`
+		}
+		if err := yaml.Unmarshal(out, &meta); err != nil {
+			t.Errorf("%s: %v", slug, err)
+			continue
+		}
+		if meta.Headline != headline || meta.Summary != summary {
+			t.Errorf("%s: headline/summary が書き戻っていない\nheadline=%q\nsummary=%q", slug, meta.Headline, meta.Summary)
+		}
+	}
+}
+
+func sameExceptTranslation(before, after []byte) error {
+	var left, right map[string]any
+	if err := yaml.Unmarshal(before, &left); err != nil {
+		return err
+	}
+	if err := yaml.Unmarshal(after, &right); err != nil {
+		return err
+	}
+	if len(left) != len(right) {
+		return fmt.Errorf("keys が変わった: %v -> %v", mapKeys(left), mapKeys(right))
+	}
+	for key, value := range left {
+		if key == "headline" || key == "summary" {
+			continue
+		}
+		if !reflect.DeepEqual(value, right[key]) {
+			return fmt.Errorf("%s が変わった: %#v -> %#v", key, value, right[key])
+		}
+	}
+	return nil
+}
+
+func mapKeys(m map[string]any) []string {
+	keys := make([]string, 0, len(m))
+	for key := range m {
+		keys = append(keys, key)
+	}
+	return keys
+}
+
+func TestParseTranslation(t *testing.T) {
+	raw := "```markdown\n説明は捨てる\n<<<HEADLINE>>>\nバージョン管理は\n再現性を保証する\n<<<SUMMARY>>>\n|\n概要です。\n\n- 項目\n<<<BODY>>>\n---\ntitle: \"残してはいけない\"\n---\n> **出典**: 捨てる。\n> 原文は捨てる。\n\n本文です。\n```"
+	headline, summary, body, err := parseTranslation(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if headline != "バージョン管理は 再現性を保証する" {
+		t.Fatalf("headline = %q", headline)
+	}
+	if summary != "概要です。\n\n- 項目" {
+		t.Fatalf("summary = %q", summary)
+	}
+	if body != "本文です。" {
+		t.Fatalf("body = %q", body)
+	}
+}
+
+func TestCheckTranslation(t *testing.T) {
+	src := article{
+		slug:     "version-control",
+		headline: "Version control ensures reproducibility.",
+		summary:  "Use [Git](https://git-scm.com) for `main`.",
+		body: strings.Join([]string{
+			"See [continuous integration](/capabilities/continuous-integration) and the [delivery process](/capabilities/deployment-automation).",
+			"",
+			"## How to implement",
+			"",
+			"- Keep the history",
+			"",
+			"![Diagram of the J curve of typical transformations, from the",
+			"2018 State of DevOps Report.](./continuous-delivery-2.png)",
+			"",
+			"<table><tr><td>One</td></tr></table>",
+		}, "\n"),
+	}
+	titles := map[string]string{
+		"continuous-integration": "Continuous integration",
+		"deployment-automation":  "Deployment automation",
+	}
+	goodBody := strings.Join([]string{
+		"[Continuous integration](/capabilities/continuous-integration) と [デリバリープロセス](/capabilities/deployment-automation) を見ます。",
+		"",
+		"## 導入する方法",
+		"",
+		"- 履歴を残します",
+		"",
+		"![Jカーブの図](./continuous-delivery-2.png)",
+		"",
+		"<table><tr><td>一つ</td></tr></table>",
+	}, "\n")
+	problems := checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", goodBody, titles)
+	if len(problems) > 0 {
+		t.Fatalf("正しい訳が落ちた: %s", strings.Join(problems, "; "))
+	}
+
+	badTitle := strings.Replace(goodBody, "[Continuous integration](/capabilities/continuous-integration)", "[継続的インテグレーション](/capabilities/continuous-integration)", 1)
+	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", badTitle, titles)
+	if !hasProblem(problems, "title") {
+		t.Fatalf("title の改変を見落とした: %v", problems)
+	}
+
+	badLink := strings.Replace(goodBody, "./continuous-delivery-2.png", "./missing.png", 1)
+	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", badLink, titles)
+	if !hasProblem(problems, "画像パス") {
+		t.Fatalf("画像パスの改変を見落とした: %v", problems)
+	}
+
+}
+
+func TestEnglishWarning(t *testing.T) {
+	left := englishLeftovers("_Excerpted from [2022 State of DevOps Report](https://example.com) by [Michelle Irvine](/a) and [Derek DeBellis](/b)_.")
+	if len(left) == 0 {
+		t.Fatal("残った英文を見落とした")
+	}
+	kept := englishLeftovers("DORAの報告書 [Documentation is like sunshine](https://example.com) からの抜粋です。")
+	if len(kept) != 0 {
+		t.Fatalf("題名を残した文を落とした: %v", kept)
+	}
+}
+
+func TestUnescapeModelNewlines(t *testing.T) {
+	raw := "<<<HEADLINE>>>\n見出しです\n<<<SUMMARY>>>\n一行です。\\n\\n- 項目です  \n<<<BODY>>>\n本文です。\n"
+	_, summary, _, err := parseTranslation(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if summary != "一行です。\n\n- 項目です" {
+		t.Fatalf("summary = %q", summary)
+	}
+	front, err := replaceTranslated([]byte("title: T\nheadline: old\nsummary: old\n"), "見出しです", summary)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(front), "summary: |") {
+		t.Fatalf("summary がリテラルブロックになっていない:\n%s", front)
+	}
+}
+
+func hasProblem(problems []string, part string) bool {
+	for _, problem := range problems {
+		if strings.Contains(problem, part) {
+			return true
+		}
+	}
+	return false
+}
+
+func TestAssembleAttribution(t *testing.T) {
+	front := []byte("title: \"Version control\"\nslug: version-control\nheadline: \"old\"\nsummary: \"old\"\n")
+	out, err := replaceTranslated(front, "バージョン管理です", "概要です。")
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := assemble(out, "version-control", "本文です。")
+	want := attribution("version-control")
+	if !strings.Contains(doc, want) {
+		t.Fatalf("出典がない:\n%s", doc)
+	}
+	if strings.Count(doc, "\n---\n") != 1 {
+		t.Fatalf("front matter の区切りが崩れた:\n%s", doc)
+	}
+	if _, err := os.Stat(filepath.Join(repoRoot(t), "TRANSLATION_POLICY.md")); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestSystemPromptIncludesPolicy(t *testing.T) {
+	root := repoRoot(t)
+	policy, glossary, titles, err := loadCorpus(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	system := systemPrompt(policy, glossary, titles)
+	for _, needle := range []string{"してください", "継続的デリバリー", "What's next", "Version control", "<<<BODY>>>"} {
+		if !strings.Contains(system, needle) {
+			t.Errorf("system prompt に %q がない", needle)
+		}
+	}
+	if !strings.Contains(userPrompt(article{slug: "well-being", headline: "H", summary: "S", body: "B"}, []string{"リンク先が欠けている"}), "リンク先が欠けている") {
+		t.Fatal("やり直し理由がプロンプトに入っていない")
+	}
+}
