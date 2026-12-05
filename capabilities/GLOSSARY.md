@@ -33,3 +33,10 @@
 | supply chain security | サプライチェーンセキュリティ | |
 | site reliability engineering | サイト信頼性エンジニアリング | 略称は SRE |
 | user-centric | 利用者中心 | |
+| job satisfaction | 職務満足 | |
+| software delivery performance | ソフトウェアデリバリーのパフォーマンス | |
+| What's next | 次にすること | 見出し。記事ごとに変えない |
+| How to implement | 導入する方法 | 実践を入れること。ソフトウェアの実装ではない |
+| Ways to improve | 改善する方法 | |
+| Ways to measure | 測定する方法 | |
+| Common pitfalls | よくある落とし穴 | |

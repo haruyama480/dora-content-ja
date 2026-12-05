@@ -11,7 +11,12 @@ capabilities/ja/<slug>/index.md
 
 - ディレクトリ名とファイル名は原文の slug のままにする。
 - `original/` は公式リポジトリの英語 Markdown。`ja/` はそれに対応する日本語訳。
-- 各日本語ファイルの先頭に、出典（[dora.dev](https://dora.dev) の該当ページ）、原文パス、CC-BY-4.0 を書く。
+- 各日本語ファイルの本文の直前に、出典を次の引用だけで書く。対訳ビューは `> **出典**` で始まる引用だけを取り除く。
+
+  ```markdown
+  > **出典**: この記事は [DORA](https://dora.dev/capabilities/<slug>/) のコンテンツを基にしています。
+  > 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/<slug>/index.md` です（CC-BY-4.0）。
+  ```
 - 図は原文のファイルを、参照している記事と同じディレクトリに置く。図の中の英語は訳さない。
 - 確認用サイトは `site/` に置く。ビルド時に `capabilities/ja` と `capabilities/original` をマウントする。原文は一覧には出さず、各記事の「原文」から同じUIで表示する。翻訳ファイルは `site/` に移さない。
 
@@ -23,9 +28,34 @@ capabilities/ja/<slug>/index.md
 - 訳す対象は `headline`、`summary`、見出し、本文、表のセル、画像の alt とする。`title`、`slug`、日付、`draft`、`core`、`category`、URL、パスは訳さない。
 - 見出しの階層、順序、個数は原文と揃える。リスト、リンク先、画像パスも変えない。ケイパビリティへのリンクの表示文字は、英語の `title` のままにする。
 - 英語のまま残すのは、次のものだけである。人名、製品名、ツール名、コマンド、識別子。公式の日本語名がない書籍・コース・記事のタイトル。用語集で「英語のまま」とした語。図の中の文字。
-- それ以外の専門語は [capabilities/GLOSSARY.md](capabilities/GLOSSARY.md) の日本語を使う。表にない語は、記事を書く前に表へ足す。記事ごとに別の訳語を作らない。初出で照合が必要なときだけ、括弧で英語を一度添える。
+- それ以外の専門語は [capabilities/GLOSSARY.md](capabilities/GLOSSARY.md) の日本語を使う。表にない語は、記事を書く前に表へ足す。記事ごとに別の訳語を作らない。
 - 原文にない説明、訳注、未訳である旨を本文に書かない。出典の引用は、各日本語ファイルの先頭に置く。
 - 対訳ビューは `##` の節を左右で対応させる。見出しの文字列が同じ節は、途中の節が無くてもその見出し同士を結ぶ。文字列が違うときは、出現順で結ぶ。原文にない見出しは足さない。
+- 手順の箇条書きは「する」形にする。「してください」を重ねない。箇条書きの末尾を「である」にしない。
+- 訳した語に英語を添えない。添えるのは、日本語だけでは元の用語が特定できない名前の初出だけである。
+
+## 訳例
+
+条文だけでは、慣用句の直訳と出典の形がずれた。左は避け、右のように書く。
+
+| 避けたい訳 | より良い訳 |
+| --- | --- |
+| `advocate for the budget` を「その予算を主張してください」 | その予算を社内で通るよう働きかける |
+| `Make it safe to fail` を「失敗しても安全な状態にしてください」 | 失敗しても責められないようにする |
+| `a good bet` を「良い賭けです」 | 見合う投資です |
+| `a regular cadence` を「一定の周期で設ける」 | 定期的に設ける |
+| `undertaken only grudgingly` を「しぶしぶ引き受けるだけの必要な負担」 | 仕方なく引き受ける負担 |
+| 「非難のないポストモーテム（blameless post-mortem）」 | 非難のないポストモーテム |
+| `出典: ... 原文パス: capabilities/original/...` | 上の `> **出典**` の引用。原文パスは `hugo/content/capabilities/<slug>/index.md` |
+| `[継続的インテグレーション](/capabilities/continuous-integration)` | `[Continuous integration](/capabilities/continuous-integration)`。表示がケイパビリティの title そのものなら英語のまま |
+| `[delivery process](/capabilities/deployment-automation)` を title の `Deployment automation` に替える | 表示の語は「デリバリープロセス」と訳す。リンク先の title には取り替えない |
+| `empowered` を「権限を与えられている」 | スキルと判断を発揮できる |
+| `bring the best of themselves` を「自分の最良のものを持ち込む」 | いちばん良いところを仕事に出す |
+| `proxy` を「代理する」 | 代わりの指標で表す |
+| `our research program` を「私たちの研究プログラム」 | DORAの研究プログラム |
+| `How to implement` を「実装する方法」 | 「導入する方法」。ソフトウェアを実装する意味ではない |
+
+比喩や口語は、英単語に対応する日本語を当てず、その文が述べている判断を書く。
 
 ## この版の範囲
 
