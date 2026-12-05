@@ -1,0 +1,48 @@
+{{- /*
+  左右の ## 節を対応させる。
+  見出しキーが同じ節は、途中が欠けていてもその同士を結ぶ。
+  どちらにも同じキーが残っていないときは、訳した見出しとして出現順で結ぶ。
+*/ -}}
+{{- $en := .en -}}
+{{- $ja := .ja -}}
+{{- $rows := slice -}}
+{{- range seq 40 -}}
+  {{- if and (gt (len $en) 0) (gt (len $ja) 0) -}}
+    {{- $en0 := index $en 0 -}}
+    {{- $ja0 := index $ja 0 -}}
+    {{- $enRest := after 1 $en -}}
+    {{- $jaRest := after 1 $ja -}}
+    {{- if eq $en0.key $ja0.key -}}
+      {{- $rows = $rows | append (dict "key" $en0.key "en" $en0.body "ja" $ja0.body) -}}
+      {{- $en = $enRest -}}
+      {{- $ja = $jaRest -}}
+    {{- else -}}
+      {{- $jaInLaterEn := false -}}
+      {{- range $enRest -}}
+        {{- if eq .key $ja0.key }}{{- $jaInLaterEn = true -}}{{- end -}}
+      {{- end -}}
+      {{- $enInLaterJa := false -}}
+      {{- range $jaRest -}}
+        {{- if eq .key $en0.key }}{{- $enInLaterJa = true -}}{{- end -}}
+      {{- end -}}
+      {{- if $jaInLaterEn -}}
+        {{- $rows = $rows | append (dict "key" $en0.key "en" $en0.body "ja" "") -}}
+        {{- $en = $enRest -}}
+      {{- else if $enInLaterJa -}}
+        {{- $rows = $rows | append (dict "key" $ja0.key "en" "" "ja" $ja0.body) -}}
+        {{- $ja = $jaRest -}}
+      {{- else -}}
+        {{- $rows = $rows | append (dict "key" $en0.key "en" $en0.body "ja" $ja0.body) -}}
+        {{- $en = $enRest -}}
+        {{- $ja = $jaRest -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $en -}}
+  {{- $rows = $rows | append (dict "key" .key "en" .body "ja" "") -}}
+{{- end -}}
+{{- range $ja -}}
+  {{- $rows = $rows | append (dict "key" .key "en" "" "ja" .body) -}}
+{{- end -}}
+{{- return $rows -}}

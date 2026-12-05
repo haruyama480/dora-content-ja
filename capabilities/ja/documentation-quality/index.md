@@ -5,56 +5,60 @@ category: climate for learning
 draft: false
 slug: documentation-quality
 core: true
-headline: "Software development process全体を通じてteamsをempowerするために、正確でよく整理され、user-centricなinternal documentationを維持する。"
+headline: "ソフトウェア開発プロセスの全体を通じてチームを支えられるよう、正確で整理され、利用者中心の社内ドキュメントを維持する。"
 summary: |
-    Documentation qualityはtechnical capabilitiesと相互作用してorganizational performanceを改善する。この相互作用は、software teamsがorganizationのoverarching goalsを達成するためにdeliverできるimpactを劇的に増幅する。Documentation qualityに寄与するpracticesには以下が含まれる：
+    ドキュメント品質は技術的な能力と相互作用し、組織のパフォーマンスを高めます。この相互作用は、ソフトウェアチームが組織の上位目標に対して出せる成果を大きく増幅します。ドキュメント品質を高めるプラクティスには、次のものがあります。
 
-    - Productsとservicesのcritical use casesをdocumentすること。
-    - 既存のdocumentationを更新および編集するためのclear guidelinesを作成すること。
-    - Ownersを定義すること。
-    - Software development processの一部としてdocumentationを含めること。
-    - Performance reviewsとpromotionsの際にdocumentation workを認識すること。
+    - プロダクトとサービスの重要なユースケースを文書化する。
+    - 既存のドキュメントを更新・編集するときの明確な指針を作る。
+    - オーナーを決める。
+    - ドキュメント作成をソフトウェア開発プロセスに組み込む。
+    - 人事評価や昇進で、ドキュメントの仕事を実績として認める。
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/documentation-quality/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/documentation-quality/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/documentation-quality/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/documentation-quality/index.md` です（CC-BY-4.0）。
 
-Internal documentationはsoftware developmentのfundamentalな部分です。DORAによる分析は、documentation qualityとorganizational performance（organizationがperformanceとprofitability goalsを満たす能力）の間にclearなlinkがあることを発見しました。Documentationはhighly technicalなworkであり、私たちのfindingsはこのworkがどれだけpay offするかを示しています。
+社内ドキュメントは、ソフトウェア開発の基本的な一部です。DORAの分析では、ドキュメント品質と組織のパフォーマンス（組織が業績と収益の目標を達成する力）との間に、明確な関係があることが分かっています。ドキュメント作成は高度に技術的な仕事であり、調査結果は、この仕事がどれほど大きな成果につながるかを示しています。
 
-## Measuring documentation quality
-私たちのresearchでは、clarity、findability、reliabilityなどのdocumentation attributesをassessする8つのmetricsのsetを使用しました。これらのattributesをassessするために使用したstatementsについては、[2022のquestions](/research/2022/questions/)を確認できます。
+## ドキュメント品質の測り方
 
-## The impact of documentation
-2021のresearchと同様に、documentation qualityが私たちがstudyしたすべてのtechnical practiceのimplementationを推進することを見ています。[2022のmodel](/research/2022/structural-equation-model/)は、これらのtechnical capabilitiesを支えるdocumentationを示しています。
+調査では、分かりやすさ、見つけやすさ、信頼性のように、ドキュメントの特性を評価する8つの指標を使いました。これらの特性を評価するのに使った文面は、[2022年の設問](/research/2022/questions/)で確認できます。
 
-しかし、よりexcitingなのは、documentation qualityがこれらのcapabilitiesと相互作用してorganizational performanceにimpactを与える方法です。
+## ドキュメントが与える影響
 
-このinteractionとimpactは、2022にstudyしたすべてのtechnical capabilityに適用されます。以下のtableで、さまざまなtechnical capabilitiesがimplementedされたときのorganizational performanceへのliftを確認してください。Liftは、above-averageのdocumentation qualityを持つteamsでsignificantlyに増幅されます。
+2021年の調査と同様に、ドキュメント品質は、調査した技術的プラクティスの実装をどれも後押ししていることが分かります。[2022年のモデル](/research/2022/structural-equation-model/)は、ドキュメントがこれらの技術的な能力を下支えしていることを示しています。
 
-**Technical capabilitiesがimplementedされたときのorganizational performanceへのLift:**
+しかし、それ以上に興味深いのは、ドキュメント品質がこれらの能力と相互作用して、組織のパフォーマンスにどう影響するかです。
 
-| Technical Capability               | Teams with below-average documentation quality | Teams with above-average documentation quality |
+この相互作用と影響は、2022年に調査した技術的な能力のすべてに当てはまります。下の表は、それぞれの技術的な能力を実装したときに、組織のパフォーマンスがどれだけ伸びるかを示しています。ドキュメント品質が平均を上回るチームでは、この伸びが大幅に増えます。
+
+**技術的な能力を実装したときの、組織のパフォーマンスの伸び:**
+
+| 技術的な能力 | ドキュメント品質が平均を下回るチーム | ドキュメント品質が平均を上回るチーム |
 |------------------------------------|:----------------------------------------------:|:----------------------------------------------:|
-| Continuous delivery                | 63%                                            | 656%                                           |
-| Continuous integration             | 34%                                            | 750%                                           |
-| Loosely coupled teams              | 46%                                            | 313%                                           |
-| Site Reliability Engineering (SRE) | 79%                                            | 343%                                           |
-| Supply chain security              | 37%                                            | 451%                                           |
-| Trunk-based development            | 36%                                            | 1525%                                          |
-| Version Control                    | 27%                                            | 278%                                           |
+| 継続的デリバリー（Continuous delivery） | 63% | 656% |
+| 継続的インテグレーション（Continuous integration） | 34% | 750% |
+| 疎結合なチーム（Loosely coupled teams） | 46% | 313% |
+| サイト信頼性エンジニアリング（SRE） | 79% | 343% |
+| サプライチェーンセキュリティ（Supply chain security） | 37% | 451% |
+| トランクベース開発（Trunk-based development） | 36% | 1525% |
+| バージョン管理（Version Control） | 27% | 278% |
 
-## Creating quality documentation
-Documentationはactivelyに作成および維持される必要があり、これにはworkが必要です。
+## 質の高いドキュメントを作る
 
-私たちのresearchからのguidanceについては、documentation qualityを改善するためにimplementできるpracticesについて[2021 State of DevOps Report](/research/2021/dora-report/)を確認できます。
+ドキュメントは、意識して作り、その後も維持する必要があります。それには手間がかかります。
 
-このresearchはindividual resourcesをinvestigateしていませんが、usefulなdocumentationを作成するのに役立つものがたくさんあります。自分のorganizationでは、documentation guidelinesとtrainingがあるかもしれません。Technical writersや他のdocumentation championsと作業することもあるかもしれません。ここGoogleでは、私たちのdocumentation resourcesには以下が含まれます：
+調査に基づく指針は、[2021 State of DevOps Report](/research/2021/dora-report/)にあります。ドキュメント品質を高めるために導入できるプラクティスを確認できます。
 
-- Software engineersのための[Technical Writing Courses](https://developers.google.com/tech-writing)
+この調査では、特定の資料までは検討していません。役立つドキュメントを作るための資料は、ほかにも多くあります。自組織に、ドキュメントの指針や研修がある場合もあります。テクニカルライターや、ドキュメントの推進役と一緒に進められる場合もあります。Googleでは、ドキュメントに関する資料として次のものが含まれます。
+
+- ソフトウェアエンジニア向けの [Technical Writing Courses](https://developers.google.com/tech-writing)
 
 - [The Google developer documentation style guide](https://developers.google.com/style)
 
-- [Software Engineering at Google](https://www.oreilly.com/library/view/software-engineering-at/9781492082781/)のdocumentation chapter
+- [Software Engineering at Google](https://www.oreilly.com/library/view/software-engineering-at/9781492082781/) の、ドキュメントに関する章
 
-Plentyのquality documentationがあるenvironmentで作業できる幸運がある場合、それはあなたまたはorganizationの人々がそのcontentを作成しているからです。しかし、organizationがpoor qualityのdocumentationを持っている場合、good newsがあります。上記にlinkされたpracticesをimplementすることで、documentation qualityを改善し、それをshineさせることができます。
+質の高いドキュメントが豊富な環境で働けているなら、それは、あなたか組織の誰かがその内容を作っているからです。ドキュメントの質が低い組織にも、よい知らせがあります。上に挙げたプラクティスを導入すれば、ドキュメント品質を高め、その力を引き出せます。
+
+_抜粋元: [Michelle Irvine](/research/team/#michelle-irvine)、[Derek DeBellis](/research/team/#derek-debellis) による [2022 State of DevOps Report data deep dive: Documentation is like sunshine](https://cloud.google.com/blog/products/devops-sre/deep-dive-into-2022-state-of-devops-report-on-documentation)。_

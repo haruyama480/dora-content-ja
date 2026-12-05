@@ -1,33 +1,23 @@
-# DORA Capabilities 用語集（ドラフト）
+# DORA Capabilities 用語集
 
-専門用語は原文のまま残し、後で対応表で一括変換するためのスターターです。
+本文の専門語はこの表の日本語に揃える。表にない専門語は、記事へ書く前に行を足す。記事ごとに別の訳語を作らない。
 
-| 英語 | 提案する日本語（後で調整） | 備考 |
-|------|-----------------------------|------|
-| continuous delivery | 継続的デリバリー | 一般的に使われる |
+「本文で使う日本語」が「英語のまま」の語だけ、英語で残す。固有名詞、識別子、公式の日本語名がない書籍・コース・記事のタイトルは、この表に無くても英語のままにする。
+
+| 英語 | 本文で使う日本語 | 備考 |
+|------|------------------|------|
+| continuous delivery | 継続的デリバリー | |
 | continuous deployment | 継続的デプロイ | |
 | continuous integration | 継続的インテグレーション | CI |
 | trunk-based development | トランクベース開発 | |
-| version control | バージョン管理 | |
-| four key metrics | 4つの主要指標 | Four Keys |
-| software delivery performance | ソフトウェアデリバリーパフォーマンス | |
-| deployment pain | デプロイメントペイン | |
-| rework | リワーク | |
-| burnout | バーンアウト | |
+| burnout | 燃え尽き症候群 | |
 | psychological safety | 心理的安全性 | |
-| loosely coupled teams | 疎結合なチーム | |
+| loosely coupled | 疎結合な | |
 | feature branches | フィーチャーブランチ | |
-| main / mainline / trunk | main / mainline / trunk | |
-| code lock / code freeze | code lock / code freeze | |
-| small batches | スモールバッチ | |
-| test automation | テスト自動化 | |
-| deployment automation | デプロイ自動化 | |
-| pervasive security | パーベイシブセキュリティ | |
+| main / mainline / trunk | 英語のまま | main、mainline、trunk |
+| pervasive security | 開発プロセス全体へのセキュリティの組み込み | 設計とテストへセキュリティを組み込むこと |
 | transformational leadership | 変革的リーダーシップ | |
 | generative organizational culture | 生成的組織文化 | |
-| job satisfaction | ジョブサティスファクション | |
-| high performers / elite | ハイパフォーマー / エリート | |
-| low performers | ローパフォーマー | |
 | reliability | 信頼性 | |
 | availability | 可用性 | |
 | lead time | リードタイム | |
@@ -35,5 +25,11 @@
 | time to restore | 復旧時間 | |
 | value stream mapping | バリューストリームマッピング | VSM |
 | J curve | Jカーブ | |
-
-※ ユーザーが後で対応表を作って一括変換する想定です。
+| documentation quality | ドキュメント品質 | |
+| organizational performance | 組織のパフォーマンス | |
+| technical capability | 技術的な能力 | DORAの capability |
+| technical practice | 技術的プラクティス | practice。capability とは分ける |
+| version control | バージョン管理 | |
+| supply chain security | サプライチェーンセキュリティ | |
+| site reliability engineering | サイト信頼性エンジニアリング | 略称は SRE |
+| user-centric | 利用者中心 | |

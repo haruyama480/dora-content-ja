@@ -3,42 +3,30 @@
 {{- $enSections := partial "md-sections.html" $orig.RawContent -}}
 {{- $jaRaw := partial "strip-attribution.html" $page.RawContent -}}
 {{- $jaSections := partial "md-sections.html" $jaRaw -}}
-{{- $jaByKey := dict -}}
-{{- range $jaSections -}}
-  {{- $jaByKey = merge $jaByKey (dict .key .) -}}
-{{- end -}}
-{{- $rows := slice -}}
-{{- $used := dict -}}
 {{- $enIntro := "" -}}
 {{- $jaIntro := "" -}}
-{{- $enRest := slice -}}
+{{- $enBody := slice -}}
+{{- $jaBody := slice -}}
 {{- range $enSections -}}
   {{- if eq .key "intro" -}}
     {{- $enIntro = .body -}}
   {{- else -}}
-    {{- $enRest = $enRest | append . -}}
+    {{- $enBody = $enBody | append . -}}
   {{- end -}}
 {{- end -}}
 {{- range $jaSections -}}
   {{- if eq .key "intro" -}}
     {{- $jaIntro = .body -}}
+  {{- else -}}
+    {{- $jaBody = $jaBody | append . -}}
   {{- end -}}
 {{- end -}}
+{{- $rows := slice -}}
 {{- if or $enIntro $jaIntro -}}
   {{- $rows = $rows | append (dict "key" "intro" "en" $enIntro "ja" $jaIntro) -}}
-  {{- $used = merge $used (dict "intro" true) -}}
 {{- end -}}
-{{- range $enRest -}}
-  {{- $jaBody := "" -}}
-  {{- with index $jaByKey .key -}}
-    {{- $jaBody = .body -}}
-  {{- end -}}
-  {{- $rows = $rows | append (dict "key" .key "en" .body "ja" $jaBody) -}}
-  {{- $used = merge $used (dict .key true) -}}
-{{- end -}}
-{{- range $jaSections -}}
-  {{- if not (index $used .key) -}}
-    {{- $rows = $rows | append (dict "key" .key "en" "" "ja" .body) -}}
-  {{- end -}}
+{{- $aligned := partial "align-sections.html" (dict "en" $enBody "ja" $jaBody) -}}
+{{- range $aligned -}}
+  {{- $rows = $rows | append . -}}
 {{- end -}}
 {{- return $rows -}}

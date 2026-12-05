@@ -37,8 +37,3 @@ Teamsがworkにqualityをbuildしているかどうかの1つのmeasureは、彼
 [Continuous delivery](/capabilities/continuous-delivery)はstatistically significantな方法でunplanned workとreworkのlower levelsを予測し、continuous deliveryの背後にあるtechnical practicesをimplementすることがhigher qualityを推進することを示しています。
 
 [2018 Accelerate State of DevOps survey](/research/2018/dora-report/2018-dora-accelerate-state-of-devops-report.pdf)では、respondentsにtimeをどのようにspendするかを尋ね、board全体でelite performersがdaysからmost value-add timeを得ており、すべてのgroupsの中でnon-value-add workをdoingすることにleast amount of timeをspendしていることを発見しました。続いてhigh performersとmedium performersです。Low performersはvalue-add vs. non-value-add timeの点ですべてのdimensionsでworstをdoingしています。
-
-## What's next
-
-- 他のarticlesとresourcesへのlinksについては、関連するcapabilitiesを参照してください。
-- 私たちのDevOps [research program](/)を探索してください。

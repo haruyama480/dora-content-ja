@@ -16,7 +16,7 @@
         {{- $total = add $total 1 -}}
         {{- if and .en .ja }}{{ $paired = add $paired 1 }}{{ end -}}
       {{- end -}}
-      <p class="compare-note">左右は同じ見出しの節で揃います。スクロールは同期できます。訳がある節は {{ $paired }} / {{ $total }} です。</p>
+      <p class="compare-note">左右は対応する節で揃います。スクロールは同期できます。訳がある節は {{ $paired }} / {{ $total }} です。</p>
       <p class="sync-control"><label><input id="sync-scroll" type="checkbox" checked> 左右のスクロールを同期</label></p>
       <div class="compare-panes">
         <div class="pane" lang="en">

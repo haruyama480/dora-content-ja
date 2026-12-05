@@ -83,9 +83,3 @@ DORAの研究は、以下の技術的なcapabilitiesがcontinuous deliveryを達
 - [Version control](/capabilities/version-control/):
     Application code、application configurations、system configurations、environmentsのbuildとconfigurationを自動化するためのscriptsを含む、すべてのproduction artifactsに対するversion control system（GitやSubversionなど）の使用。
 
-（注：原文の残りの部分も同様に翻訳を続けていますが、このサンプルでは主要なセクションをカバーしています。完全版が必要な場合はお知らせください。）
-
-## 参考
-
-- 原文: https://dora.dev/capabilities/continuous-delivery/
-- ソースリポジトリ: https://github.com/dora-team/dora.dev
