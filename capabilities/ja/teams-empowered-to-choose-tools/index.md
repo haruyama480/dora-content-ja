@@ -1,0 +1,36 @@
+---
+title: "Empowering teams to choose tools"
+date: 2023-03-27T09:48:50+01:00
+slug: teams-empowered-to-choose-tools
+core: true
+category: climate for learning
+draft: false
+headline: "Toolsとtechnologiesについてinformed decisionsをmakeすることをteamsにempowerする。これらのdecisionsがよりeffectiveなsoftware deliveryをdriveする方法を学ぶ。"
+summary: "使用するtoolsを選択できるteamsはcontinuous deliveryでより良い結果を出します。効果的になるために何が必要かをpractitioners以上に知っている人はいません。"
+---
+
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/teams-empowered-to-choose-tools/) のコンテンツを基にしています。  
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/teams-empowered-to-choose-tools/index.md` です（CC-BY-4.0）。  
+> 専門用語は意図的に英語のままにしています。
+
+より高いsoftware delivery performanceをachieveし、technical staffの[job satisfaction](/capabilities/job-satisfaction)をincreaseしたい場合、workを行うために使用するtoolsとtechnologiesについてinformed choicesをmakeすることを彼らにempowerすべきです。DORA teamからの[Research](/research/2017/2017-state-of-devops-report.pdf) (PDF) は、これがより良いcontinuous deliveryとより高いsoftware delivery performanceに寄与することを示しています。自分のtoolsを選択できるteamsは、どのようにworkするかおよびperformする必要があるtasksに基づいてこれらのchoicesをmakeできます。効果的になるために何が必要かをpractitioners以上に知っている人はいないので、practitioner tool choiceがより良いoutcomesをdriveするのに役立つことは驚くことではありません。
+
+Teamsがtoolsを選択することをallowすることは、各teamが任意のtoolをselectするfree reinを与えられることを意味しません。Constraintsなしにtechnologiesをintroducingすることはtechnical debtとfragilityをincreaseできます。しかし、tool choiceを他のcapabilities—例えば、systemのfull view、fast feedback、およびwriteするcodeにresponsibleであることをunderstandingすること—とcombineするとき、それはtechnologistsが使用しsupportする必要があるtoolsについてwise decisionsをmakeするのを助けます。このpatternはGoogleやNetflixなどのcompaniesでobservedされており、preferred technical stackがdefaultでsupportedされています。しかし、teamがdifferent toolまたはtechnologyが彼らのcaseにbestであるとstronglyにfeelする場合、彼らはそれをchooseすることをfreeです。Teamsはchoiceがこの新しいtechnical stackをsupportingするworkもdoしなければならないというunderstandingとcomesすることをunderstandします。
+
+## How to empower teams to choose tools
+
+Organizationがtoolsをselectすることをteamsにempowersするとき、toolsをchooseするfreedomとそれらをacquireおよびsupportするcost、およびdifferent toolsを使用するteamsの間のcommunicatingのadded potential complexityをbalanceすることが重要です。以下は、teamsが自分のtoolsをchooseすることをempowerするかもしれないいくつかの方法です。
+
+-   **Establish a cross-team baseline**。Different teamsとcross-functional areas（product managers、developers、testers、operators）からのrepresentativesで、approved toolingのbaselineをestablishします。Baseline set of toolsがorganizationのneedsのmajorityにaddressするのに十分にlargeでdiverseであることをrecommendします。Baselineにincludeするtoolsのexamplesはprogramming languagesとlibraries、testingとdeployment tools、monitoring infrastructure、およびdata backendsです。
+
+-   **Periodically review the tools**。Periodicallyまたはsprint retrospectivesの一部として、effectivenessをexamineするためにbaseline toolsetをcriticallyにevaluateします。これらのreviewsはまた、新しいtechnologiesをdiscussおよびdemonstrateするopportunitiesをprovideします。
+
+-   **Define a process for exceptions**。Base toolsetからdeviatingするためのclearly defined processをcreateします。Projectのためにbaselineの外の新しいtechnologyが使用されるとき、新しいtoolが何であり、なぜそれが使用されたかをdocumentします。このdocumentationはtroubleshootingとprojectのmaintainingのときにcriticalです。Additionally、projectsにincludedされたdocumentationは後でtoolをbaselineにaddingすることをjustifyするために使用できます。
+
+Alternative approachはteamsがtoolsをselectすることをletすることです。このstrategyで、各teamはbusiness requirements、development、operationsなど、software delivery processのas much as appropriateを、自分のtool chainを使用してaddressesします。しかし、shared resourcesがあるときにteamsとproduct areasの間のcommunicationへのimpactをconsiderすることをsureにしてください。
+
+## Common pitfalls
+
+Teamsがtoolsをchooseすることをempowerするときの最もcommonなpitfallはextreme stanceをtakeすることです—例えば、engineersにmatterでzero choiceをgivingするか、engineersにtoo much choiceをgivingすることです。
+
+Practitionersにtoolsとtechnologiesをforcingすることはstandardizationをimproveできます。しかし、some casesでworksすることは必ずしもevery caseでbest solutionではありません。このapproachはまたopportunitiesをlimitsします。

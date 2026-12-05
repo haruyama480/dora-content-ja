@@ -1,0 +1,39 @@
+---
+title: "Loosely coupled teams"
+slug: loosely-coupled-teams
+core: true
+date: 2023-03-27T09:48:50+01:00
+updated: 2025-10-20
+category: fast flow
+draft: false
+headline: "Everythingをonceにre-architectingすることなくtightly coupled architectureからservice-orientedとmicroservice architecturesにmovingすることについて学ぶ"
+summary: "他のservicesとのorchestrationをrequiringすることなく、teamsがapplicationsをon demandにtestおよびdeployすることをallowsするorganizational structure。Team structureとtechnical architectureはhighly interrelatedです：loosely coupled architectureを持つことは、teamsが他のteamsのsupportとservicesにrelyingすることなくindependentlyにworkすることをallowsし、それがturnで彼らがquicklyにworkしorganizationにvalueをdeliverすることをenablesします。"
+---
+
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/loosely-coupled-teams/) のコンテンツを基にしています。  
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/loosely-coupled-teams/index.md` です（CC-BY-4.0）。  
+> 専門用語は意図的に英語のままにしています。
+
+DORA teamからのresearchは、effective organizationalとtechnical structuresがcontinuous deliveryをachievingするためのpredictorsであることを示しています。Kubernetesまたはmainframesをusingしているかどうかにかかわらず、organizationalとsystem architectureはteamsがhigher levelsのsoftware delivery performanceをfosterするpracticesをadoptすることをenablesします。
+
+以下のarchitectural practicesをadoptingすることはsuccessful outcomesをdrivesします：
+
+* Teamsはteamの外の誰かのpermissionまたは他のteamsにdependingすることなく、systemsのdesignにlarge-scale changesをmakeできます。
+* Teamsはteamの外の人々とのfine-grained communicationとcoordinationをneedingすることなくworkをcompleteできます。
+* Teamsはそれがdependsするservicesまたはそれにdependする他のservicesからindependentlyに、on demandにproductまたはserviceをdeployおよびreleaseします。
+* Teamsはintegrated test environmentをrequiringすることなく、on demandにmost of their testingをdoします。
+* Teamsはnegligible downtimeでnormal business hours中にdeployできます。
+
+これらのoutcomesをmainframe technologiesでachieveすることはpossibleです。また、latest、most trendy technologiesをusingしていてもthemをachieveすることにfailすることもpossibleです。多くのorganizationsはtechnologiesをadoptingすることにlots of timeとeffortをinvestしますが、architectureによってimposedされたlimitationsのためにcritical software delivery outcomesをachieveすることにfailします。
+
+Systemのarchitectureがteamsが他のteamsへのdependenciesなしにsystemsをtest、deploy、およびchangeすることをenableするようにdesignedされているとき、teamsはworkをdoneするためにlittle communicationをrequireします。言い換えれば、architectureとteamsの両方がloosely coupledです。
+
+Communication bandwidthとsystems architectureの間のこのconnectionは最初に[Melvin Conway](https://en.wikipedia.org/wiki/Conway%27s_law)によってdiscussedされました。彼は"organizations which design systems ... are constrained to produce designs which are copies of the communication structures of these organizations."と言いました。Tightly-coupled architecturesをcounteractし、better communication patternsをsupportするのをhelpするために、teamsとorganizationsは[Inverse Conway Maneuver](https://medium.com/better-practices/how-to-dissolve-communication-barriers-in-your-api-development-organization-3347179b4ecc)をuseできます。それにより、team structuresとpatternsはexpected architectural stateをpromoteするようにdesignedされます。この方法で、team communication patternsはbuiltされたarchitectural patternsをsupportおよびenforceします。
+
+Tightly coupled architectureでは、small changesはlarge-scale、cascading failuresにresultできます。結果として、systemの1つのpartでworkingするanyoneは、systemの別のpartでworkingするanyone elseとconstantlyにcoordinateしなければなりません。Complexでbureaucraticなchange management processesをnavigatingすることを含みます。
+
+Microservices architecturesはこれらのoutcomesをenableすることになっているべきであり、任意のtrue service-oriented architectureもそうであるべきです。Practiceでは、多くのso-called service-oriented architecturesはservicesを互いからindependentlyにtestingおよびdeployingすることをpermitせず、したがってteamsがhigher software delivery performanceをachieveすることをletしません。Service-orientedとmicroservice architecturesをimplementingするときにこれらのoutcomesについてstrictであることがessentialです。
+
+## How to implement architectures for continuous delivery
+
+Major architectural archetypesをconsiderします。[Randy Shoup](https://www.linkedin.com/in/randyshoup/)、formerly an...

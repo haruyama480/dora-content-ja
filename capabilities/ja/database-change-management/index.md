@@ -1,0 +1,43 @@
+---
+title: "Database change management"
+date: 2023-03-27T09:48:50+01:00
+slug: database-change-management
+core: true
+category: fast flow
+draft: false
+headline: "Database changesがproblemsをcauseしたり、slow downしたりしないことをmake sureする。"
+summary: "Database changesは、version controlにscriptsとしてdatabase changesをstoringすること（およびこれらのchangesをproduction application changesと同じ方法でmanagingすること）、software delivery lifecycleのeveryone（engineersを含む）にdatabase changesをvisibleにすること、およびapplicationへのchangesがdatabase changesをrequireするときにすべてのpartiesとcommunicatingすることを含むいくつかのkey practicesにfollowする場合、teamsをslow downしません。"
+---
+
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/database-change-management/) のコンテンツを基にしています。  
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/database-change-management/index.md` です（CC-BY-4.0）。  
+> 専門用語は意図的に英語のままにしています。
+
+Database changesは、deploymentsをperformingするときにriskとdelayのmajor sourceであることがよくあります。[DORA](https://dora.dev)は、continuous deliveryをimplementingするprocess中にどのdatabase-related practicesがhelpするかをinvestigatedし、software delivery performanceとavailabilityの両方をimprovingします。
+
+DORAのresearchは、database workをsoftware delivery processにintegratingすることが[continuous delivery](/capabilities/continuous-delivery)にpositivelyにcontributesすることを発見しました。しかし、continuous deliveryをimplementingする一部としてdatabase deliveryをimproveすることをteamsはどのようにできますか？いくつかのpracticesがperformance outcomesを予測します。
+
+DORAは、good communicationとdatabaseを含むcomprehensive configuration managementがmatterすることをdiscoveredしました。Continuous deliveryでwellをdoするteamsはdatabase changesをversion controlにscriptsとしてstoreし、これらのchangesをproduction application changesをmanageする方法と同じ方法でmanageします。さらに、applicationへのchangesがdatabase changesをrequireするとき、これらのteamsはproduction databaseにresponsibleな人々とthemをdiscussし、engineering teamがpending database changesのprogressへのvisibilityを持っていることをensureします。
+
+Teamsがこれらのpracticesにfollowするとき、database changesはcode deploymentsをperformするときにthemをslow downしたりproblemsをcauseしたりしません。
+
+## How to implement database change management
+
+Effective database change managementをimplementingすることには2つのaspectsがあります：culturalとtechnical。このsectionは両方をdiscussesします。
+
+### Establish effective communication of database changes
+
+Researchは、teamsがproduction databaseをmanagingすることにresponsibleな人々とchangesをdiscussするとき、およびeveryoneがpending database changesのprogressへのvisibilityを持っているときにbestをdoすることを示しています。
+
+Production database administrators (DBAs)とproposed changesをdiscussingすることはいくつかのreasonsのために重要です。First、これらのexpertsはresultsをachieveするためのbest方法についてadviseでき、performance problemsなどのpotential issuesをpoint outできます。（多くのoperationsはdeveloper workstationsと比較してproduction systemsで非常にdifferentなperformance characteristicsを持っています）。このdiscussionはまた、DBAsにupstreamで何がhappeningしているかについてのinsightをgivesし、upcoming changesのimpactのためにbetterにprepareするのを助けます。
+
+Everybodyがchangesのprogressへのvisibilityを持っていることをmaking sureすることはまたcrucialです。そうすれば、DBAsを含むteamsは、どのchangesがcoming upしているか、そのtesting status、およびどのschema changesがさまざまなproductionとnon-production shared databasesにmade itしたかをunderstandできます。Visibilityをfacilitateすることは以下によってできます：
+
+- Application codeがschemaがbelongsするすべてのdatabase schema changesをversion controlにkeepingすること。
+- どのchangesがどのenvironmentsに対してrunされたか、およびresultsが何であったかをrecordsするtoolをusingすること。
+
+これらのpracticesはまた、すべてのchangesのためのcanonical source of truthがあることをensureし、auditing purposesのためにchangesのhistoryをaccessすることをeasyにします。
+
+### Treat all database schema changes as migrations
+
+Database changesをversioningするためのwidely used patternは、以下のdiagramにshownされるように、version controlにkeptされるmigration scriptとしてevery changeをcaptureすることです。各migration scriptはunique sequence numberを持っています。
