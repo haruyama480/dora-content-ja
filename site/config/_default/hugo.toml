@@ -1,0 +1,25 @@
+title = "DORA 日本語訳"
+locale = "ja"
+enableRobotsTXT = true
+
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.renderHooks]
+      [markup.goldmark.renderHooks.link]
+        useEmbedded = "never"
+      [markup.goldmark.renderHooks.image]
+        useEmbedded = "never"
+
+[module]
+  [module.hugoVersion]
+    min = "0.171.0"
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "../capabilities/ja"
+    target = "content/capabilities"

@@ -5,11 +5,29 @@
 現在の対象は capabilities だけです。
 
 ```text
-capabilities/original/    英語原文（34記事）
-capabilities/ja/          日本語訳（34記事）
-capabilities/GLOSSARY.md  用語対応表のドラフト
+capabilities/             翻訳
+  original/               英語原文（34記事）
+  ja/                     日本語訳（34記事）
+  GLOSSARY.md             用語対応表のドラフト
+site/                     確認用サイト（Hugo。翻訳本文は置かない）
 ```
 
 ルールは [TRANSLATION_POLICY.md](TRANSLATION_POLICY.md) を参照してください。
+
+## 確認用サイト
+
+`site/` の Hugo が `capabilities/ja` をマウントして静的ファイルを出します。翻訳ファイルは `site/` に置きません。`main` への push で GitHub Pages に公開します。
+
+https://haruyama480.github.io/dora-content-ja/
+
+初回だけ、リポジトリの Settings → Pages → Build and deployment を GitHub Actions にしてください。
+
+ローカル確認は [Hugo 0.171.0](https://github.com/gohugoio/hugo/releases/tag/v0.171.0) で次を実行します。
+
+```sh
+hugo server --source site
+```
+
+記事中の `/capabilities/...` はこのサイトの記事へ、`/research/`、`/guides/`、`/quickcheck/` などは dora.dev へリンクします。
 
 ドキュメントは Copyright 2026 Google LLC、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。日本語は原文の翻訳です。

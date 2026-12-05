@@ -1,0 +1,26 @@
+{{- $dest := .Destination -}}
+{{- $url := $dest -}}
+{{- if hasPrefix $dest "/" -}}
+  {{- $path := replaceRE `[#?].*$` "" $dest -}}
+  {{- $suffix := strings.TrimPrefix $path $dest -}}
+  {{- $local := false -}}
+  {{- $slug := "" -}}
+  {{- if or (eq $path "/capabilities") (eq $path "/capabilities/") -}}
+    {{- $local = true -}}
+  {{- else if hasPrefix $path "/capabilities/" -}}
+    {{- $slug = strings.TrimSuffix "/" (strings.TrimPrefix "/capabilities/" $path) -}}
+    {{- if and (ne $slug "") (not (strings.Contains "/" $slug)) -}}
+      {{- $local = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $local -}}
+    {{- if eq $slug "" -}}
+      {{- $url = printf "%s%s" ("capabilities/" | relURL) $suffix -}}
+    {{- else -}}
+      {{- $url = printf "%s%s" (printf "capabilities/%s/" $slug | relURL) $suffix -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $url = printf "https://dora.dev%s" $dest -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $url | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

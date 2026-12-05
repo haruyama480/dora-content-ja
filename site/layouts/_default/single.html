@@ -1,0 +1,19 @@
+{{ define "main" }}
+  {{- $slug := path.Base (path.Dir .File.Path) -}}
+  <article>
+    <p class="crumb"><a href="{{ site.Home.RelPermalink }}">一覧</a>{{ with .Params.category }} · {{ . }}{{ end }}{{ if .Params.core }} · core{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.headline }}<p class="headline">{{ . | markdownify }}</p>{{ end }}
+    {{ with .Params.summary }}<div class="summary">{{ . | markdownify }}</div>{{ end }}
+    <div class="body">
+      {{ .Content }}
+    </div>
+    <aside class="sources">
+      <ul>
+        <li><a href="https://dora.dev/capabilities/{{ $slug }}/">dora.dev のこの記事</a></li>
+        <li><a href="https://github.com/haruyama480/dora-content-ja/blob/main/capabilities/original/{{ $slug }}/index.md">このリポジトリの英語原文</a></li>
+        <li><a href="https://github.com/haruyama480/dora-content-ja/blob/main/capabilities/ja/{{ $slug }}/index.md">日本語 Markdown</a></li>
+      </ul>
+    </aside>
+  </article>
+{{ end }}

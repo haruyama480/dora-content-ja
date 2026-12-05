@@ -13,6 +13,7 @@ capabilities/ja/<slug>/index.md
 - `original/` は公式リポジトリの英語 Markdown。`ja/` はそれに対応する日本語訳。
 - 各日本語ファイルの先頭に、出典（[dora.dev](https://dora.dev) の該当ページ）、原文パス、CC-BY-4.0 を書く。
 - 図は原文のファイルを、参照している記事と同じディレクトリに置く。図の中の英語は訳さない。
+- 確認用サイトは `site/` に置く。ビルド時に `capabilities/ja` をマウントする。翻訳ファイルは `site/` に移さない。
 
 ## 訳し方
 

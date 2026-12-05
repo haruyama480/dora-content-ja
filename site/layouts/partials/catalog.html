@@ -1,0 +1,12 @@
+{{- $pages := sort (where site.RegularPages "Section" "capabilities") "Title" -}}
+<p>{{ len $pages }} 記事</p>
+<ul class="catalog">
+  {{- range $pages }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with .Params.category }}<span class="category">{{ . }}</span>{{ end -}}
+    {{- if .Params.core }}<span class="category">core</span>{{ end -}}
+    {{- with .Params.headline }}<p>{{ . }}</p>{{ end }}
+  </li>
+  {{- end }}
+</ul>
