@@ -1,12 +1,12 @@
 # 翻訳方針
 
-[dora.dev](https://dora.dev) の日本語訳は、原文リポジトリ [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/` と同じ領域名のディレクトリに置く。現在の対象は `capabilities` のみ。ほかの領域を訳すときは、同じ階層にディレクトリを足す。
+[dora.dev](https://dora.dev) の日本語訳は、言語ごとの `ja/` と `original/` の下に、原文リポジトリ [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/` と同じ領域名で置く。現在の対象は `capabilities` のみ。ほかの領域を訳すときは、`ja/` と `original/` の両方に同じ名前のディレクトリを足す。記事中の `/capabilities/...` は、その言語ディレクトリからのパスと一致する。
 
 ## 配置
 
 ```text
-capabilities/original/<slug>/index.md
-capabilities/ja/<slug>/index.md
+original/capabilities/<slug>/index.md
+ja/capabilities/<slug>/index.md
 ```
 
 - ディレクトリ名とファイル名は原文の slug のままにする。
@@ -18,7 +18,7 @@ capabilities/ja/<slug>/index.md
   > 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/<slug>/index.md` です（CC-BY-4.0）。
   ```
 - 図は原文のファイルを、参照している記事と同じディレクトリに置く。図の中の英語は訳さない。
-- 確認用サイトは `site/` に置く。ビルド時に `capabilities/ja` と `capabilities/original` をマウントする。原文は一覧には出さず、各記事の「原文」から同じUIで表示する。翻訳ファイルは `site/` に移さない。
+- 確認用サイトは `site/` に置く。ビルド時に `ja/capabilities` と `original/capabilities` をマウントする。原文は一覧には出さず、各記事の「原文」から同じUIで表示する。翻訳ファイルは `site/` に移さない。
 
 ## 訳し方
 
@@ -47,7 +47,7 @@ capabilities/ja/<slug>/index.md
 | `a regular cadence` を「一定の周期で設ける」 | 定期的に設ける |
 | `undertaken only grudgingly` を「しぶしぶ引き受けるだけの必要な負担」 | 仕方なく引き受ける負担 |
 | 「非難のないポストモーテム（blameless post-mortem）」 | 非難のないポストモーテム |
-| `出典: ... 原文パス: capabilities/original/...` | 上の `> **出典**` の引用。原文パスは `hugo/content/capabilities/<slug>/index.md` |
+| `出典: ... 原文パス: original/capabilities/...` | 上の `> **出典**` の引用。原文パスは `hugo/content/capabilities/<slug>/index.md` |
 | `[delivery process](/capabilities/deployment-automation)` を title の `Deployment automation` に替える | 表示の語は「デリバリープロセス」と訳す。リンク先の title には取り替えない |
 | `empowered` を「権限を与えられている」 | スキルと判断を発揮できる |
 | `bring the best of themselves` を「自分の最良のものを持ち込む」 | いちばん良いところを仕事に出す |

@@ -5,10 +5,9 @@
 現在の対象は capabilities だけです。
 
 ```text
-capabilities/             翻訳
-  original/               英語原文（34記事）
-  ja/                     日本語訳（34記事）
-  GLOSSARY.md             用語対応表
+ja/capabilities/          日本語訳（34記事）
+original/capabilities/    英語原文（34記事）
+capabilities/GLOSSARY.md  用語対応表
 site/                     確認用サイト（Hugo。翻訳本文は置かない）
 ```
 
@@ -16,7 +15,7 @@ site/                     確認用サイト（Hugo。翻訳本文は置かな�
 
 ## 確認用サイト
 
-`site/` の Hugo が `capabilities/ja` と `capabilities/original` をマウントして静的ファイルを出します。翻訳ファイルは `site/` に置きません。`main` への push で GitHub Pages に公開します。
+`site/` の Hugo が `ja/capabilities` と `original/capabilities` をマウントして静的ファイルを出します。翻訳ファイルは `site/` に置きません。`main` への push で GitHub Pages に公開します。
 
 記事ページの上で「日本語」「原文と並べる」「原文」を切り替えます。原文はこのリポジトリの英語コピーを同じUIで表示します。対訳は対応する節を左右に揃え、片方をスクロールするともう片方も追従します。
 
@@ -30,7 +29,7 @@ https://haruyama480.github.io/dora-content-ja/
 hugo server --source site
 ```
 
-記事中の `/capabilities/...` はこのサイトの記事へ、`/research/`、`/guides/`、`/quickcheck/` などは dora.dev へリンクします。
+記事中の `/capabilities/...` は、日本語ではこのサイトの記事へ、原文では `/original/capabilities/...` へリンクします。`/research/`、`/guides/`、`/quickcheck/` などは dora.dev へリンクします。
 
 ドキュメントは Copyright 2026 Google LLC、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。日本語は原文の翻訳です。
 
