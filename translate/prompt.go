@@ -5,6 +5,15 @@ import (
 	"strings"
 )
 
+// plamoSystem is the system message for plamo-3-translate. The model translates
+// the user message and does not follow instructions. No newline follows "---".
+const plamoSystem = "[plamo-translate]\ntarget_lang=ja\nform=plain\n---"
+
+// plamoStop cuts the tags the model emits after a translation.
+var plamoStop = []string{"<|plamo:tag|>", "<|plamo:bos|>"}
+
+const plamoPing = "The quick brown fox jumps over the lazy dog."
+
 const outputContract = `あなたは DORA の capabilities を日本語に訳す。訳文以外は出力しない。
 
 翻訳方針と用語集が規則である。方針の「訳し方」と「訳例」に従う。用語集の日本語を使い、記事ごとに別の訳語を作らない。

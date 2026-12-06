@@ -22,6 +22,7 @@ type apiClient struct {
 	model      string
 	maxTokens  int
 	reasoning  string
+	stop       []string
 	log        io.Writer
 	httpClient *http.Client
 	now        func() time.Time
@@ -69,6 +70,7 @@ type chatRequest struct {
 	Stream             bool              `json:"stream,omitempty"`
 	StreamOptions      *streamOptions    `json:"stream_options,omitempty"`
 	ChatTemplateKwargs map[string]string `json:"chat_template_kwargs,omitempty"`
+	Stop               []string          `json:"stop,omitempty"`
 }
 
 type chatResponse struct {
@@ -123,6 +125,9 @@ func (c *apiClient) chat(ctx context.Context, system, input string) (string, usa
 	}
 	if c.reasoning != "" {
 		reqBody.ChatTemplateKwargs = map[string]string{"reasoning_effort": c.reasoning}
+	}
+	if len(c.stop) > 0 {
+		reqBody.Stop = c.stop
 	}
 	body, err := json.Marshal(reqBody)
 	if err != nil {

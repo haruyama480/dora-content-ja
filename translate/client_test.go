@@ -8,6 +8,8 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -32,6 +34,15 @@ func TestDefaultOutputFlags(t *testing.T) {
 	if strings.Contains(statsHelp, "default true") {
 		t.Fatalf("stats should default off:\n%s", statsHelp)
 	}
+	if !strings.Contains(help, `default "plamo-3-translate-31b"`) {
+		t.Fatalf("model default missing:\n%s", help)
+	}
+	if !strings.Contains(help, "-batch") || !strings.Contains(help, "-slug a,b") {
+		t.Fatalf("batch or comma slug help missing:\n%s", help)
+	}
+	if strings.Contains(help, `(default "high")`) {
+		t.Fatalf("reasoning should default empty:\n%s", help)
+	}
 }
 
 func TestOutFlag(t *testing.T) {
@@ -44,6 +55,134 @@ func TestOutFlag(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "記事が1件") {
 		t.Fatalf("many slugs: %v", err)
 	}
+	err = run(ctx, []string{"-save-failed", "-slug", "version-control"}, io.Discard, io.Discard)
+	if err == nil || !strings.Contains(err.Error(), "-save-failed には -out") {
+		t.Fatalf("save-failed without out: %v", err)
+	}
+	err = run(ctx, []string{"-out", "x.md", "-slug", "version-control,documentation-quality"}, io.Discard, io.Discard)
+	if err == nil || !strings.Contains(err.Error(), "記事が1件") {
+		t.Fatalf("comma slugs: %v", err)
+	}
+	err = run(ctx, []string{"-batch", "-1", "-slug", "version-control"}, io.Discard, io.Discard)
+	if err == nil || !strings.Contains(err.Error(), "-batch は 0 以上") {
+		t.Fatalf("negative batch: %v", err)
+	}
+}
+
+func TestSaveFailedAndSkipCheck(t *testing.T) {
+	root, err := findRoot(".")
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	out := filepath.Join(dir, "failed.md")
+	raw := &fixedChatter{text: "これは訳ではない"}
+	err = translateOne(context.Background(), raw, root, nil, "version-control", 2, 0, false, false, false, true, out, io.Discard, io.Discard)
+	if err == nil {
+		t.Fatal("検査落ちを成功にした")
+	}
+	first, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(first), "これは訳ではない") {
+		t.Fatalf("saved = %q", first)
+	}
+	art, err := loadArticle(filepath.Join(root, "capabilities", "original"), "version-control")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if raw.calls != translationCalls(art) {
+		t.Fatalf("calls = %d, want %d", raw.calls, translationCalls(art))
+	}
+	err = translateOne(context.Background(), raw, root, nil, "version-control", 0, 0, false, false, false, true, out, io.Discard, io.Discard)
+	if err == nil {
+		t.Fatal("2回目を成功にした")
+	}
+	secondPath := strings.TrimSuffix(out, ".md") + "-1.md"
+	second, err := os.ReadFile(secondPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(second), "これは訳ではない") {
+		t.Fatalf("second = %q", second)
+	}
+	again, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(again) != string(first) {
+		t.Fatal("最初の失敗ファイルを上書きした")
+	}
+
+	parsed := &fixedChatter{text: "見出しです。<|plamo:tag|>"}
+	var stdout strings.Builder
+	err = translateOne(context.Background(), parsed, root, nil, "version-control", 2, 0, true, false, true, false, "", &stdout, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if parsed.calls != translationCalls(art) {
+		t.Fatalf("calls = %d, want %d", parsed.calls, translationCalls(art))
+	}
+	if parsed.inputs[0] != art.headline {
+		t.Fatalf("headline input = %q", parsed.inputs[0])
+	}
+	if joinSourceBlocks(splitSourceBlocks(art.summary), blockTexts(splitSourceBlocks(art.summary))) != art.summary {
+		t.Fatal("summary blocks do not rebuild the source")
+	}
+	bodyBlocks := splitSourceBlocks(art.body)
+	gotBody := parsed.inputs[len(parsed.inputs)-len(bodyBlocks):]
+	if joinSourceBlocks(bodyBlocks, blockTexts(bodyBlocks)) != art.body {
+		t.Fatal("body blocks do not rebuild the source")
+	}
+	for i, block := range bodyBlocks {
+		if gotBody[i] != block.text {
+			t.Fatalf("body block %d = %q", i, gotBody[i])
+		}
+	}
+	for _, system := range parsed.systems {
+		if system != plamoSystem {
+			t.Fatalf("system = %q", system)
+		}
+	}
+	if strings.Contains(stdout.String(), "<|plamo") {
+		t.Fatalf("stop marker leaked: %q", stdout.String())
+	}
+	if !strings.Contains(stdout.String(), "見出しです。") {
+		t.Fatalf("stdout = %q", stdout.String())
+	}
+}
+
+type fixedChatter struct {
+	text    string
+	calls   int
+	systems []string
+	inputs  []string
+}
+
+func translationCalls(a article) int {
+	n := 0
+	if strings.TrimSpace(a.headline) != "" {
+		n++
+	}
+	n += len(splitSourceBlocks(a.summary))
+	n += len(splitSourceBlocks(a.body))
+	return n
+}
+
+func blockTexts(blocks []sourceBlock) []string {
+	texts := make([]string, len(blocks))
+	for i, block := range blocks {
+		texts[i] = block.text
+	}
+	return texts
+}
+
+func (f *fixedChatter) chat(ctx context.Context, system, input string) (string, usage, error) {
+	f.calls++
+	f.systems = append(f.systems, system)
+	f.inputs = append(f.inputs, input)
+	return f.text, usage{}, nil
 }
 
 func TestVisibleReply(t *testing.T) {
@@ -165,6 +304,102 @@ func TestChatRequestUsesOpenAIShape(t *testing.T) {
 	}
 }
 
+func TestPlamoRequestMatchesCurlShape(t *testing.T) {
+	var got chatRequest
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Content-Type") != "application/json" {
+			t.Errorf("content-type = %s", r.Header.Get("Content-Type"))
+		}
+		if err := json.NewDecoder(r.Body).Decode(&got); err != nil {
+			t.Errorf("decode: %v", err)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"choices":[{"finish_reason":"stop","message":{"role":"assistant","content":"素早い茶色の狐は怠惰な犬を飛び越える。"}}],"usage":{"prompt_tokens":20,"completion_tokens":15}}`))
+	}))
+	defer server.Close()
+
+	client := newAPIClient(server.URL+"/v1/chat/completions", "plamo-3-translate-31b", 128, "", time.Second, io.Discard)
+	client.stop = plamoStop
+	text, _, err := client.chat(context.Background(), plamoSystem, plamoPing)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if text != "素早い茶色の狐は怠惰な犬を飛び越える。" {
+		t.Fatalf("text = %q", text)
+	}
+	if got.Model != "plamo-3-translate-31b" {
+		t.Fatalf("model = %q", got.Model)
+	}
+	if len(got.Messages) != 2 || got.Messages[0].Role != "system" || got.Messages[0].Content != plamoSystem {
+		t.Fatalf("system = %#v", got.Messages)
+	}
+	if got.Messages[1].Role != "user" || got.Messages[1].Content != plamoPing {
+		t.Fatalf("user = %#v", got.Messages[1])
+	}
+	if got.Temperature != 0 || got.MaxTokens != 128 {
+		t.Fatalf("request = %+v", got)
+	}
+	if got.ChatTemplateKwargs != nil {
+		t.Fatalf("kwargs = %+v", got.ChatTemplateKwargs)
+	}
+	if !got.Stream || got.StreamOptions == nil || !got.StreamOptions.IncludeUsage {
+		t.Fatalf("stream = %v options %+v", got.Stream, got.StreamOptions)
+	}
+	if strings.Join(got.Stop, "\n") != strings.Join(plamoStop, "\n") {
+		t.Fatalf("stop = %#v", got.Stop)
+	}
+}
+
+type failThenChatter struct {
+	fails int
+	text  string
+	calls int
+}
+
+func (f *failThenChatter) chat(ctx context.Context, system, input string) (string, usage, error) {
+	f.calls++
+	if f.fails > 0 {
+		f.fails--
+		return "", usage{}, fmt.Errorf("接続できない")
+	}
+	return f.text, usage{}, nil
+}
+
+func TestTranslateOneRetriesTransportOnly(t *testing.T) {
+	root, err := findRoot(".")
+	if err != nil {
+		t.Fatal(err)
+	}
+	art, err := loadArticle(filepath.Join(root, "capabilities", "original"), "version-control")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ch := &failThenChatter{fails: 1, text: "見出しです。"}
+	var stdout strings.Builder
+	err = translateOne(context.Background(), ch, root, nil, "version-control", 2, 0, true, false, true, false, "", &stdout, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ch.calls != translationCalls(art)+1 {
+		t.Fatalf("calls = %d, want %d", ch.calls, translationCalls(art)+1)
+	}
+	if !strings.Contains(stdout.String(), "見出しです。") {
+		t.Fatalf("stdout = %q", stdout.String())
+	}
+}
+
+func TestStripPlamoTail(t *testing.T) {
+	if got := stripPlamoTail("訳文です。<|plamo:tag|>"); got != "訳文です。" {
+		t.Fatalf("%q", got)
+	}
+	if got := stripPlamoTail("訳文です。\n<|plamo:bos|>\n続き"); got != "訳文です。" {
+		t.Fatalf("%q", got)
+	}
+	if got := stripPlamoTail("  訳文です。  "); got != "訳文です。" {
+		t.Fatalf("%q", got)
+	}
+}
+
 func TestChatFallsBackToJSON(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -282,7 +517,7 @@ func TestTranslateOneDoesNotRetryAfterCancel(t *testing.T) {
 	ch := &cancelChatter{started: make(chan struct{})}
 	errCh := make(chan error, 1)
 	go func() {
-		errCh <- translateOne(ctx, ch, root, "", nil, "version-control", 2, true, false, "", io.Discard, io.Discard)
+		errCh <- translateOne(ctx, ch, root, nil, "version-control", 2, 0, true, false, false, false, "", io.Discard, io.Discard)
 	}()
 	select {
 	case <-ch.started:

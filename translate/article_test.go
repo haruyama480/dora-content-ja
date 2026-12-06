@@ -8,6 +8,7 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"gopkg.in/yaml.v3"
 )
@@ -275,6 +276,144 @@ func TestAssembleAttribution(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(repoRoot(t), "TRANSLATION_POLICY.md")); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestSplitSourceBlocks(t *testing.T) {
+	root := repoRoot(t)
+	slugs, err := listSlugs(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	original := filepath.Join(root, "capabilities", "original")
+	for _, slug := range slugs {
+		art, err := loadArticle(original, slug)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, field := range []string{art.summary, art.body} {
+			blocks := splitSourceBlocks(field)
+			if got := joinSourceBlocks(blocks, blockTexts(blocks)); got != field {
+				t.Fatalf("%s: blocks do not rebuild the source", slug)
+			}
+		}
+	}
+
+	art, err := loadArticle(original, "documentation-quality")
+	if err != nil {
+		t.Fatal(err)
+	}
+	blocks := splitSourceBlocks(art.body)
+	last := blocks[len(blocks)-1].text
+	if !strings.HasPrefix(last, "_Excerpted from [") {
+		t.Fatalf("last block = %q", last)
+	}
+	if strings.Contains(last, "\n") {
+		t.Fatalf("excerpt was not its own request: %q", last)
+	}
+
+	fenced := "前\n\n```\ncode\n\nstill code\n```\n\n後"
+	parts := splitSourceBlocks(fenced)
+	if len(parts) != 3 || !strings.Contains(parts[1].text, "still code") {
+		t.Fatalf("fence blocks = %#v", parts)
+	}
+	if got := joinSourceBlocks(parts, blockTexts(parts)); got != fenced {
+		t.Fatalf("fence roundtrip = %q", got)
+	}
+
+	table := "前文\n\n<table>\n<tr>\n<td>a</td>\n</tr>\n\n<tr>\n<td>b</td>\n</tr>\n</table>\n\n後文"
+	parts = splitSourceBlocks(table)
+	if len(parts) != 3 || !strings.Contains(parts[1].text, "<td>b</td>") {
+		t.Fatalf("table blocks = %#v", parts)
+	}
+
+	headed := "## Title\n\nParagraph.\n\n## Next\n\n## Nested\n\nMore."
+	parts = splitSourceBlocks(headed)
+	if len(parts) != 2 {
+		t.Fatalf("headed len = %d %#v", len(parts), parts)
+	}
+	if !strings.HasPrefix(parts[0].text, "## Title\n\nParagraph.") {
+		t.Fatalf("first = %q", parts[0].text)
+	}
+	if !strings.Contains(parts[1].text, "## Next") || !strings.Contains(parts[1].text, "More.") {
+		t.Fatalf("second = %q", parts[1].text)
+	}
+}
+
+func TestPackChaptersRespectsLimit(t *testing.T) {
+	src := "Intro paragraph.\n\n## First\n\nAlpha line.\n\n## Second\n\nBeta line."
+	blocks := splitSourceBlocks(src)
+	if len(blocks) != 3 {
+		t.Fatalf("blocks = %d %#v", len(blocks), blocks)
+	}
+	all := packSourceBlocks(blocks, 100000)
+	if len(all) != 1 || joinSourceBlocks(all, blockTexts(all)) != src {
+		t.Fatalf("packed all = %#v", all)
+	}
+	separate := packSourceBlocks(blocks, sourceRunes(blocks[1:2]))
+	if len(separate) != 3 {
+		t.Fatalf("separate = %d %#v", len(separate), separate)
+	}
+	introAndFirst := sourceRunes(blocks[:2])
+	paired := packSourceBlocks(blocks, introAndFirst)
+	if len(paired) != 2 {
+		t.Fatalf("paired = %d %#v", len(paired), paired)
+	}
+	if !strings.HasPrefix(paired[0].text, "Intro paragraph.") || !strings.Contains(paired[0].text, "## First") {
+		t.Fatalf("first batch = %q", paired[0].text)
+	}
+	if !strings.HasPrefix(paired[1].text, "## Second") {
+		t.Fatalf("second batch = %q", paired[1].text)
+	}
+
+	long := "Intro.\n\n## Big\n\n" + strings.Repeat("A", 80) + "\n\n" + strings.Repeat("B", 80) + "\n\n_Excerpted from [t](https://example.com)_."
+	longBlocks := splitSourceBlocks(long)
+	packed := packSourceBlocks(longBlocks, 40)
+	if joinSourceBlocks(packed, blockTexts(packed)) != long {
+		t.Fatal("long roundtrip")
+	}
+	last := packed[len(packed)-1].text
+	if !strings.HasPrefix(last, "_Excerpted from") {
+		t.Fatalf("excerpt packed into %q", last)
+	}
+	for _, part := range packed[:len(packed)-1] {
+		if strings.Contains(part.text, "_Excerpted from") {
+			t.Fatalf("excerpt merged early: %q", part.text)
+		}
+	}
+
+	root := repoRoot(t)
+	slugs, err := listSlugs(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	original := filepath.Join(root, "capabilities", "original")
+	for _, limit := range []int{0, 500, 2000, 10000} {
+		for _, slug := range slugs {
+			art, err := loadArticle(original, slug)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, field := range []string{art.summary, art.body} {
+				split := splitSourceBlocks(field)
+				packed := packSourceBlocks(split, limit)
+				if got := joinSourceBlocks(packed, blockTexts(packed)); got != field {
+					t.Fatalf("%s limit %d: roundtrip failed", slug, limit)
+				}
+				if limit <= 0 {
+					continue
+				}
+				single := map[string]bool{}
+				for _, block := range split {
+					single[block.text] = true
+				}
+				for _, part := range packed {
+					if utf8.RuneCountInString(part.text) > limit && !single[part.text] {
+						t.Fatalf("%s limit %d: packed %d runes", slug, limit, utf8.RuneCountInString(part.text))
+					}
+				}
+			}
+		}
 	}
 }
 

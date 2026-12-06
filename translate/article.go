@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"gopkg.in/yaml.v3"
 )
@@ -114,6 +115,249 @@ func splitDocument(raw string) (front []byte, body string, err error) {
 	front = []byte(strings.Join(lines[1:closeAt], "\n"))
 	body = strings.Trim(strings.Join(lines[closeAt+1:], "\n"), "\n")
 	return front, body, nil
+}
+
+// sourceBlock is one translation request. sep is the blank lines that follow it.
+type sourceBlock struct {
+	text string
+	sep  string
+}
+
+// splitSourceBlocks breaks a field on blank lines so a trailing line is not
+// left off the end of one long generation. A heading stays with the next
+// block. Fenced code and HTML blocks stay whole.
+func splitSourceBlocks(s string) []sourceBlock {
+	if strings.TrimSpace(s) == "" {
+		return nil
+	}
+	lines := strings.Split(s, "\n")
+	var blocks []sourceBlock
+	var cur []string
+	blanks := 0
+	inFence := false
+	fence := ""
+	htmlDepth := 0
+	closeBlock := func() {
+		if len(cur) == 0 {
+			blanks = 0
+			return
+		}
+		text := strings.Trim(strings.Join(cur, "\n"), "\n")
+		cur = nil
+		if strings.TrimSpace(text) == "" {
+			blanks = 0
+			return
+		}
+		sep := ""
+		if blanks > 0 {
+			sep = strings.Repeat("\n", blanks+1)
+		}
+		blocks = append(blocks, sourceBlock{text: text, sep: sep})
+		blanks = 0
+	}
+	for _, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		if inFence {
+			cur = append(cur, line)
+			if strings.HasPrefix(strings.TrimLeft(line, " \t"), fence) && strings.TrimSpace(strings.TrimPrefix(strings.TrimLeft(line, " \t"), fence)) == "" {
+				inFence = false
+				fence = ""
+			}
+			continue
+		}
+		if trimmed == "" && htmlDepth == 0 {
+			if len(cur) > 0 {
+				blanks++
+			}
+			continue
+		}
+		if blanks > 0 && len(cur) > 0 {
+			closeBlock()
+		}
+		if marker, ok := openingFence(strings.TrimLeft(line, " \t")); ok {
+			inFence = true
+			fence = marker
+		}
+		htmlDepth += htmlBlockDelta(line)
+		if htmlDepth < 0 {
+			htmlDepth = 0
+		}
+		cur = append(cur, line)
+	}
+	blanks = 0
+	closeBlock()
+	return mergeHeadingBlocks(blocks)
+}
+
+func mergeHeadingBlocks(blocks []sourceBlock) []sourceBlock {
+	if len(blocks) == 0 {
+		return nil
+	}
+	out := make([]sourceBlock, 0, len(blocks))
+	for i := 0; i < len(blocks); i++ {
+		if isHeadingOnly(blocks[i].text) && i+1 < len(blocks) {
+			sep := blocks[i].sep
+			if sep == "" {
+				sep = "\n\n"
+			}
+			next := blocks[i+1]
+			next.text = blocks[i].text + sep + next.text
+			blocks[i+1] = next
+			continue
+		}
+		out = append(out, blocks[i])
+	}
+	return out
+}
+
+func isHeadingOnly(text string) bool {
+	saw := false
+	for _, line := range strings.Split(text, "\n") {
+		if strings.TrimSpace(line) == "" {
+			continue
+		}
+		if headingRE.FindStringSubmatch(line) == nil {
+			return false
+		}
+		saw = true
+	}
+	return saw
+}
+
+var htmlBlockTags = map[string]bool{
+	"table": true, "figure": true, "div": true, "pre": true,
+	"details": true, "blockquote": true, "ul": true, "ol": true,
+	"dl": true, "section": true, "article": true, "aside": true,
+}
+
+func htmlBlockDelta(line string) int {
+	delta := 0
+	for _, m := range tagRE.FindAllStringSubmatch(line, -1) {
+		if !htmlBlockTags[strings.ToLower(m[2])] {
+			continue
+		}
+		if m[1] == "/" {
+			delta--
+		} else {
+			delta++
+		}
+	}
+	return delta
+}
+
+// packSourceBlocks keeps each chapter together, then combines consecutive
+// chapters while the joined source stays within limit runes. A chapter over
+// the limit is packed by paragraph instead. limit <= 0 leaves the blocks as
+// split, one paragraph per request.
+func packSourceBlocks(blocks []sourceBlock, limit int) []sourceBlock {
+	if limit <= 0 || len(blocks) < 2 {
+		return blocks
+	}
+	var packed []sourceBlock
+	var cur []sourceBlock
+	flush := func() {
+		if len(cur) == 0 {
+			return
+		}
+		packed = append(packed, joinPacked(cur))
+		cur = nil
+	}
+	for _, chapter := range groupChapters(blocks) {
+		if sourceRunes(chapter) > limit {
+			flush()
+			packed = append(packed, packWithin(chapter, limit)...)
+			continue
+		}
+		if len(cur) > 0 && sourceRunes(append(append([]sourceBlock{}, cur...), chapter...)) > limit {
+			flush()
+		}
+		cur = append(cur, chapter...)
+	}
+	flush()
+	return packed
+}
+
+func packWithin(blocks []sourceBlock, limit int) []sourceBlock {
+	var packed []sourceBlock
+	var cur []sourceBlock
+	flush := func() {
+		if len(cur) == 0 {
+			return
+		}
+		packed = append(packed, joinPacked(cur))
+		cur = nil
+	}
+	for _, block := range blocks {
+		if len(cur) > 0 && sourceRunes(append(append([]sourceBlock{}, cur...), block)) > limit {
+			flush()
+		}
+		cur = append(cur, block)
+	}
+	flush()
+	return packed
+}
+
+func groupChapters(blocks []sourceBlock) [][]sourceBlock {
+	var chapters [][]sourceBlock
+	var cur []sourceBlock
+	for _, block := range blocks {
+		if len(cur) > 0 && blockStartsChapter(block) {
+			chapters = append(chapters, cur)
+			cur = nil
+		}
+		cur = append(cur, block)
+	}
+	if len(cur) > 0 {
+		chapters = append(chapters, cur)
+	}
+	return chapters
+}
+
+func blockStartsChapter(block sourceBlock) bool {
+	for _, line := range strings.Split(block.text, "\n") {
+		if strings.TrimSpace(line) == "" {
+			continue
+		}
+		return headingRE.FindStringSubmatch(line) != nil
+	}
+	return false
+}
+
+func joinPacked(blocks []sourceBlock) sourceBlock {
+	if len(blocks) == 1 {
+		return blocks[0]
+	}
+	texts := make([]string, len(blocks))
+	for i, block := range blocks {
+		texts[i] = block.text
+	}
+	return sourceBlock{
+		text: joinSourceBlocks(blocks, texts),
+		sep:  blocks[len(blocks)-1].sep,
+	}
+}
+
+func sourceRunes(blocks []sourceBlock) int {
+	texts := make([]string, len(blocks))
+	for i, block := range blocks {
+		texts[i] = block.text
+	}
+	return utf8.RuneCountInString(joinSourceBlocks(blocks, texts))
+}
+
+func joinSourceBlocks(blocks []sourceBlock, parts []string) string {
+	var b strings.Builder
+	for i, part := range parts {
+		if i > 0 {
+			sep := "\n\n"
+			if blocks[i-1].sep != "" {
+				sep = blocks[i-1].sep
+			}
+			b.WriteString(sep)
+		}
+		b.WriteString(part)
+	}
+	return b.String()
 }
 
 func listSlugs(root string) ([]string, error) {

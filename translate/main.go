@@ -64,22 +64,25 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	fs := flag.NewFlagSet("translate", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	endpoint := fs.String("endpoint", "http://127.0.0.1:12341/v1/chat/completions", "OpenAI 互換の /v1/chat/completions")
-	model := fs.String("model", "", "送る model。空ならサーバーが読み込んだモデル")
+	model := fs.String("model", "plamo-3-translate-31b", "送る model")
 	var slugs stringsFlag
-	fs.Var(&slugs, "slug", "訳す記事。繰り返すかカンマで区切る。省略時は全記事")
+	fs.Var(&slugs, "slug", "訳す記事。-slug a,b または -slug a -slug b。省略時は全記事")
 	timeout := fs.Duration("timeout", 40*time.Minute, "1回の推論の待ち時間")
-	maxOutput := fs.Int("max-output", 65536, "max_tokens。推論トークンも含まれる")
-	reasoning := fs.String("reasoning", "high", "chat_template_kwargs の reasoning_effort。low、medium、high")
-	retries := fs.Int("retries", 2, "検査に落ちたときのやり直し回数")
+	maxOutput := fs.Int("max-output", 65536, "max_tokens")
+	batch := fs.Int("batch", 0, "章をまとめる原文の最大文字数。0 なら段落ごとに訳す")
+	reasoning := fs.String("reasoning", "", "chat_template_kwargs の reasoning_effort。空なら送らない")
+	retries := fs.Int("retries", 2, "通信に失敗したときのやり直し回数")
 	dryRun := fs.Bool("dry-run", false, "ファイルへ書かず標準出力へ出す")
 	outPath := fs.String("out", "", "訳文の保存先。記事が1件のときだけ。省略時は capabilities/ja/<slug>/index.md")
+	skipCheck := fs.Bool("skip-check", false, "検査をしない")
+	saveFailed := fs.Bool("save-failed", false, "失敗した訳も -out へ書く。同名があれば末尾に番号を付ける")
 	showStream := fs.Bool("stream", true, "thinking と output を標準エラーへ流す。止めるときは -stream=false")
 	showStats := fs.Bool("stats", false, "最後に入力・生成トークン数と tok/s を出す")
-	ping := fs.Bool("ping", false, "モデルが pong と返すか確認する")
+	ping := fs.Bool("ping", false, "短い英文を訳して接続を確認する")
 	list := fs.Bool("list", false, "記事の slug を一覧する")
 	rootFlag := fs.String("root", "", "リポジトリのルート。省略時はカレントから探す")
 	fs.Usage = func() {
-		fmt.Fprintf(stderr, "使い方: translate [flags]\n\ncapabilities/original を TRANSLATION_POLICY.md に従って capabilities/ja へ訳す。\n先に blum8 の mlx_lm.server をローカルへポートフォワードする。\n\n")
+		fmt.Fprintf(stderr, "使い方: translate [flags]\n\ncapabilities/original の headline、summary、本文を plamo-3-translate で capabilities/ja へ訳す。\n先に blum8 の mlx_lm.server をローカルへポートフォワードする。\n\n")
 		fs.PrintDefaults()
 	}
 	if err := fs.Parse(args); err != nil {
@@ -107,28 +110,34 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		return nil
 	}
 	if *ping {
-		client := newAPIClient(*endpoint, *model, 4096, *reasoning, *timeout, streamLog(*showStream, stderr))
-		text, stats, err := client.chat(ctx, "", "Reply with exactly the single word pong.")
+		client := newAPIClient(*endpoint, *model, 128, *reasoning, *timeout, streamLog(*showStream, stderr))
+		client.stop = plamoStop
+		text, stats, err := client.chat(ctx, plamoSystem, plamoPing)
 		if err != nil {
 			return err
 		}
 		if *showStats {
 			fmt.Fprintf(stderr, "ping: %s\n", stats)
 		}
-		fmt.Fprintln(stdout, strings.TrimSpace(text))
+		fmt.Fprintln(stdout, stripPlamoTail(text))
 		return nil
 	}
 	if *retries < 0 {
 		return fmt.Errorf("-retries は 0 以上")
 	}
+	if *batch < 0 {
+		return fmt.Errorf("-batch は 0 以上")
+	}
 	if *outPath != "" && *dryRun {
 		return fmt.Errorf("-out と -dry-run は同時に指定できない")
 	}
-	policy, glossary, titles, err := loadCorpus(root)
+	if *saveFailed && *outPath == "" {
+		return fmt.Errorf("-save-failed には -out が必要")
+	}
+	_, _, titles, err := loadCorpus(root)
 	if err != nil {
 		return err
 	}
-	system := systemPrompt(policy, glossary, titles)
 	bySlug := titleMap(titles)
 	if len(slugs) == 0 {
 		slugs, err = listSlugs(root)
@@ -140,12 +149,13 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		return fmt.Errorf("-out は記事が1件のときだけ指定できる")
 	}
 	client := newAPIClient(*endpoint, *model, *maxOutput, *reasoning, *timeout, streamLog(*showStream, stderr))
+	client.stop = plamoStop
 	var failed []string
 	for _, slug := range slugs {
 		if err := ctx.Err(); err != nil {
 			return err
 		}
-		if err := translateOne(ctx, client, root, system, bySlug, slug, *retries, *dryRun, *showStats, *outPath, stdout, stderr); err != nil {
+		if err := translateOne(ctx, client, root, bySlug, slug, *retries, *batch, *dryRun, *showStats, *skipCheck, *saveFailed, *outPath, stdout, stderr); err != nil {
 			if errors.Is(err, context.Canceled) {
 				return err
 			}
@@ -170,77 +180,50 @@ func streamLog(enabled bool, w io.Writer) io.Writer {
 	return w
 }
 
-func translateOne(ctx context.Context, client chatter, root, system string, titles map[string]string, slug string, retries int, dryRun, showStats bool, outPath string, stdout, stderr io.Writer) error {
+func translateOne(ctx context.Context, client chatter, root string, titles map[string]string, slug string, retries, batch int, dryRun, showStats, skipCheck, saveFailed bool, outPath string, stdout, stderr io.Writer) error {
 	original := filepath.Join(root, "capabilities", "original")
 	art, err := loadArticle(original, slug)
 	if err != nil {
 		return err
 	}
-	var problems []string
-	var best string
-	var bestWarnings []string
-	haveBest := false
-	attempts := retries + 1
-	for attempt := 1; attempt <= attempts; attempt++ {
-		if err := ctx.Err(); err != nil {
-			return err
-		}
-		fmt.Fprintf(stderr, "%s: attempt %d/%d\n", slug, attempt, attempts)
-		text, stats, err := client.chat(ctx, system, userPrompt(art, problems))
-		if showStats && (stats.InputTokens > 0 || stats.OutputTokens > 0) {
-			fmt.Fprintf(stderr, "%s: %s\n", slug, stats)
-		}
-		if err != nil {
-			if ctx.Err() != nil {
-				return ctx.Err()
-			}
-			problems = []string{err.Error()}
-			fmt.Fprintf(stderr, "%s: %v\n", slug, err)
-			continue
-		}
-		headline, summary, body, err := parseTranslation(text)
-		if err != nil {
-			problems = []string{err.Error()}
-			fmt.Fprintf(stderr, "%s: %v\n", slug, err)
-			continue
-		}
-		problems = checkTranslation(art, headline, summary, body, titles)
-		rendered, err := renderArticle(art, headline, summary, body)
-		if err != nil {
-			return err
-		}
-		warnings := englishLeftovers(summary + "\n" + body)
-		if len(problems) > 0 {
-			fmt.Fprintf(stderr, "%s: 検査に落ちた\n", slug)
-			for _, problem := range problems {
-				fmt.Fprintf(stderr, "  %s\n", problem)
-			}
-			continue
-		}
-		if !haveBest || len(warnings) < len(bestWarnings) {
-			best = rendered
-			bestWarnings = warnings
-			haveBest = true
-		}
-		if len(warnings) == 0 {
-			break
-		}
-		fmt.Fprintf(stderr, "%s: 英語の文が残っている\n", slug)
-		for _, warning := range warnings {
-			fmt.Fprintf(stderr, "  %s\n", warning)
-		}
-		problems = warnings
+	headline, err := translateSource(ctx, client, art.headline, retries, showStats, slug, "headline", stderr)
+	if err != nil {
+		return err
 	}
-	if !haveBest {
-		if len(problems) == 0 {
-			return fmt.Errorf("訳を得られなかった")
+	summary, err := translateBlocks(ctx, client, art.summary, retries, batch, showStats, slug, "summary", stderr)
+	if err != nil {
+		return err
+	}
+	body, err := translateBlocks(ctx, client, art.body, retries, batch, showStats, slug, "body", stderr)
+	if err != nil {
+		return err
+	}
+	headline = strings.Join(strings.Fields(headline), " ")
+	summary = trimLineSpaces(summary)
+	body = trimLineSpaces(body)
+	var problems []string
+	if !skipCheck {
+		problems = checkTranslation(art, headline, summary, body, titles)
+	}
+	rendered, err := renderArticle(art, headline, summary, body)
+	if err != nil {
+		return err
+	}
+	if len(problems) > 0 {
+		fmt.Fprintf(stderr, "%s: 検査に落ちた\n", slug)
+		for _, problem := range problems {
+			fmt.Fprintf(stderr, "  %s\n", problem)
+		}
+		if saveFailed {
+			if err := writeNumbered(outPath, rendered, slug, stderr); err != nil {
+				return err
+			}
 		}
 		return fmt.Errorf("検査に落ちた:\n- %s", strings.Join(problems, "\n- "))
 	}
-	for _, warning := range bestWarnings {
+	for _, warning := range englishLeftovers(summary + "\n" + body) {
 		fmt.Fprintf(stderr, "%s: 警告: %s\n", slug, warning)
 	}
-	rendered := best
 	if outPath == "" && dryRun {
 		fmt.Fprintln(stdout, rendered)
 		return nil
@@ -254,4 +237,109 @@ func translateOne(ctx context.Context, client chatter, root, system string, titl
 	}
 	fmt.Fprintf(stderr, "%s: wrote %s\n", slug, dest)
 	return nil
+}
+
+// translateBlocks sends chapters together while they fit in batch runes.
+// batch <= 0 keeps one paragraph per request.
+func translateBlocks(ctx context.Context, client chatter, source string, retries, batch int, showStats bool, slug, label string, stderr io.Writer) (string, error) {
+	blocks := packSourceBlocks(splitSourceBlocks(source), batch)
+	if len(blocks) == 0 {
+		return "", nil
+	}
+	parts := make([]string, len(blocks))
+	for i, block := range blocks {
+		part := label
+		if len(blocks) > 1 {
+			part = fmt.Sprintf("%s %d/%d", label, i+1, len(blocks))
+		}
+		text, err := translateSource(ctx, client, block.text, retries, showStats, slug, part, stderr)
+		if err != nil {
+			return "", err
+		}
+		parts[i] = text
+	}
+	return joinSourceBlocks(blocks, parts), nil
+}
+
+// translateSource sends one source field as the user message. Retries cover
+// transport and API errors only. The same temperature-0 text is not retried
+// after a check failure, because plamo-translate would translate the complaint.
+func translateSource(ctx context.Context, client chatter, source string, retries int, showStats bool, slug, part string, stderr io.Writer) (string, error) {
+	if strings.TrimSpace(source) == "" {
+		return "", nil
+	}
+	attempts := retries + 1
+	if attempts < 1 {
+		attempts = 1
+	}
+	var last error
+	for attempt := 1; attempt <= attempts; attempt++ {
+		if err := ctx.Err(); err != nil {
+			return "", err
+		}
+		fmt.Fprintf(stderr, "%s: %s attempt %d/%d\n", slug, part, attempt, attempts)
+		text, stats, err := client.chat(ctx, plamoSystem, source)
+		if showStats && (stats.InputTokens > 0 || stats.OutputTokens > 0) {
+			fmt.Fprintf(stderr, "%s: %s\n", slug, stats)
+		}
+		if err == nil {
+			text = stripPlamoTail(text)
+			if strings.TrimSpace(text) != "" {
+				return text, nil
+			}
+			err = fmt.Errorf("%s の訳が空", part)
+		}
+		if ctx.Err() != nil {
+			return "", ctx.Err()
+		}
+		last = err
+		fmt.Fprintf(stderr, "%s: %v\n", slug, err)
+	}
+	return "", last
+}
+
+func stripPlamoTail(text string) string {
+	cut := len(text)
+	for _, marker := range plamoStop {
+		if i := strings.Index(text, marker); i >= 0 && i < cut {
+			cut = i
+		}
+	}
+	return strings.TrimSpace(text[:cut])
+}
+
+func writeNumbered(path, content, slug string, stderr io.Writer) error {
+	dest, err := numberedPath(path)
+	if err != nil {
+		return err
+	}
+	if err := writeAtomic(dest, content); err != nil {
+		return err
+	}
+	fmt.Fprintf(stderr, "%s: wrote %s\n", slug, dest)
+	return nil
+}
+
+// numberedPath keeps an existing file. The next free name is stem-1.ext, stem-2.ext, and so on.
+func numberedPath(path string) (string, error) {
+	_, err := os.Stat(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return path, nil
+	}
+	if err != nil {
+		return "", err
+	}
+	ext := filepath.Ext(path)
+	stem := strings.TrimSuffix(path, ext)
+	for n := 1; n < 10000; n++ {
+		candidate := fmt.Sprintf("%s-%d%s", stem, n, ext)
+		_, err := os.Stat(candidate)
+		if errors.Is(err, os.ErrNotExist) {
+			return candidate, nil
+		}
+		if err != nil {
+			return "", err
+		}
+	}
+	return "", fmt.Errorf("空きファイル名がない: %s", path)
 }
