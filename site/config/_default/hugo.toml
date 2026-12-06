@@ -36,6 +36,13 @@ disableKinds = ["taxonomy", "term", "RSS"]
     kind = "section"
     path = "/original"
 [[cascade]]
+  [cascade.build]
+    list = "never"
+    render = "never"
+  [cascade.target]
+    kind = "section"
+    path = "/original/**"
+[[cascade]]
   outputs = ["html"]
   [cascade.build]
     list = "never"
@@ -52,8 +59,8 @@ disableKinds = ["taxonomy", "term", "RSS"]
     source = "content"
     target = "content"
   [[module.mounts]]
-    source = "../capabilities/ja"
+    source = "../ja/capabilities"
     target = "content/capabilities"
   [[module.mounts]]
-    source = "../capabilities/original"
-    target = "content/original"
+    source = "../original/capabilities"
+    target = "content/original/capabilities"

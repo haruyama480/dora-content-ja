@@ -1,7 +1,7 @@
 {{ define "body-class" }}compare{{ end }}
 {{ define "main" }}
   {{- $slug := path.Base (path.Dir .File.Path) -}}
-  {{- $orig := site.GetPage (printf "/original/%s" $slug) -}}
+  {{- $orig := site.GetPage (printf "/original/capabilities/%s" $slug) -}}
   <article class="compare-article">
     <p class="crumb"><a href="{{ site.Home.RelPermalink }}">一覧</a>{{ with .Params.category }} · {{ . }}{{ end }}{{ if .Params.core }} · core{{ end }}</p>
     {{ partial "view-switch.html" . }}

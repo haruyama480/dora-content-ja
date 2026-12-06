@@ -17,7 +17,7 @@
     {{- if eq $slug "" -}}
       {{- $url = printf "%s%s" ("capabilities/" | relURL) $suffix -}}
     {{- else if eq .Page.Section "original" -}}
-      {{- $url = printf "%s%s" (printf "original/%s/" $slug | relURL) $suffix -}}
+      {{- $url = printf "%s%s" (printf "original/capabilities/%s/" $slug | relURL) $suffix -}}
     {{- else -}}
       {{- $url = printf "%s%s" (printf "capabilities/%s/" $slug | relURL) $suffix -}}
     {{- end -}}
