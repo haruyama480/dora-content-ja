@@ -31,7 +31,7 @@ hugo server --source site
 
 記事中の `/capabilities/...` は、日本語ではこのサイトの記事へ、原文では `/original/capabilities/...` へリンクします。`/research/`、`/guides/`、`/quickcheck/` などは dora.dev へリンクします。
 
-ドキュメントは Copyright 2026 Google LLC、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。日本語は原文の翻訳です。
+ドキュメントは Copyright 2026 Google LLC、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。日本語は [PLaMo 3 Translate](https://huggingface.co/pfnet/plamo-3-translate-31b) による翻訳です。
 
 ## 翻訳コマンド
 ```

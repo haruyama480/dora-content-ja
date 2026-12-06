@@ -19,6 +19,7 @@ ja/capabilities/<slug>/index.md
   ```
 - 図は原文のファイルを、参照している記事と同じディレクトリに置く。図の中の英語は訳さない。
 - 確認用サイトは `site/` に置く。ビルド時に `ja/capabilities` と `original/capabilities` をマウントする。原文は一覧には出さず、各記事の「原文」から同じUIで表示する。翻訳ファイルは `site/` に移さない。
+- この日本語訳は capabilities 全体の翻訳であり、独立した長文の公表物に当たる。サイトのフッター、一覧、README に「PLaMo 3 Translate による翻訳」と書く。記事本文と出典の引用には書かない。
 
 ## 訳し方
 
