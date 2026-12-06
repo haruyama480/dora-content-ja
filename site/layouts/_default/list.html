@@ -2,20 +2,20 @@
   {{- if .IsHome -}}
     <h1>{{ .Title }}</h1>
     {{ .Content }}
-    {{- $sections := slice -}}
-    {{- range site.Sections -}}
-      {{- if ne .Section "original" -}}
-        {{- $sections = $sections | append . -}}
+    <ul class="catalog">
+      {{- $sections := slice -}}
+      {{- range site.Sections -}}
+        {{- if ne .Section "original" -}}
+          {{- $sections = $sections | append . -}}
+        {{- end -}}
       {{- end -}}
-    {{- end -}}
-    {{- if eq (len $sections) 1 -}}
-      {{ partial "catalog.html" (index $sections 0) }}
-    {{- else -}}
-      {{- range $sections -}}
-        <h2 class="catalog-group">{{ .Section }}</h2>
-        {{ partial "catalog.html" . }}
-      {{- end -}}
-    {{- end -}}
+      {{- range sort $sections "Section" }}
+      <li>
+        {{- $pages := partial "descendant-articles.html" . -}}
+        <a href="{{ .RelPermalink }}">{{ .Section }}</a> {{ len $pages }} 記事
+      </li>
+      {{- end }}
+    </ul>
   {{- else -}}
     {{- if .File -}}
       {{ partial "article.html" . }}
