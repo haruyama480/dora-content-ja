@@ -27,7 +27,7 @@ func loadCorpus(root string) (policy, glossary string, err error) {
 	if err != nil {
 		return "", "", err
 	}
-	glossaryBytes, err := os.ReadFile(filepath.Join(root, "capabilities", "GLOSSARY.md"))
+	glossaryBytes, err := os.ReadFile(filepath.Join(root, "ja", "GLOSSARY.md"))
 	if err != nil {
 		return "", "", err
 	}

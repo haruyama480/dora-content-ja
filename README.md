@@ -7,7 +7,7 @@
 ```text
 ja/capabilities/          日本語訳（34記事）
 original/capabilities/    英語原文（34記事）
-capabilities/GLOSSARY.md  用語対応表
+ja/GLOSSARY.md          用語対応表
 site/                     確認用サイト（Hugo。翻訳本文は置かない）
 ```
 

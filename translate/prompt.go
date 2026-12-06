@@ -48,7 +48,7 @@ func systemPrompt(policy, glossary string) string {
 	b.WriteString(outputContract)
 	b.WriteString("\n===== TRANSLATION_POLICY.md =====\n")
 	b.WriteString(strings.TrimSpace(policy))
-	b.WriteString("\n\n===== capabilities/GLOSSARY.md =====\n")
+	b.WriteString("\n\n===== ja/GLOSSARY.md =====\n")
 	b.WriteString(strings.TrimSpace(glossary))
 	b.WriteByte('\n')
 	return b.String()
