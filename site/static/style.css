@@ -161,6 +161,26 @@ pre {
   font-weight: 500;
 }
 
+.callout-body > :first-child {
+  margin-top: 0;
+}
+
+.callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+.report-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.report-gallery img {
+  width: 10rem;
+  height: auto;
+}
+
 .catalog {
   list-style: none;
   padding: 0;

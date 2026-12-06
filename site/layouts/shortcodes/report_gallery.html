@@ -1,0 +1,12 @@
+<div class="report-gallery">
+{{- range seq 1 20 -}}
+  {{- $img := $.Get (printf "img_%d" .) -}}
+  {{- if $img -}}
+    {{- $url := partial "content-link-url.html" (dict "dest" ($.Get (printf "url_%d" .)) "page" $.Page) -}}
+    {{- $src := partial "content-link-url.html" (dict "dest" $img "page" $.Page) -}}
+    <a href="{{ $url }}">
+      <img src="{{ $src }}" alt="{{ or ($.Get (printf "alt_%d" .)) ($.Get (printf "title_%d" .)) }}">
+    </a>
+  {{- end -}}
+{{- end -}}
+</div>

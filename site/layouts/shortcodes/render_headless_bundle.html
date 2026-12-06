@@ -1,0 +1,7 @@
+{{- $path := .Get 0 -}}
+{{- if eq .Page.Section "original" -}}
+  {{- $path = printf "original/%s" (strings.TrimPrefix "/" $path) -}}
+{{- end -}}
+{{- with site.GetPage $path -}}
+{{- .Content -}}
+{{- end -}}
