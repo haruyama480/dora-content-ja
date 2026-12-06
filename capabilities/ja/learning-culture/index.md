@@ -3,54 +3,72 @@ title: "Learning culture"
 date: 2023-03-22T13:43:36Z
 category: climate for learning
 draft: false
-headline: "Learning cultureを育て、そのorganizational performanceへのimpactを理解する。"
-summary: "Learningに対するcultureのattitudesとそれがvaluedされているかどうか。例えば、learningはcontinued progressのためにessentialと見なされていますか？Learningはcostとして、またはinvestmentとして考えられていますか？これはorganizationのlearning cultureのmeasureです。"
+headline: "学習文化を醸成し、それが組織のパフォーマンスに与える影響を把握しましょう。"
+summary: "学習に対する文化の姿勢や、それが重視されているかどうか。例えば、学習は継続的な進歩に不可欠なものと見なされているか。学習はコストと見なされているか、それとも投資と見なされているか。これは組織の学習文化を測る指標となる。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/learning-culture/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/learning-culture/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/learning-culture/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/learning-culture/index.md` です（CC-BY-4.0）。
 
-[DORA](https://dora.dev) teamからのresearchは、learningをvalueするorganizational cultureが以下でsoftware delivery performanceに寄与することを示しています：
+[DORA](https://dora.dev)チームの研究によると、学習を重視する組織文化は、
+以下のような形でソフトウェアデリバリーのパフォーマンス向上に寄与することが示されています。
 
-- Increased deployment frequency
-- Reduced lead time for changes、time to restore service、およびchange failure rate
-- Strong team culture
+-   デプロイ頻度の向上
+-   変更のリードタイム、サービス復旧時間、および変更失敗率の低減
+-   強固なチーム文化
 
-Organizationのclimate for learningは、organizationがlearningをstrategicとして扱う程度に直接関連しています：
+組織における学習環境は、組織が学習をどの程度戦略的に捉えているかと
+直接的に関連しています。
 
-- Organizationはlearningをgrowthのために必要なinvestmentと見なしていますか？
-- Learningは必要だがgrudginglyに行われるburdenとして見られていますか？
-- Learningは完全にavoidされていますか？
+-  組織は学習を、成長に必要な投資と捉えているか？
+-  学習は必要な負担と見なされ、渋々行われているか？
+-  学習が完全に避けられているか？
 
-Accountingなどの他の領域で行われたresearchも、climate for learningがperformance gainsを予測することを示しています。
+会計学など他の分野で行われた研究でも、学習環境がパフォーマンス向上の
+予測因子となることが示されています。
 
-## How to implement a learning culture
+## 学習文化を定着させる方法
 
-Learningをimprovementのkeyとして、およびinvestmentとして見ることによって、organizationがclimate for learningを作成するのを助けることができます。Learningを直接supportするために取ることができるいくつかのstepsには以下が含まれます：
+学習を改善の鍵であり、投資であると捉えることで、組織に学習しやすい環境を醸成できる。学習を直接的に支援するために取れる具体的な施策には、以下のようなものがある。
 
--   **Training budgetを作成し、内部でそれをadvocateする。** Formal education opportunitiesの背後にresourcesを置くことによって、organizationがclimate of learningをどれだけvalueしているかをemphasizeします。
--   **Teamがinformal learningにengageするためのresourcesと、ideasをexploreするためのspaceを持っていることを確認する。** Learningはしばしばformal educationの外で起こります。3MやGoogleなどの一部のcompaniesは、focused free-thinkingとside projectsのexplorationのためにtimeのportionをset asideします。
--   **Failすることをsafeにする。** Failureがpunishedされる場合、人々は新しいことをtryしません。Failuresをlearnするためのopportunitiesとして扱い、processesとsystemsをどのように改善するかをwork outするためにblameless post-mortemsをholdします。人々がreasonable risksを取ることについてcomfortableに感じるのを助け、innovationのcultureを作成します。
--   **Informationをshareするためのopportunitiesとspacesを作成する。** Weekly lightning talksをholdするか、monthly lunch-and-learnsのためのresourcesをofferするかにかかわらず、employeesがknowledgeをshareするためのregular cadence of opportunitiesをset upします。
--   **Continued educationのためのresourcesを利用可能にする。** 例えば、conferencesに出席することは、新しいtechnologyとcase studiesへのexposure、およびpeersとのnetworkingの両方にとって重要です。
+-   **研修予算を策定し、社内でその必要性を訴える。** 正式な教育機会にリソースを配分することで、組織がいかに学習環境を重視しているかを強調する。
+-   **チームがインフォーマルな学習に取り組むためのリソースと、アイデアを模索できる場を確保する。** 学習は多くの場合、正式な教育の枠外で起こる。3MやGoogleなどの企業では、集中して自由に考え、サイドプロジェクトを模索するための時間を別途設けている。
+-   **失敗を恐れない風土を作る。** 失敗が罰せられる環境では、人々は新しいことに挑戦しなくなる。失敗を学習の機会として捉え、プロセスやシステムの改善策を練り上げるために、責任を問わないポストモーテムを実施する。人々が適度なリスクを安心して取れるようにし、イノベーションの文化を醸成する。
+-   **情報を共有する機会と場を設ける。** 週次のライトニングトークの開催や、月例のランチ＆ラーンのためのリソース提供など、従業員が知識を共有できる機会を定期的に設ける。
+-   **継続的な学習のためのリソースを整備する。** 例えば、カンファレンスへの参加は、新技術やケーススタディに触れるだけでなく、同業者とのネットワークを築く上でも重要である。
 
-## Ways to improve your learning culture
+## 学習文化を向上させる方法
 
-Climate for learningをbuildし続けることは、organizationがlearningをどのようにencourageしinvestするかに直接関連しています。以下は、organizationがlearningが重要でgrowthのために必要であることを示すことができるいくつかの方法です：
+学習環境を継続的に構築していくことは、組織がいかに学習を奨励し、
+投資するかに直結する。組織が学習を成長にとって重要かつ不可欠なものであると示すための、
+いくつかの方法を以下に挙げる。
 
--   **Regular lunchtime meetings ("brownbags")をholdし、1人が新しいtechでworkingしているprojectについて、またはinvestigatingしていることについてpresentする。** Presentationsをteam membersの間でrotateし、presentingのために人々をrewardします。
--   **人々がconferencesに出席したとき、presentationsやtrip reportsを通じて新しいideasをshareさせる。** Networkingと新しいtechnologiesとideasへのexposureを増やすためにregular meetupsやmini-conferencesをhostすることさえできます。
--   **人々がcertificationsやexternal trainingsを取得することをencourageする。** External trainingsのcostsをcoverし、normal work activityの一部であるstudy groupsを形成することによってこれを助けることができます。
+-   **定期的なランチタイムミーティング（「ブラウンバッグ」）を設け、
+    誰かが新しい技術を用いたプロジェクトや、調査中の内容について
+    発表する機会を作る。** 発表者をチームメンバー間で交代させ、
+    発表した人にインセンティブを与える。
+-   **カンファレンスに参加した人には、プレゼンテーションや
+    報告会を通じて新しいアイデアを共有してもらう。** さらに、定期的なミートアップや
+    ミニカンファレンスを開催して、ネットワーキングを促進し、
+    新しい技術やアイデアに触れる機会を増やすこともできる。
+-   **資格取得や外部研修の受講を奨励する。** 外部研修の費用を
+    負担したり、通常の業務活動の一環として勉強会を
+    設けたりすることで、これを支援できる。
 
-## Ways to measure learning culture
+## 学習文化を測定する方法
 
-Climate for learningをmeasureする最も効果的な方法は、employeesをsurveyすることです。Well-designed itemsとconstructsを使用し、rigorousで良い[psychometric properties](https://wikipedia.org/wiki/Psychometrics)の[discriminant](https://wikipedia.org/wiki/Discriminant_validity)と[convergent](https://wikipedia.org/wiki/Convergent_validity) validityとreliability（すべてstatistical measures）を示します。目標は、teamsがlearningがorganization全体でencouragedされsupportedされていると感じることです。
+学習環境を測定する最も効果的な方法は、従業員にアンケートを実施することである。適切に設計された項目と構成概念を用い、[判別](https://wikipedia.org/wiki/Discriminant_validity)妥当性と[収束](https://wikipedia.org/wiki/Convergent_validity)妥当性、および信頼性（すべて統計的指標）において優れた[心理計量的特性](https://wikipedia.org/wiki/Psychometrics)を備えたものを使用すること。目標は、組織全体で学習が奨励され、支援されているとチームが実感できるようにすることである。
 
-[An empirical analysis of the levers of control framework](https://www.sciencedirect.com/science/article/pii/S0361368207000049)の記事で提示されたresearchは、人々がorganizationについての以下のstatementsにagreeまたはdisagreeする程度に基づいてlearning cultureをmeasureできることを示しています：
+論文 [An empirical analysis of the levers of control framework](https://www.sciencedirect.com/science/article/pii/S0361368207000049) で提示された研究では、組織に関する以下の記述に人々がどの程度同意または反対するかに基づいて、学習文化を測定できることが示されている。
 
-- Learning is the key to improvement.
-- Once we quit learning we endanger our future.
-- Learning is viewed as an investment, not an expense.
+-   学習は改善の鍵である。
+-   学習を止めてしまえば、自らの未来を危うくすることになる。
+-   学習は費用ではなく、投資として捉えられている。
 
-DORAからのresearchは、climate for learningがsoftware delivery performanceおよびorganizational performanceのsignificant predictorであることを示しています。他のstudiesは、climate for learningがorganizational performance gainsを予測することを示しています。
+DORAの研究では、学習環境がソフトウェアデリバリーのパフォーマンスおよび組織パフォーマンスの重要な予測因子であることが示されている。他の研究でも、学習環境が組織パフォーマンスの予測因子であることが示されており、学習への投資や学習を重視する文化の醸成は、組織にとって有効な戦略といえる。
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、[Google Cloud DevOps ページ](https://cloud.google.com/devops)を参照してください。
+-   当社の DevOps [リサーチプログラム](https://www.devops-research.com/research.html)をご覧ください。
+-   [DORA クイックチェック](/quickcheck/)を受けて、業界全体と比較して自社がどのような状況にあるかを把握してください。

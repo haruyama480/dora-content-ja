@@ -5,33 +5,134 @@ slug: pervasive-security
 core: true
 category: fast feedback
 draft: false
-headline: "Delivery speedをcompromisingすることなくsoftware development lifecycleにsecurityをbuildする。"
-summary: |
-    Software development processのdesignとtesting phasesにsecurityをintegratingすることによって、software delivery lifecycle (SDLC)のearlierにsecurity concernsをaddressする。このprocessには、applicationsのsecurity reviewsをconductingすること、applicationsのdesignとdemo processにinfosec teamをincludingすること、pre-approved security librariesとpackagesをusingすること、およびautomated test suiteの一部としてsecurity featuresをtestingすることが含まれます。
+headline: "デリバリー速度を損なうことなく、ソフトウェア開発ライフサイクルにセキュリティを組み込め。"
+summary: "ソフトウェア開発ライフサイクル（SDLC）のより早い段階で、ソフトウェア開発プロセスの設計およびテストフェーズにセキュリティを組み込むことで、セキュリティ上の懸念に対処する。このプロセスには、アプリケーションのセキュリティレビューの実施、アプリケーションの設計およびデモプロセスへの情報セキュリティチームの参画、事前承認済みのセキュリティライブラリやパッケージの使用、および自動テストスイートの一環としてのセキュリティ機能のテストが含まれる。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/pervasive-security/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/pervasive-security/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/pervasive-security/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/pervasive-security/index.md` です（CC-BY-4.0）。
 
-Securityはeveryoneのresponsibilityです。[2016 State of DevOps Report](/research/2016/2016-state-of-devops-report.pdf) (PDF) researchは、high-performing teamsがlow-performing teamsよりもsecurity issuesをremediatingすることに50 percent less timeをspendすることを示しています。Information security (InfoSec) objectivesをdaily workによりbetterにintegratingすることによって、teamsはhigher levelsのsoftware delivery performanceをachieveし、よりsecureなsystemsをbuildできます。このideaは*shifting left*としてもknownです。なぜならsecurity concernsを含むconcernsがsoftware development lifecycleのearlierにaddressedされるからです（つまり、left-to-right schedule diagramのleft）。
+セキュリティは全員の責任である。
+[2016 State of DevOps Report](/research/2016/2016-state-of-devops-report.pdf)
+(PDF) の調査によると、パフォーマンスの高いチームは、パフォーマンスの低いチームに比べて、セキュリティ問題の修正に費やす時間を50%削減できている。情報セキュリティ（InfoSec）の目標を日々の業務により適切に組み込むことで、チームはソフトウェアデリバリーのパフォーマンスを向上させ、よりセキュアなシステムを構築できる。
+この考え方は「シフティングレフト（shifting left）」としても知られている。これは、セキュリティ上の懸念を含む諸課題に、ソフトウェア開発ライフサイクルのより早い段階で対処する（つまり、左から右へ流れるスケジュール図において「左」へ寄せる）ためである。
 
-Software developmentでは、少なくともこれらの4つのactivitiesがあります：design、develop、test、およびrelease。Traditional software development cycleでは、testing（security testingを含む）はdevelopmentがcompleteした後にhappensします。これはtypicallyにteamがarchitectural flawsを含むsignificant problemsをdiscoversすることを意味し、それらはfixするのがexpensiveです。
+ソフトウェア開発には、少なくとも「設計」「開発」「テスト」「リリース」という4つの活動がある。従来のソフトウェア開発サイクルでは、テスト（セキュリティテストを含む）は開発完了後に行われる。これは通常、チームがアーキテクチャ上の欠陥を含む重大な問題を発見し、それらの修正に多大なコストがかかることを意味する。
 
-Defectsがdiscoveredされた後、developersはcontributing factorsとそれらをfixする方法をfindしなければなりません。Complex production systemsでは、それは通常single causeではありません。代わりに、それはしばしばdefectをcauseするためにinteractするseriesのfactorsです。Security、performance、およびavailabilityをinvolvingするdefectsはremedyするのにexpensiveでtime-consumingです。それらはしばしばarchitectural changesをrequireします。Defectをfindし、solutionをdevelopし、fixをfullyにtestするためにrequiredされるtimeはunpredictableです。これはdelivery datesをfurtherにpush outできます。
+欠陥が発見された後、開発者はその原因となる要因を特定し、修正方法を検討しなければならない。複雑な本番システムでは、原因は通常単一ではなく、多くの場合、複数の要因が相互に作用して欠陥が発生する。セキュリティ、パフォーマンス、可用性に関わる欠陥の修正には多大なコストと時間がかかり、多くの場合、アーキテクチャの変更が必要となる。欠陥の特定、解決策の策定、および修正の十分なテストに要する時間は予測不能である。これにより、デリバリー期日がさらに後ろ倒しになる可能性がある。
 
-Continuous deliveryはproduct全体を通じてqualityをbuildingするconceptをlean thinkingからborrowsします。W. Edwards Demingが[Fourteen Points for the Transformation of Management](https://deming.org/explore/fourteen-points?apartner=aarp)でsaysするように、"Cease dependence on inspection to achieve quality. Eliminate the need for inspection on a mass basis by building quality into the product in the first place." このmodelでは、純粋にphased approachをtakingするのではなく、developersはproduct lifecycle全体を通じて[work in small batches](/capabilities/working-in-small-batches)をdesignおよびdeliverするためにsecurityとtesting expertsとworkします。
+継続的デリバリーは、リーン思考から、プロセス全体を通じて製品に品質を組み込むという概念を取り入れている。W. エドワーズ・デミングは、その『[マネジメント変革のための14か条](https://deming.org/explore/fourteen-points?apartner=aarp)』の中で、「品質確保のために検査に依存することをやめよ。そもそも製品に品質を組み込むことで、大量検査の必要性をなくせ」と述べている。このモデルでは、単なるフェーズ分けによるアプローチではなく、開発者がセキュリティやテストの専門家と連携し、製品ライフサイクル全体を通じて[小規模バッチでの作業](/capabilities/working-in-small-batches)を設計し、提供する。
 
-[DORA](/research/2016/2016-state-of-devops-report.pdf) (PDF)からのresearchは、processのendでsecurity concernsをtestingする代わりにsecurityをeveryoneのdaily workの一部にmakingすることによってteamsがbetter outcomesをachieveできることを示しています。これはsecurity testingとcontrolsをdevelopment、QA、およびoperationsのdaily workにintegratingすることを意味します。Ideally、このworkの多くはautomatedされ、deployment pipelineにputできます。これらのactivitiesをautomatingすることによって、controlsがeffectivelyにoperatingしていることをdemonstrateするためのevidenceをon demandにgenerateできます。このinformationはauditors、assessors、およびvalue streamでworkingするanyone elseにusefulです。
+[DORA](/research/2016/2016-state-of-devops-report.pdf)
+(PDF) の調査によると、プロセスの最後にセキュリティ上の懸念をテストするのではなく、セキュリティを全員の日常業務の一部とすることで、チームはより良い成果を得られることが示されている。これは、セキュリティテストと管理策を、開発、QA、および運用の日常業務に統合することを意味する。理想的には、こうした作業の多くを自動化し、デプロイメントパイプラインに組み込むことができる。これらの活動を自動化することで、管理策が効果的に機能していることを証明するエビデンスをオンデマンドで生成できる。こうした情報は、監査人や評価者、およびバリューストリームに携わるすべての人にとって有用である。
 
-## How to implement improved security quality
+## セキュリティ品質を向上させる方法
 
-Security review processを"left"またはsoftware development lifecycleのearlierにshiftingすることはtraditional information security methodsからのいくつかのchangesをrequiresしますが、closer inspectionではtraditional software development methodsからのsignificant deviationではありません。
+セキュリティレビュープロセスをソフトウェア開発ライフサイクルの「左方」、つまりより早い段階で移行するには、従来の情報セキュリティ手法からいくつかの変更が必要となるが、詳しく検討すれば、従来のソフトウェア開発手法から大きく逸脱するものではない。
 
-### Get InfoSec involved in software design
+### ソフトウェア設計に情報セキュリティチームを関与させる
 
-InfoSec teamはすべてのprojectsのdesign phaseにinvolvedされるべきです。Project designがbeginsするとき、security reviewはdesignをdevelopment stageにreleasingするためのgating factorとしてaddedできます。このreview processはdevelopment processのfundamental changeをrepresentするかもしれません。このchangeはdeveloper trainingをrequireするかもしれません。また、InfoSec teamのstaffをincreaseし、changeのためのorganizational supportをprovideすることをrequireするかもしれません。InfoSecをincludingすることはorganizationのchangeをrepresentするかもしれませんが、designに新しいstakeholdersをincludingすることは新しいconceptではなく、benefitsをconsideringするときにembracedされるべきです。
+情報セキュリティチームは、すべてのプロジェクトの設計フェーズに関与すべきである。プロジェクトの設計が始まる際、設計を開発ステージへ移行させるためのゲート条件として、セキュリティレビューを追加することができる。このレビュープロセスは、開発プロセスにおける根本的な変更となる可能性がある。この変更に伴い、開発者向けのトレーニングが必要になる場合がある。また、情報セキュリティチームの人員を増員し、組織としてこの変更を後押しする必要があるかもしれない。情報セキュリティチームを関与させることは組織にとって変化を伴うかもしれないが、設計に新しいステークホルダーを参画させることは新しい概念ではなく、そのメリットを考慮すれば積極的に取り入れるべきである。
 
-### Develop security-approved tools
+### セキュリティ承認済みツールを開発する
 
-InfoSec teamからのinputを含むpreapproved librariesとtoolsをdevelopersにprovidingすることはdeveloper codeをstandardizeするのをhelpできます。Standard codeをusingすることは...
+情報セキュリティチームの知見を取り入れた、事前承認済みのライブラリやツールを開発者に提供することで、開発者のコードを標準化できる。標準的なコードを使用することで、情報セキュリティチームによるコードレビューが容易になる。また、標準コードを利用すれば、自動化テストによって開発者が事前承認済みのライブラリを使用しているかを確認できる。情報セキュリティチームは通常、開発者やテスターに比べて人員が不足しているため、これにより情報セキュリティチームからのインプットや影響力を拡大させることにもつながる。
+
+### 自動テストの導入
+
+セキュリティテストを
+[自動テスト](/capabilities/test-automation)
+プロセスに組み込むことで、手動レビューを必要とせず、大規模なコードの
+[継続的テスト](/capabilities/continuous-integration)
+が可能になる。自動テストは一般的なセキュリティ脆弱性を特定でき、
+継続的インテグレーションパイプラインやビルドプロセスの一環として一律に適用できる。自動テストの導入には、
+初期段階だけでなく、新たなセキュリティテストが特定されるたびに継続的な取り組みとして、
+自動セキュリティテストを設計・開発する必要がある。これは、
+InfoSecチームからのインプットを拡大するもう一つの機会となる。
+
+## よくある落とし穴
+
+チームがセキュリティ・レフトシフトを実現する上で妨げとなる、よくある落とし穴には以下のようなものがある。
+
+-   **InfoSecチームとの連携不足**。最大の過ちは、
+    チームがInfoSecチームと連携しないことである。脅威が至る所に存在し、絶えず発生している現代において、InfoSecは
+    極めて重要な機能である。
+-   **InfoSecチームの人員不足**。InfoSecチームは人員不足に陥りやすい。
+    Verica社のシニアセキュリティエンジニアであるJames Wickett氏は、
+    [大企業において、インフラ担当者10人および開発者100人につきInfoSec担当者1人という比率である](https://blog.xebialabs.com/2017/04/20/10-tips-integrating-security-devops/)
+    と指摘している。
+-   **InfoSecチームへの関与が遅すぎる**。多くの場合、InfoSecチームが関与するのは
+    ソフトウェアデリバリーライフサイクルの終盤であり、その時点では
+    セキュリティ向上に必要な変更を加えることが通常、困難でコストも高くなる。
+-   **一般的なセキュリティリスクへの認識不足**。多くの開発者は、
+    [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+    などの一般的なセキュリティリスクやその防止策について認識していない。
+
+## セキュリティ品質を向上させる方法
+
+以下の取り組みを行うことで、ソフトウェアデリバリーのパフォーマンスとセキュリティ品質を向上させることができます。
+
+-   **セキュリティレビューの実施**。すべての主要な機能に対してセキュリティレビューを実施しつつ、レビュープロセスが開発の妨げにならないようにする。
+-   **事前承認済みコードの構築**。InfoSecチームに、開発者やIT運用担当者が業務で利用できる、事前承認済みで扱いやすいライブラリ、パッケージ、ツールチェーン、およびプロセスを構築してもらう。
+-   **あらゆるフェーズへのセキュリティレビューの統合**。ソフトウェアデリバリーライフサイクル全体の日常業務にInfoSecを組み込む。これには、アプリケーションの設計段階でのInfoSecチームによる意見提供、ソフトウェアデモへの出席、およびデモ中のフィードバック提供が含まれる。
+-   **セキュリティテストの実施**。事前承認済みコードを使用すべき箇所を含め、自動化テストプロセスの一環としてセキュリティ要件をテストする。
+-   **InfoSecチームをデモに招待**。アプリケーションのデモにInfoSecチームを参加させることで、セキュリティ上の脆弱性を早期に発見でき、修正のための十分な時間を確保できる。
+
+## セキュリティ品質の測定方法
+
+上述の改善策に基づき、セキュリティを
+以下の方法で測定できます。
+
+<table>
+  <colgroup>
+    <col width="30%">
+    <col width="35%">
+    <col width="35%">
+  </colgroup>
+<thead>
+<tr>
+<th><strong>検証項目</strong></th>
+<th><strong>測定内容</strong></th>
+<th><strong>目標</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>機能にセキュリティレビューが実施されているか</td>
+<td>設計プロセスの早期段階でセキュリティレビューが行われる機能の割合。</td>
+<td>この割合は時間の経過とともに上昇すべきである。</td>
+</tr>
+<tr>
+<td>セキュリティレビューが開発サイクルを遅延させているか</td>
+<td>レビューによって開発プロセスに付加される時間。</td>
+<td>セキュリティレビューに要する時間は、合意された最小値に達するまで短縮されるべきである。</td>
+</tr>
+<tr>
+<td>セキュリティがデリバリーライフサイクルにどの程度統合されているか</td>
+<td>ソフトウェアデリバリーライフサイクルの各ステップにおける情報セキュリティ（InfoSec）の関与度。例えば、ソフトウェア開発ライフサイクルの各ステージ（設計、開発、テスト、リリース）で記録されたセキュリティレビューの件数を測定できる。</td>
+<td>この値は、情報セキュリティがライフサイクルに完全に統合されていることを示す水準に達するまで上昇すべきである。</td>
+</tr>
+<tr>
+<td>自動テストがセキュリティ要件をカバーしているか</td>
+<td>自動テストの作成における情報セキュリティチームの関与。情報セキュリティチームがテストプロセスへの関与を深めるにつれ、自動テストプロセスに含まれるセキュリティ要件の件数または割合。</td>
+<td>この割合は時間の経過とともに上昇すべきである。</td>
+</tr>
+<tr>
+<td>事前承認済みのライブラリ、パッケージ、ツールチェーン、およびプロセスの利用状況</td>
+<td>初期段階では、情報セキュリティチームがツール開発に関与しているか。作業が進むにつれて、利用可能な情報セキュリティ承認済みのライブラリ、パッケージ、ツールチェーンの数、または開発・運用チームが使用しているこれらのリソースの数。</td>
+<td>組織がツールに対する情報セキュリティの監督体制が適切なレベルにあると合意するまで、関与度は時間の経過とともに高まるべきである。同様に、使用されている事前承認済みツールの割合または数は、チームが情報セキュリティによって作成または承認されたすべてのツールを使用するまで増加すべきである。</td>
+</tr>
+</tbody>
+</table>
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)をご覧ください。
+-   ウェブアプリケーションにおける最も重大なセキュリティリスク 10 項目の一覧については、
+    [OWASP Top 10](https://owasp.org/www-project-top-ten/)をご覧ください。
+-   [Site Reliability Engineering (SRE) の書籍](https://landing.google.com/sre/books/)をお読みください。
+-   当社の DevOps
+    [リサーチプログラム](/)をご覧ください。
+-   [DORA クイックチェック](/quickcheck/)を受けて、
+    業界全体と比較してご自身の立ち位置を把握してください。

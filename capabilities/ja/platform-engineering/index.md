@@ -7,37 +7,86 @@ date: 2025-12-08
 updated: 2026-01-12
 category: AI
 draft: false
-headline: "Platformは、AIのbenefitsがorganization全体でscaleすることをallowするautomated、secure pathwaysをprovidesします。"
-summary: "Platform engineeringは、cloud-native eraでsoftware engineering organizationsのためのself-service capabilitiesをenableするtoolchainsとworkflowsをdesigningおよびbuildingするdisciplineです。Platform engineersは、applicationのentire lifecycleのoperational necessitiesをcoveringする'Internal Developer Platform'としてmost often referredされるintegrated productをprovideします。"
+headline: "プラットフォームは、AIのメリットを組織全体に展開するための、自動化されたセキュアな経路を提供する。"
+summary: "プラットフォームエンジニアリングとは、クラウドネイティブ時代において、ソフトウェアエンジニアリング組織がセルフサービス機能を活用できるよう、ツールチェーンやワークフローを設計・構築する分野である。プラットフォームエンジニアは、アプリケーションのライフサイクル全体にわたる運用上の要件を網羅した、一般に「内部開発者プラットフォーム」と呼ばれる統合プロダクトを提供する。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/platform-engineering/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/platform-engineering/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/platform-engineering/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/platform-engineering/index.md` です（CC-BY-4.0）。
 
-Platform engineeringは、teams間のsocial interactionsとautomation、self-service、およびrepeatabilityのtechnical aspectsのintersectionにfocusedしたengineersがいるsociotechnical disciplineです。それはtoolchainsとworkflowsをdesigningおよびbuildingすることをinvolvesし、しばしば'Internal Developer Platform'と呼ばれ、shared、high-quality tools、services、および'golden paths'をprovideします。これはdevelopment teamsがapplicationsをsecurely、reliably、およびcompliantな方法でbuild、test、およびdeployすることをeasyにします。
+プラットフォームエンジニアリングとは、チーム間の社会的相互作用と、自動化、セルフサービス、再現性といった技術的側面の接点に焦点を当てた社会技術的分野である。これには、共有可能な高品質なツール、サービス、および「ゴールデンパス」を提供する、しばしば「内部開発者プラットフォーム」と呼ばれるツールチェーンやワークフローの設計・構築が含まれる。これにより、開発チームはアプリケーションを安全かつ信頼性高く、そしてコンプライアンスを遵守した形で容易にビルド、テスト、デプロイできるようになる。
 
-Platformを単なるinfrastructure ticketsのcollectionとしてviewingするのではなく、それはdevelopersのためにspecificallyにdesignedされたinternal productとしてbestにunderstoodされます。[2025](/research/2025/dora-report/)までに、adoptionはnearly universalになり、organizationsの90%がinternal developer platformのuseをreportingし、76%がdedicated platform teamsをestablishingしました。そのprimary functionはunderlying complexityをabstract awayすることであり、teamsがinfrastructure、security、およびoperational hurdlesをnavigatingするのではなくuser valueをdeliveringすることにfocusすることをallowingします。
+プラットフォームを単なるインフラストラクチャチケットの集合体として捉えるのではなく、開発者向けに特別に設計された内部プロダクトとして理解するのが最適である。[2025年](/research/2025/dora-report/)までに、その導入はほぼ普遍的なものとなり、組織の90%が内部開発者プラットフォームを利用していると報告し、76%が専用のプラットフォームチームを設立している。その主な機能は、基盤となる複雑さを抽象化し、チームがインフラ、セキュリティ、運用上のハードルへの対応ではなく、ユーザー価値の提供に集中できるようにすることである。
 
-> When platform quality is high, the effect of AI adoption on organizational performance becomes **strong and positive**. Conversely, when platform quality is low, the effect of AI adoption on organizational performance is negligible.
+> プラットフォームの品質が高い場合、AI導入が組織のパフォーマンスに与える影響は**強く、かつ肯定的**なものとなる。逆に、プラットフォームの品質が低い場合、AI導入が組織のパフォーマンスに与える影響は無視できる程度である。
 
-## The AI angle
+## AIという視点
 
-[DORA's 2025 research](/research/2025/dora-report/)のcentral themeは、**AIはamplifierである**ということです：それはorganizationのexisting strengthsをmagnifyしますが、そのdysfunctionsもです。
+[DORAの2025年の調査](/research/2025/dora-report/)の中心的なテーマは、**AIは増幅器である**ということだ。つまり、組織の既存の強みを増幅させる一方で、機能不全も増幅させてしまう。
 
-Organizationsがcurrently individual developersをAI toolsでequipすることにracingしている一方で、DORA dataはsignificant riskをrevealsします：individual productivity boostsはfrequentlyに"downstream disorder"にlostされます。Coding speedでのgainsはしばしばtesting、security reviews、およびcomplex deployment processesのbottlenecksによってswallowedされます。
+現在、多くの組織が個々の開発者にAIツールを導入しようと競っているが、DORAのデータは重大なリスクを明らかにしている。個人の生産性向上によるメリットが、「ダウンストリームの混乱」によって失われるケースが頻発しているのだ。コーディング速度の向上による成果は、テストやセキュリティレビュー、複雑なデプロイプロセスにおけるボトルネックに飲み込まれてしまうことが多い。
 
-High-quality internal platformはこのriskをmitigatesします。AIのためのessential distributionとgovernance layerとしてactingすることによって。それはAIのpotentialをsystemic organizational improvementsにturnするために必要なautomated、standardized、およびsecure pathwaysをprovidesします。AI-generated codeがconsistentlyにtested、secured、およびdeployedされることをensuringすることによって、platformはstabilityをsacrificingすることなくAIのspeedをharnessすることをorganizationにallowsします。
+高品質な社内プラットフォームは、AIにとって不可欠な配信・ガバナンス層として機能することで、このリスクを軽減する。AIの潜在能力を組織全体の体系的な改善へと転換するために必要な、自動化され、標準化された安全な経路を提供するのだ。AIが生成したコードが一貫してテスト・保護・デプロイされることを保証することで、プラットフォームは組織が安定性を損なうことなく、AIのスピードを活用することを可能にする。
 
-## How to implement quality internal platforms
+## 高品質な社内プラットフォームの導入方法
 
-Internal platformをimproveするために、organizationsはそれをtechnical projectとしてviewingすることを超えて、user-centric、product-centric approachをadoptしなければなりません。
+社内プラットフォームを改善するには、組織はそれを単なる技術的なプロジェクトとして捉えるのではなく、ユーザー中心かつプロダクト中心のアプローチを採用する必要がある。
 
-### Adopt a product management mindset
-Platformはinternal productであり、developersはそのcustomersです。Successful implementationはdeveloper experience (DevEx)にfocusするproduct managerをassigningし、developer needsのdeep understandingにbasedしたstrategic roadmapをcreatingすることをrequiresします。このworkはcritical user journeys—such as "spinning up a new service" or "debugging a production issue"—をmapping outすることによってdrivenされるべきであり、最もsignificantなpoints of frictionをidentifyおよびeliminateします。
+### プロダクトマネジメントの考え方を取り入れる
+プラットフォームは社内プロダクトであり、開発者はその顧客である。導入を成功させるには、開発者体験（DevEx）に特化したプロダクトマネージャーを配置し、開発者のニーズを深く理解した上で戦略的なロードマップを策定することが不可欠だ。この取り組みでは、「新規サービスの立ち上げ」や「本番環境の不具合デバッグ」といった重要なユーザージャーニーをマッピングし、最も大きな摩擦点を特定して解消していく必要がある。
 
-### Proactively "shift down" cognitive load
-Platformのprimary goalは、underlying complexityをabstracting awayすることによってdevelopersのcognitive loadをreduceすることです。DevelopersをKubernetes、cloud networking、またはsecurity policiesのexpertsになることをforcingする代わりに、platform engineersはこのcomplexityをplatform自体に"[shift down](https://cloud.google.com/blog/products/application-development/richard-seroter-on-shifting-down-vs-shifting-left)"すべきです。Simple、self-service "golden paths"をprovidingすることによって、platformはdevelopersがbestをdoすることにfocusすることをenablesします：user valueをdeliveringすること。[2024からのResearch](/research/2024/dora-report/)は、**developer independence**、enabling teamにrelyingすることなくtasksをperformする能力が、teamとindividual levelsの両方でproductivityの5% improvementをresultedしたことをhighlightsします。
+### 認知負荷を積極的に「シフトダウン」する
+プラットフォームの主な目的は、基盤となる複雑さを抽象化することで、開発者の認知負荷を軽減することにある。開発者に Kubernetes やクラウドネットワーキング、セキュリティポリシーのエキスパートになることを強いるのではなく、プラットフォームエンジニアはこの複雑さをプラットフォーム自体へと「[シフトダウン](https://cloud.google.com/blog/products/application-development/richard-seroter-on-shifting-down-vs-shifting-left)」させるべきである。シンプルでセルフサービスな「ゴールデンパス」を提供することで、プラットフォームは開発者が最も得意とすること、すなわちユーザー価値の提供に集中できるようにする。[2024年の調査](/research/2024/dora-report/)では、支援チームに頼らずにタスクを遂行できる能力である**開発者の自立性**が、チームレベルと個人レベルの両方で5%の生産性向上をもたらしたことが強調されている。
 
-### Start with a "minimum viable platform"
-Organizationsはcomprehensive platformをall at onceにbuildするtemptationをavoidすべきです。代わりに、*most common* workflowのためのgolden pathをidentifyし、そのspecific journeyをdemonstrably betterにするためにjust enoughをbuildすべきです。このapproachはteamがvalueをquicklyにdeliverし、crucial feedbackをgatherし、future iterationsのためのmomentumをbuildすることをallowsします。
+### 「実用最小限のプラットフォーム」から始める
+組織は、包括的なプラットフォームを一度に構築したいという誘惑を避けるべきである。代わりに、*最も一般的*なワークフローにおけるゴールデンパスを特定し、その特定のジャーニーが明確に改善される分だけを構築すべきである。このアプローチにより、チームは迅速に価値を提供し、重要なフィードバックを収集し、将来のイテレーションに向けた勢いをつけることができる。
+
+### 拡張性を考慮した設計
+中央のプラットフォームチームがすべてを構築することはできず、またすべきではない。成功するプラットフォームは拡張性を考慮して設計される必要があり、他のチームが標準化された方法で独自のツールやサービスを提供できるようにしなければならない。明確な API と適切に定義されたコントリビューションモデルを用いて構築することで、組織は他のチームのドメイン専門知識を活用でき、プラットフォームチームがボトルネックになるのを防ぐことができる。
+
+### 明確なフィードバックを優先する
+開発者はプラットフォームを利用する際、特に何らかの障害が発生した際に、何が起きているのかを理解する必要がある。[DORAの2025年のデータ](/research/2025/dora-report/)では、ユーザーエクスペリエンスの向上と最も強い相関があるプラットフォーム機能として、「タスクの結果に関する明確なフィードバック」の提供が挙げられている。明確で実用的なフィードバック、ログ、および診断情報を提供することで、開発者はセルフサービスで自律的にトラブルシューティングを行えるようになる。
+
+## なぜ今これが重要なのか
+
+高品質な社内プラットフォームへの投資はもはや選択肢ではなく、AI投資の価値を実現するための不可欠な基盤である。現状では、AIによる個々の生産性の向上は、デプロイやテストプロセスにおける下流のボトルネックによって吸収されてしまうことが多い。
+
+こうしたメリットが得られるまでの期間について、期待値を適切に管理することが重要である。多くの変革と同様に、プラットフォームエンジニアリングはしばしば「Jカーブ」パターンをたどる。組織はまず初期のパフォーマンス向上を経験するが、その後複雑性の増大に伴い一時的に低下し、最終的にプラットフォームが成熟するにつれて、より高いパフォーマンス水準で回復・安定する。
+
+複雑性を抽象化し、デリバリーを自動化するプラットフォームを構築することで、組織はこれらのメリットを安全にスケールさせる「整備された道（paved road）」を作り出すことができる。これは単なるスピードの問題ではなく、リスク軽減の問題である。高品質なプラットフォームは、失敗のコストを低く抑え、復旧を迅速にすることで、実験のための安全な環境を提供する。これにより、プラットフォームエンジニアリングの取り組みは、チケットを管理するコストセンターから、あらゆるチームを加速させるバリュードライバーへと変貌する。
+
+## よくある落とし穴
+
+組織がプラットフォームエンジニアリングに投資する際、よくあるアンチパターンを認識することが、それらを回避するための第一歩となる。
+
+* **「作れば人は来る」という罠：** ユーザーリサーチや検証を行わず、想定に基づいてプラットフォームを構築した場合に起こる。これにより、実際の課題を解決できず、既存のワークフローにも適合しないプラットフォームとなり、結果として導入が進まないことが多い。
+* **「象牙の塔」アプローチ：** 中央のプラットフォームチームが、連携を図らずに上から硬直的な標準を押し付けることで生じる。イネーブラーではなくゲートキーパーとして振る舞うことは開発者の主体性を奪い、しばしば「シャドーIT」による回避策を招く。
+* **「チケット運用」の罠：** プラットフォームチームが、セルフサービスのイネーブラーとしてではなく、インフラチケットの反応型の「自動販売機」のように機能している場合、彼らはトイルから抜け出せないままとなる。これによりボトルネックが生じ、チームが真の価値を提供する一貫した機能を構築することが妨げられる。
+* **「ビッグバン」リリース：** 何かをリリースする前に、すべてを網羅したプラットフォームを構築しようとすることはリスクが高い。「完璧な」プラットフォームがリリースされる頃には、開発者のニーズは変化している可能性が高い。
+* **「画一的」な考え方：** 硬直的な「黄金の檻」を作ることは、異なるチーム（例えばデータサイエンスやモバイル開発）の多様なニーズを考慮できていない。成功するプラットフォームとは、イネーブリングな制約を提供しつつ、チームが特定の業務に適したツールを使用できるよう十分な柔軟性を備えたものである。
+
+## インパクトの測定
+
+プラットフォームのインパクトを測定するには、[ソフトウェアデリバリー指標](/guides/dora-metrics/)と開発者満足度シグナルの両方を活用する。DORAの調査では、プラットフォームは生産性と組織パフォーマンスを向上させる一方で、適切に管理されない場合、スループットや変更の安定性の低下を招くことがあることが分かっている。そのため、バランスト・スコアカードが不可欠である。
+
+* **ソフトウェアデリバリーパフォーマンス:** [変更リードタイム](/guides/dora-metrics/#throughput)、[デプロイ頻度](/guides/dora-metrics/#throughput)、[デプロイ失敗からの復旧時間](/guides/dora-metrics/#throughput)、[変更失敗率](/guides/dora-metrics/#instability)、および[デプロイ手戻り率](/guides/dora-metrics/#instability)を追跡する。プラットフォームチームはこれらを用いて自らのパフォーマンスを測定し、アプリケーションチームはプラットフォームから提供されるこれらの指標を参照して、自身の業務への影響を把握すべきである。
+* **開発者満足度 (DevEx):** CSATやネットプロモータースコア (NPS) を用いて定期的に開発者にアンケートを実施し、センチメントを追跡する。これは、プラットフォームの改善を開発者の生産性に直接結びつける上で極めて重要である。
+* **導入と定着:** [H.E.A.R.T. フレームワーク](https://cloud.google.com/transform/unlocking-product-success-by-combining-dora-and-heart/)を用いて、新規チームがプラットフォームにオンボーディングする率と、継続して利用する率を測定する。
+* **タスクの成功:** 開発者がプラットフォーム上で主要なワークフローを完了する際の効率性と有効性を測定する。
+
+## DORA のその他のリソース
+
+プラットフォームエンジニアリングに関する詳細は、以下の刊行物を参照してください。
+
+* [DORA AI ケイパビリティモデルレポート](/ai/capabilities-model/report/)
+* [2025 State of AI-assisted Software Development](/research/2025/dora-report/)
+* [2024 Accelerate State of DevOps Report](/research/2024/dora-report/)
+* [2023 Accelerate State of DevOps Report](/research/2023/dora-report/)
+
+
+## 次のステップ
+
+* [Google Cloud でプラットフォーム エンジニアリングに取り組む](https://cloud.google.com/solutions/platform-engineering)
+* ブログ記事を読む: [Google の実践手法：プラットフォーム エンジニアリング ガイド](https://cloud.google.com/blog/products/application-modernization/a-guide-to-platform-engineering)
+* ブログ記事を読む: [DORA と H.E.A.R.T. を組み合わせてプロダクトの成功を実現する](https://cloud.google.com/transform/unlocking-product-success-by-combining-dora-and-heart/)
+* [DORA クイックチェック](/quickcheck/)を受けて、チームのソフトウェア デリバリー パフォーマンスのベースラインを把握しよう。

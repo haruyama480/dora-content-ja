@@ -4,50 +4,78 @@ date: 2023-03-22T13:43:36Z
 category: climate for learning
 core: true
 draft: false
-headline: "人々がjobを行うためのtoolsとresourcesを持っていることを保証すること、および彼らのskillsとabilitiesをよく活用することの重要性について知る。"
-summary: "Everybodyはjob satisfactionがどのように感じるかを知っています。それはchallengingでmeaningfulなworkを行い、skillsとjudgmentを行使することをempoweredされていることです。Job satisfactionがあるところでは、employeesは自分のbestをworkに持ち込みます：彼らのengagement、creativity、およびstrongest thinking。"
+headline: "社員が業務を遂行するためのツールやリソースを確実に整備し、彼らのスキルや能力を有効に活用することの重要性について知ってください。"
+summary: "仕事へのやりがいがどのようなものか、誰もが知っている。それは、やりがいがあり意義深い仕事に取り組み、スキルや判断力を存分に発揮できることだ。仕事にやりがいを感じていれば、従業員はエンゲージメントや創造性、そして最高の思考力といった、持てる力を最大限に発揮して仕事に臨む。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/job-satisfaction/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/job-satisfaction/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/job-satisfaction/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/job-satisfaction/index.md` です（CC-BY-4.0）。
 
-[DORA](https://dora.dev)によって行われた早期のanalysisは、job satisfactionがorganizational performanceのpredictorであることを発見しました。Meaningfulなworkを行うengagedなemployeesを持つことはbusiness valueを推進します。
+[DORA](https://dora.dev)
+による初期分析の結果、職務満足度が組織のパフォーマンスを予測する指標となることが明らかになった。意義のある仕事に従事し、意欲的に取り組む従業員こそが、ビジネス価値を創出する。
 
-Everybodyはjob satisfactionがどのように感じるかを知っています。それはchallengingでmeaningfulなworkを行い、skillsとjudgmentを行使することをempoweredされていることです。Job satisfactionがあるところでは、employeesは自分のbestをworkに持ち込みます：彼らのengagement、creativity、およびstrongest thinking。結果は、technologyを含むbusinessのあらゆる領域でのより多くのinnovationです。
+職務満足度がどのような感覚であるかは、誰もが知っている。それは、やりがいがあり意義のある仕事に取り組み、自身のスキルや判断力を発揮できる権限を与えられている状態のことだ。職務満足度が高い環境では、従業員はエンゲージメント、創造性、そして最高の思考力という、持てる力を最大限に発揮して仕事に臨む。その結果、テクノロジー分野を含むビジネスのあらゆる領域で、より多くのイノベーションが生まれる。
 
-Job satisfactionのbenefitsに関してはvirtuous circleがあります。人々はemployersによってsupportedされていると感じるとき、workを行うためのtoolsとresourcesを持っているとき、およびjudgmentがvaluedされていると感じるときにより良いworkを行います。より良いworkはより高いsoftware delivery performanceにつながり、それはより高いorganizational performanceにつながります。
+職務満足度がもたらすメリットには、好循環が存在する。雇用主からサポートされていると感じ、業務を遂行するためのツールやリソースが揃い、自身の判断が尊重されていると感じるとき、人々はより良い成果を出す。より良い成果はソフトウェアデリバリーパフォーマンスの向上につながり、それがさらに組織全体のパフォーマンス向上をもたらす。
 
-このcontinuous improvementとlearningのcycleは、successfulなcompaniesを際立たせ、彼らがinnovateし、competitionの先を行き、winすることを可能にします。
+こうした継続的な改善と学習のサイクルこそが、成功している企業を際立たせ、イノベーションを実現し、競合に先んじ、勝利を収めることを可能にしているのである。
 
-## Common pitfalls in job satisfaction
+## 仕事の満足度におけるよくある落とし穴
 
-以下のpitfallsはjob satisfactionに一般的に関連しています：
+仕事の満足度に関して、以下のような落とし穴がよく見られる。
 
-- 人々がsuccessfulであるために必要な[tools](/capabilities/teams-empowered-to-choose-tools)を与えないこと。
-- 人々にmeaningfulなworkを与えないこと。
+- 成功するために必要な[ツール](/capabilities/teams-empowered-to-choose-tools)を提供していないこと。
+- 意義のある仕事を提供していないこと。
 
-Practitionersとleadersは、technology transformationsがhardで時間がかかり、しばしばtechnologyとskill setsの両方のupdateを必要とすることを覚えておく必要があります。Technology transformationsはまた、reorganizationsやculture shiftsなどのorganizational changesを一般的に必要とし、それは人々がnavigateするのが難しいことがあります。Changeをinstituteしようとしている場合、improvement workのためにtimeとresourcesを利用可能にしなければならないことを忘れないでください。Changeを作成するには時間がかかり、人々もchangesにadjustする時間が必要です。Processを改善すること自体が学ばれる必要があるskillです。Routineにimprovementに取り組むteamsは時間とともにそれが上手くなり、companyに留まる可能性が高くなります。
+実務者やリーダーは、テクノロジー変革は困難で時間がかかり、多くの場合、テクノロジーとスキルセットの両方の刷新が必要であることを念頭に置く必要がある。また、テクノロジー変革には、組織再編や文化の転換といった組織的な変更が伴うことが多く、人々がそれに適応するのは困難な場合がある。変革を導入しようとする際は、改善作業のための時間とリソースを確保することを忘れてはならない。変革を実現するには時間がかかる。また、[自動化](/capabilities/test-automation)や[継続的インテグレーション](/capabilities/continuous-integration)といったプラクティスを[デリバリープロセス](/capabilities/deployment-automation)に組み込んでいくにあたり、人々がその変化に適応するための時間も必要となる。さらに、プロセスの改善自体が、習得すべきスキルである。日常的に改善に取り組むチームは、時間の経過とともにそのスキルが向上し、会社に定着する可能性が高くなる。
 
-## Ways to improve job satisfaction
+## 仕事の満足度を高める方法
 
-DORA research on job satisfactionは以下のkey actionsを推奨します：
+DORAの仕事の満足度に関する研究では、以下の主要な取り組みが推奨されています。
 
--   **Employeesにworkを行うために必要なtoolsとresourcesを与える。**
+-   **従業員が業務を遂行するために必要なツールとリソースを提供する。**
 
-    Employeesはworkをdoneにするために必要なtoolsを持たなければなりません。そして[どのtoolsを使用するかを決定できるteams](/capabilities/teams-empowered-to-choose-tools)はcontinuous deliveryでより良い結果を出します。自分のtoolsを選択できるteamsは、どのようにworkするか、およびperformする必要があるtasksに基づいてこれらのchoicesを行います。効果的になるために何が必要かをpractitioners以上に知っている人はいないので、practitioner tool choiceがより良いoutcomesを推進するのに役立つことは驚くことではありません。
+    従業員は業務を完遂するために必要なツールを備えていなければならず、
+    [使用するツールを自ら決定できるチーム](/capabilities/teams-empowered-to-choose-tools)
+    は、継続的デリバリーにおいてより高い成果を上げている。ツールを自ら選択できるチームは、
+    自身の働き方や遂行すべきタスクに基づいて選択を行う。実務者が何があれば
+    効果的に働けるかを本人以上に熟知していることはなく、したがって実務者による
+    ツール選択がより良い成果につながるのは当然のことと言える。
 
-    Employeesはまた、workを行うために必要なresourcesを持たなければなりません。それらは、developとtestするために必要なserversやenvironmentsへのaccessなどのtechnical resources、またはcourse materialsへのaccessやtrainingsやtechnical conferencesに出席するためのbudgetなどの新しいskillsを学び開発するために必要なresourcesかもしれません。
+    また、従業員は業務を遂行するために必要なリソースも備えていなければならない。
+    これには、開発やテストに必要なサーバーや環境へのアクセスといった
+    技術的なリソースや、コース教材へのアクセス、トレーニングや技術カンファレンスへの
+    参加予算など、新しいスキルを習得・向上させるために必要なリソースが含まれる。
 
--   **Employeesに彼らのexpertiseをleverageするmeaningfulなworkを与える。**
+-   **従業員の専門性を活かせる、意義のある仕事を提供する。**
 
-    Meaningfulなworkの重要性はoverstatedできません。いくつかのstudiesでは、employeesはmeaningfulなworkの重要性をsalaryの重要性と同じくらい高く評価しています。Meaningfulなworkはdifferenceを生み、しばしば非常にpersonalです。
+    意義のある仕事の重要性は、いくら強調してもしすぎることはない。一部の
+    研究では、従業員は意義のある仕事の重要性を、給与の重要性と
+    同等に高く評価している。意義のある仕事は大きな違いをもたらし、
+    多くの場合、非常に個人的なものである。
 
-## Ways to measure job satisfaction
+## 仕事の満足度を測定する方法
 
-Systemsでjob satisfactionをmeasuringすることはhardです。System dataでjob satisfactionをproxyする良い方法は単にありません。Organizational cultureと同様に、job satisfactionはperceptual measureなので、それをmeasureするには人々に彼らのopinionsを尋ねなければなりません。正確なanswersが得られないことを心配する場合、それは何かがwrongであるというsignalであり、調べる価値があります。
+システムにおいて仕事の満足度を測定することは困難である。システムデータの中で
+仕事の満足度を代替的に示す適切な指標は存在しない。組織文化と同様に、仕事の
+満足度は主観的な指標であるため、測定するには人々に意見を求めなければならない。
+もし正確な回答が得られないのではないかと懸念するのであれば、それは
+何らかの問題があるというシグナルであり、調査する価値がある。
 
-## What's next
+## 次のステップ
 
-- 他のarticlesとresourcesへのlinksについては、[Google Cloud DevOps page](https://cloud.google.com/devops)を参照してください。
-- [Accepting Lower Salaries for Meaningful Work](https://www.frontiersin.org/articles/10.3389/fpsyg.2017.01649/full) by Jing Hu and Jacob B. Hirshを読んでください。
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)をご覧ください。
+-   Jing Hu 氏と Jacob B. Hirsh 氏による
+    [Accepting Lower Salaries for Meaningful Work](https://www.frontiersin.org/articles/10.3389/fpsyg.2017.01649/full)をお読みください。
+-   Brian O'Connell 氏による
+    [The Search for Meaning](https://www.shrm.org/hr-today/news/all-things-work/pages/the-search-for-meaning.aspx)をお読みください。
+-   Kirsten Weir 氏による
+    [More than job satisfaction](https://www.apa.org/monitor/2013/12/job-satisfaction)をお読みください。
+-   Shawn Achor 氏、Andrew Reece 氏、Gabriella Rosen Kellerman 氏、Alexi Robichaux 氏による
+    [9 Out of 10 People Are Willing to Earn Less Money to Do More-Meaningful Work](https://hbr.org/2018/11/9-out-of-10-people-are-willing-to-earn-less-money-to-do-more-meaningful-work)をお読みください。
+-   DORAの
+    [研究プログラム](/)をご覧ください。
+- 
+    [DORA クイックチェック](/quickcheck/)
+    を受けて、業界全体と比較してご自身がどのような状況にあるかを確認してください。

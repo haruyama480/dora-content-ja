@@ -7,57 +7,146 @@ date: 2025-12-08
 updated: 2026-01-12
 category: AI
 draft: false
-headline: "AIをinternal documentationとcodebasesにconnectingすることは、それをgeneric assistantからspecialized expertに移動します。"
-summary: |
-    AI-accessible internal dataは、AI systemsをorganizationのproprietary information—codebases、documentation、およびoperational metricsなど—にsecurelyにconnectingするcapabilityであり、context-aware responsesをprovideします。このpracticeは、しばしば“context engineering”として知られるdisciplineを通じてimplementedされ、generic AI modelsをspecialized expertsにtransformsします。
+headline: "AIを社内ドキュメントやコードベースと連携させることで、汎用的なアシスタントから特化型のエキスパートへと進化させることができる。"
+summary: "AI利用可能な内部データとは、コードベースやドキュメント、運用指標といった組織独自の情報にAIシステムを安全に接続し、文脈を考慮した応答を可能にする機能のことである。「コンテキスト・エンジニアリング」と呼ばれる手法を通じて実装されることが多いこの取り組みは、汎用的なAIモデルを特化型のエキスパートへと変貌させる。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/ai-accessible-internal-data/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/ai-accessible-internal-data/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/ai-accessible-internal-data/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/ai-accessible-internal-data/index.md` です（CC-BY-4.0）。
 
-AI-accessible internal dataは、AI systemsをorganizationのproprietary information—codebases、documentation、およびoperational metricsなど—にsecurelyにconnectsし、context-aware responsesをprovideします。このconnectionは、しばしばcontext engineeringとして知られるdisciplineを通じてimplementedされ、generic AI modelsをspecific architecture、standards、およびbusiness logicを理解するspecialized expertsにtransformsします。
+AIアクセス可能な内部データは、コードベースやドキュメント、運用指標といった組織独自の情報とAIシステムを安全に連携させ、コンテキストを考慮した応答を実現する。この連携は、多くの場合「コンテキストエンジニアリング」と呼ばれる手法を通じて実装され、汎用的なAIモデルを、組織固有のアーキテクチャや標準、ビジネスロジックを理解した特化型のエキスパートへと変貌させる。
 
-それを、single commandではなく、objectiveをachieveするためにdeveloperが必要なcomplete “briefing packet”をprovidingすることとしてthinkします。これには以下のようなproprietary company dataが含まれます：
+単なる単一のコマンドではなく、開発者が目的を達成するために必要な「ブリーフィング資料一式」を提供するものと考えてください。これには、以下のような企業独自のデータが含まれます。
 
-*   Internal codebasesとarchitectural diagrams。
-*   Wikis、documentation、およびstyle guides。
-*   Operational metricsとlogs。
+*   内部コードベースおよびアーキテクチャ図。
+*   Wiki、ドキュメント、スタイルガイド。
+*   運用メトリクスおよびログ。
 
-> DORA researchは、internal dataにaccessできるAI toolsをteamsにgivingすることがAI adoptionの**positive impact**を**amplifies**し、**individual effectiveness**と**code quality**のためのstatistically significant multiplierとしてservingすることをconfirmsします。
+> DORAの調査により、社内データに直接アクセスできるAIツールをチームに提供することが、AI導入の**ポジティブな影響を増幅**させ、**個人の有効性**と**コード品質**に対する統計的に有意な乗数として機能することが確認されている。
 
-## Defining the new discipline: A system, not a string
+## 新たな領域の定義：文字列ではなくシステムとして
 
-多くのteamsは*prompt engineering*（specific commandをwritingすること）にfamiliarです。Real valueをunlockするために、organizationsはcontext engineeringにiteratingすることをstartしなければなりません。
+多くのチームは*プロンプトエンジニアリング*（特定のコマンドを記述すること）に馴染みがある。真の価値を引き出すには、組織はコンテキストエンジニアリングへと反復的に移行していく必要がある。
 
-Simple promptはassistantにsingle orderをgivingすることのようなものです。Context engineeringは、latest API docs、company policies、およびcompliant code snippetsなどのrelevant informationをautomaticallyにgathersし、intelligent workflowをmanageするためにそれをusesするsystemです。これはAIがstandardsに対してown workをcritiqueし、outputをimproveすることをenablesします。
+シンプルなプロンプトは、アシスタントに単一の指示を出すようなものだ。コンテキスト・エンジニアリングとは、最新のAPIドキュメントや社内規定、コンプライアンスに準拠したコードスニペットといった関連情報を自動的に収集し、それを活用してインテリジェントなワークフローを管理する仕組みのことだ。これにより、AIは自身の成果物をあなたの基準に照らして批評し、出力内容を改善することができる。
 
-## The AI angle
+<figure>
+  <img src="prompt-vs-context.svg" id="prompt-vs-context" class="responsive-svg" alt="プロンプトエンジニアリング vs コンテキストエンジニアリング" />
+  <figcaption>プロンプトエンジニアリング vs コンテキストエンジニアリング</figcaption>
+</figure>
 
-このcapabilityは“using AI”と“getting value from AI”の間のbridgeです。
+## AIという視点
 
-* **Accelerates**
-  * **Developer velocity:** “tribal knowledge”をonboardingとdebuggingのためのinstant answersにconverting
-  * **Pattern enforcement:** internal standardsに対してcodeをautomaticallyにvalidating
-* **Risks**
-  * **Delivery instability:** Rapid code generationは[small batch sizes](/capabilities/working-in-small-batches)がignoredされる場合stabilityをharmできます。
-  * **Technical debt:** deprecated patternsをreplicatingすることはdebtをamplifiesします。
-  * **Data exposure:** access controlsがenforcedされない場合sensitive informationまたはsecretsをsurfacingします。
+この機能は、「AIを使うこと」と「AIから価値を引き出すこと」をつなぐ架け橋となる。
 
-## How to implement AI-accessible internal data
+* **加速させる要素**
+  * **開発速度の向上:** 「属人的な知識」を、オンボーディングやデバッグに役立つ即時回答へと変換する
+  * **パターンの強制適用:** 社内標準に照らしてコードを自動的に検証する
+* **リスク**
+  * **デリバリーの不安定化:** [小規模バッチ](/capabilities/working-in-small-batches)を無視して急速にコードを生成すると、安定性を損なう可能性がある。
+  * **技術的負債:** 非推奨のパターンを再現することで、負債が増大する。
+  * **データ漏洩:** アクセス制御が徹底されていない場合、機密情報やシークレットが露呈する。
 
-Internal dataへのaccessibilityをimprovingすることは、manual techniquesからstartし、よりsystematic、automated solutionにprogressingするphased approachをinvolvesします。
+## AIが利用可能な社内データの実装方法
 
-### Phase 1: Foundational and manual
+社内データのアクセシビリティ向上には、手動の手法から始まり、より体系的な自動化ソリューションへと段階的に移行するアプローチが必要となる。
 
-Prompt engineering skillsをmanual context engineeringにevolvingすることからstartします。Teamsは単なるqueryをwritingすることを超えて、AIがそれをanswerするために必要なcontextをassemblingすることに移動することをempoweredされるべきです。
+### フェーズ1：基盤構築と手動運用
 
-Teamsが最もrelevantなinformation（specific API docs、style guides、およびcode snippetsなど）をmanuallyにfindおよびattachする方法をlearnするためのspaceをprovideします。Common tasksのためのこれらのreusable context templatesまたはbriefing packetsのshared、version-controlled libraryをcreateします。
+まずは、プロンプトエンジニアリングのスキルを発展させ、手動でのコンテキストエンジニアリングへと移行することから始めよう。チームには、単にクエリを記述するだけでなく、AIが回答するために必要なコンテキストを構築することまで担えるよう権限を付与すべきである。
 
-最も重要なことに、reliable contextはaccessibleでaccurateなinternal dataにentirelyにdependsします。存在しないinformationにAIをconnectすることはできず、wrongなinformationにconnectすべきではありません。High-quality documentationはAI adoptionのprimary driverです。Teamsとworkして、最もcriticalなinternal documentationをfirstにidentifyおよびimproveします。
+チームがリクエストに対して、最も関連性の高い情報（特定のAPIドキュメント、スタイルガイド、コードスニペットなど）を手動で探し出し、添付する方法を習得できる環境を整える。一般的なタスク向けに、こうした再利用可能なコンテキストテンプレートやブリーフィング資料をまとめた、バージョン管理された共有ライブラリを作成する。
 
-### Phase 2: Automated Pilot
+何よりも重要なのは、信頼性の高いコンテキストは、アクセス可能で正確な内部データに完全に依存しているということだ。存在しない情報にAIを接続することはできないし、誤った情報に接続すべきでもない。高品質なドキュメントは、AI導入の主要な原動力となる。各チームと連携し、まずは最も重要な内部ドキュメントを特定し、改善していこう。
 
-Custom solutionをbuildするか（例：open-source retrieval-augmented generation librariesを使用）、securelyにintegratedできるcommercial toolをprocureするかをdetermineします。Toolがselectedされたら、single、high-impact use caseのためのautomated retrieval solutionをimplementします。
+### フェーズ 2: 自動パイロット
 
-このstepはcontext engineeringのimportanceをhighlightsします。Large、raw documentsをAIのcontext windowにfeedingすることはtemptingですが、それはしばしばcounterproductiveです。このapproachはfrequentlyにhallucinations：confidentにsoundするがfactually falseなoutputsをresultsします。
+カスタムソリューション（たとえば、オープンソースの検索拡張生成ライブラリを使用したもの）を構築するか、安全に統合できる商用ツールを調達するかを決定する。ツールを選定したら、影響度の高い単一のユースケースに対して自動検索ソリューションを実装する。
+
+このステップでは、コンテキストエンジニアリングの重要性が浮き彫りになる。大量の生のドキュメントをAIのコンテキストウィンドウに投入したくなるものだが、それは往々にして逆効果となる。この手法では、自信ありげに聞こえるが事実としては誤っている出力、すなわちハルシネーションが頻繁に発生する。
+
+むしろ、効果的な解決策は、現在のリクエストに対して最も具体的なコンテキストのみを提供することに重点を置いている。これに関しては、主に2つのパターンが現れつつある。
+
+*   [**検索拡張生成 (RAG):**](https://cloud.google.com/use-cases/retrieval-augmented-generation) 最も関連性が高く最新の情報のみを検索して提供する、より複雑ながらも精度の高い手法であり、情報を一元管理できる。
+
+*   **[モデルコンテキストプロトコル (MCP)](https://cloud.google.com/discover/what-is-model-context-protocol) サーバー:** 生のドキュメント全体ではなく、最も関連性の高いコンテキストのみをインテリジェントに選択・構造化し、AIに提供する手法。
+
+このフェーズでは、手動入力から自動取得へと移行する。これは、本機能を成熟させるための重要なステップである。
+
+### フェーズ 3：スポンサーシップの獲得、スケールアップ、および運用化
+
+パイロット運用の成功を足がかりに、より広範な戦略的投資に向けたリーダー層からのスポンサーシップを獲得する。この投資はケイパビリティをスケールアップさせる上で不可欠であり、多くの場合、基盤となるデータ課題への対応や、AIシステムでより多くのデータを利用できるようにするための堅牢でセキュアな内部APIの構築を伴う。ドキュメントに関しては、プログラム経由で最新のドキュメントを提供するサービスとの連携などが考えられる。
+
+> 真のエンジニアリング効率を実現するには、AIツールが汎用的な出力にとどまらず、当社固有のビジネスコンテキストを理解する必要がある。DORAの研究では、AIによる生産性を引き出す鍵は「信頼」であることが裏付けられており、*当社の*コードと*当社の*ルールに基づいたAIこそが、その信頼の基盤となる。社内データを利用可能にすることで、「属人的な知識」を常時稼働するエキスパートシステムへと転換できる。これにより、オンボーディングのタイムラグが短縮され、独自のコーディング標準が徹底され、シニアスタッフは定型的な質問への対応ではなく、価値の高いアーキテクチャ設計に専念できるようになる。
+
+## よくある落とし穴
+
+### 品質の低い、あるいは「乱雑な」内部データ
+
+質の低いデータに接続されたAIは、質の低い回答しか生成しない（「ゴミを入れればゴミが出る」）。
+
+* **対策：** 一度にすべてをやろうとしないこと。価値の高い単一のデータソース（あるサービスのAPIドキュメントなど）でパイロット運用を行い、規模を拡大する前にAIを活用して内容の抽出やクリーニングを行う。
+
+### 不適切な例によるAIの汚染
+
+非推奨のプロジェクトを含むすべてのコードをインデックス化すると、AIは良い習慣と同様に、悪い習慣も容易に学習してしまう。
+
+* **緩和策:** インデックス対象とするゴールドスタンダードのリポジトリを厳選し、特定の「カリキュラム」を策定する。
+
+### コンテキストの劣化（オーバーロード）
+
+無関係なデータの処理を膨大なコンテキストウィンドウに頼らないようにしましょう。モデルに負荷をかけすぎるとシグナルが希薄化し、ハルシネーションにつながります。
+
+* **軽減策：** 量ではなく関連性を重視する。RAGやMCPを活用し、関連するデータの特定の*チャンク*のみを取得する（「コンテキスト・ハーベスティング」として注目されつつある手法）。
+
+### セキュリティおよびアクセス制御に関する留意事項
+
+AIツールを「スーパーユーザーモード」や共有サービスアカウントを用いて社内データに接続してはならない。
+
+* **緩和策:** 取得メカニズムがユーザー自身の認証情報で動作する「最小権限」モデルを導入する。
+
+## この能力の測定
+
+DORAの調査では、[利用頻度、アクセスレベル、およびコンテキストの関連性に関する特定の質問項目](/ai/capabilities-model/questions/#ai-accessible-internal-data)を用いて、この能力を測定した。
+
+### 追加の対策
+
+内部データがどの程度AIから利用可能か、またそれがパフォーマンスの向上にどのように寄与しているかを評価する上で、他にも役立つ要因があるかもしれない。
+
+| 検証項目 | 測定内容 |
+| :--- | :--- |
+| **検索イベント頻度** | AIシステムがRAGクエリの実行に成功した回数。 |
+| **データソースアクセス率** | どのデータソースにアクセスしているか。 |
+| **AI検索レイテンシ（コンテキスト取得までの時間）** | AIシステムがコンテキストの必要性を認識してから、該当データを正常に取得するまでの経過時間。 |
+| **クエリ成功率およびエラー率** | 成功したクエリ、失敗したクエリ、およびアクセスが拒否されたクエリを含むクエリのステータス。 |
+| **コンテキスト豊富なプロンプト** | 「コンテキスト豊富な」プロンプトと「シンプルなプロンプト」の割合。 |
+| **新規開発者のオンボーディング** | N回目の変更が本番環境にデプロイされるまでの所要時間。これは開発者による1回目、10回目、あるいはその他の変更がデプロイされた時点を指す。 |
+
+<br />
+
+内部データへのアクセスが可能になることで、認知負荷などの他の要因に対するAIの影響も高まると想定するのが妥当である。これを評価するには、「全くそう思わない」から「非常にそう思う」までの選択肢を設けた尺度を用いたアンケート項目を盛り込むとよいだろう。例えば：
+
+*   コンテキストを考慮したAIの回答により、情報を探す手間が軽減された。
+*   コンテキストを考慮したAIの回答により、コードベースへの理解が深まった。
+*   コンテキストを考慮したAIの回答は、検証にかかる手間が少ない。
+*   コンテキストを考慮したAIアシスタントを利用することで、情報を探す時間が短縮された。
+
+### DORAのその他のコンテンツ
+
+AIが利用可能な社内データに関する詳細は、以下の資料をご覧ください。
+
+* [DORA AIケイパビリティモデルレポート](/ai/capabilities-model/report/)
+* [2025年版 AI支援型ソフトウェア開発の現状](/research/2025/dora-report/)
+
+
+### 次のステップ
+
+* 以下のブログ記事をご覧ください：
+  * [「コンテキスト・エンジニアリング」の台頭](https://blog.langchain.com/the-rise-of-context-engineering)
+  * [より安全なバイブ・コーディングのためのルールファイル](https://www.wiz.io/blog/safer-vibe-coding-rules-files)
+  * [セキュアなコード生成のためのプロンプティング手法：体系的な調査](https://arxiv.org/abs/2407.07064)
+  * [検索拡張生成（RAG）とは？](https://cloud.google.com/use-cases/retrieval-augmented-generation)
+  * [MCPとは何か？その仕組みは？](https://cloud.google.com/discover/what-is-model-context-protocol?e=48754805&hl=en)
+  * [GEMINI.md ファイルでコンテキストを提供する](https://geminicli.com/docs/cli/gemini-md/)
+  * [クラウドCISOの視点：リスク管理における戦略的必須事項としてのAI](https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-ai-strategic-imperative-to-manage-risk)
+* [DORAクイックチェック](/quickcheck/)を受けて、チームのソフトウェアデリバリーパフォーマンスのベースラインを把握しましょう。

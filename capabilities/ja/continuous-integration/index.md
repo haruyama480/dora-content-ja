@@ -4,46 +4,169 @@ date: 2023-03-27T09:48:50+01:00
 category: fast feedback
 draft: false
 core: true
-headline: "Continuous integrationの取り組みにおけるよくある間違い、測定方法、改善方法について学ぶ。"
-summary: "Codeが定期的にcheck inされ、各check-inがregressionsを発見するための一連のquick testsをトリガーし、developersがすぐに修正するdevelopment practice。CI processは、最終的にdeployおよびreleaseされるcanonical buildsとpackagesを作成する。"
+headline: "よくあるミスや測定方法、そして継続的インテグレーションへの取り組みを改善する方法について学びましょう。"
+summary: "コードを定期的にチェックインし、各チェックインをトリガーとして一連の簡易テストを実行してデグレを検出し、開発者が即座に修正するという開発プラクティスである。CIプロセスでは、最終的にデプロイおよびリリースされる正準ビルドとパッケージが作成される。"
 slug: 'continuous-integration'
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/continuous-integration/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/continuous-integration/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/continuous-integration/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/continuous-integration/index.md` です（CC-BY-4.0）。
 
-Software systemsは複雑で、単一のfileに対する一見シンプルで自己完結したchangeが、全体のsystemに意図しないside effectsを及ぼすことがあります。多数のdevelopersが関連するsystemsで作業している場合、code updatesの調整は難しい問題であり、異なるdevelopersからのchangesは互換性がない可能性があります。
+ソフトウェアシステムは複雑であり、一見単純で自己完結的な単一ファイルへの変更であっても、システム全体に意図しない副作用を及ぼすことがある。多数の開発者が関連するシステムに携わる場合、コード更新の調整は困難な課題となり、異なる開発者による変更同士が互換性を欠くこともある。
 
-Continuous integration (CI)のpracticeは、これらの問題に対処するために作成されました。CIは、[principle](https://martinfowler.com/articles/originalContinuousIntegration.html)に従っています。何かが多くの時間とエネルギーを要する場合、それをより頻繁に行うことで、より痛みの少ないものにするよう強制するというものです。Rapid feedback loopsを作成し、developersがsmall batchesで作業することを保証することで、CIはteamsが高品質のsoftwareを生産し、継続的なsoftware developmentとmaintenanceのコストを削減し、teamsのproductivityを向上させることを可能にします。
+こうした問題に対処するために、継続的インテグレーション（CI）という手法が考案された。CIは、多大な時間と労力を要する作業であればあるほど、それをより頻繁に行うことで、負担を減らすようにすべきだという[原則](https://martinfowler.com/articles/originalContinuousIntegration.html)に基づいている。迅速なフィードバックループを構築し、開発者が小規模なバッチ単位で作業することを徹底することで、CIはチームが高品質なソフトウェアを制作し、継続的なソフトウェア開発および保守のコストを削減し、チームの生産性を向上させることを可能にする。
 
-## How to implement CI
+## CIの実装方法
 
-OrganizationがCIを実践している場合、developersはすべてのworkを[main version of the code base](/capabilities/trunk-based-development)（[*trunk*](/capabilities/trunk-based-development)、*main*、または*mainline*として知られる）に定期的にintegrateします。[2015 State of DevOps Report](/research/2015/2015-state-of-devops-report.pdf#page=20) (PDF) は、developersが少なくとも毎日workをtrunkにmergeする場合、teamsがより良いパフォーマンスを発揮することを示しています。これらのautomated testsが失敗した場合、teamは問題をすぐに修正するために何をしているかを止めます。
+組織でCIを実践する場合、開発者は定期的にすべての作業を
+[コードベースのメインバージョン](/capabilities/trunk-based-development)
+（[*trunk*](/capabilities/trunk-based-development)、
+*main*、または*mainline*として知られる）に統合する。[2015 State of DevOps
+Report](/research/2015/2015-state-of-devops-report.pdf#page=20)
+(PDF) によれば、開発者が少なくとも1日1回は作業をtrunkにマージすることで、チームのパフォーマンスが向上することが示されている。変更によってリグレッションバグが混入していないことを検証するため、マージの前後で一連の自動テストが実行される。これらの自動テストが失敗した場合、チームは直ちに作業を中断して問題の修正にあたる。
 
-CIは、softwareが常にworking stateにあること、およびdeveloper branchesがtrunkから大きくdivergしないことを保証します。CIのbenefitsは大きく、[research](/research/2015/2015-state-of-devops-report.pdf#page=16) (PDF) は、それがより高いdeployment frequency、より安定したsystems、およびより高品質のsoftwareにつながることを示しています。
+CIにより、ソフトウェアは常に動作可能な状態に保たれ、開発者のブランチがtrunkから大きく乖離することが防止される。CIのメリットは大きく、
+[研究](/research/2015/2015-state-of-devops-report.pdf#page=16)
+(PDF) では、デプロイ頻度の向上、システムの安定性向上、およびソフトウェア品質の向上につながることが示されている。
 
-Continuous integrationを成功裏に実装するための主要なelementsは以下の通りです：
+継続的インテグレーションを成功させるための重要な要素は以下の通りである。
 
-- 各commitはsoftwareのbuildをトリガーすべきである。
-- 各commitは、数分でfeedbackを提供する一連のautomated testsをトリガーすべきである。
+-   各コミットでソフトウェアのビルドがトリガーされること。
+-   各コミットで、数分以内にフィードバックが得られる一連の自動テストがトリガーされること。
 
-これらのelementsを実装するには、以下が必要です：
+これらの要素を実装するには、以下が必要となる。
 
-- **An automated build process**。CIの最初のステップは、任意のenvironmentにdeployできるpackagesを作成するautomated scriptを持つことです。CI buildによって作成されたpackagesはauthoritativeであり、すべてのdownstream processesによって使用されるべきです。これらのbuildsはnumberedでrepeatableであるべきです。Build processを少なくとも1日に1回成功裏に実行すべきです。
-- **A suite of [automated tests](/capabilities/test-automation)**。何もない場合は、システムのhigh-value functionalityをカバーするhandfulのunitおよび[acceptance tests](/research/2014/2014-state-of-devops-report.pdf#page=14) (PDF) を書くことから始めてください。Testsがreliableであることを確認してください。そうすれば、失敗したときに本物の問題があることがわかり、passしたときにsystemに深刻な問題がないことを自信を持って言えます。次に、すべての新しいfunctionalityがtestsでカバーされていることを確認してください。それらのtestsは迅速に実行され、developersにできるだけ早くfeedbackを与えるべきです。Testsは少なくとも1日に1回成功裏に実行されるべきです。最終的に、performanceおよびacceptance testsがある場合、developersはそれらから毎日feedbackを得るべきです。
-- **A CI system that runs the build and automated tests on every check-in**。Systemはまた、statusをteamにvisibleにするべきです。これで楽しむことができます—例えば、buildがbrokenのときにklaxonsやtraffic lightsを使用して示すことができます。Email notificationsは使用しないでください。多くの人々はemail notificationsを無視するか、notificationsを隠すfilterを作成します。Chat systemでのnotificationsは、これを達成するためのより良くより人気のある方法です。
+-   **自動化されたビルドプロセス**。CIの第一歩は、あらゆる環境にデプロイ可能なパッケージを作成する自動化スクリプトを用意することだ。CIビルドによって作成されるパッケージは正本であるべきであり、すべてのダウンストリームプロセスで使用されるべきである。これらのビルドには番号が振られ、再現可能である必要がある。ビルドプロセスは、少なくとも1日1回は正常に実行されるべきである。
+-   **一連の
+    [自動化テスト](/capabilities/test-automation)**。
+    まだ用意していない場合は、まずシステムの価値の高い機能をカバーする、少数のユニットテストと
+    [受け入れテスト](/research/2014/2014-state-of-devops-report.pdf#page=14)
+    (PDF)を書くことから始めよう。テストが信頼できるものであることを確認すること。そうすれば、テストが失敗したときには実際の問題が発生していることが分かり、パスしたときにはシステムに重大な問題がないと確信できる。その上で、すべての新機能がテストでカバーされるようにする。開発者が可能な限り早くフィードバックを得られるよう、これらのテストは迅速に実行されるべきである。テストは、少なくとも1日1回は正常に実行されるべきである。最終的に、パフォーマンステストと受け入れテストがあれば、開発者はそれらから日々フィードバックを得られるようになる。
+-   **チェックインごとにビルドと自動化テストを実行するCIシステム**。システムは、そのステータスをチームが確認できるようにすべきである。これについては工夫の余地がある。例えば、クラクションや信号機を使ってビルドが壊れていることを知らせることもできる。メール通知は使用しないこと。多くの人がメール通知を無視したり、通知を非表示にするフィルターを作成したりするためである。チャットシステムでの通知の方が、より適切で一般的な方法である。
 
-Continuous integrationは、Kent BeckとExtreme Programming communityによって[定義された](https://www.martinfowler.com/articles/continuousIntegration.html)もので、用語が起源となった場所ですが、より高いsoftware delivery performanceを予測する2つのさらなるpracticesも含みます：
+継続的インテグレーションは、
+この用語の発祥であるKent Beck氏とエクストリーム・プログラミング・コミュニティによって
+[定義](https://www.martinfowler.com/articles/continuousIntegration.html)
+されており、ソフトウェアデリバリーのパフォーマンス向上を予測させる
+さらに2つのプラクティスも含まれている：
 
-- Developersがtrunk/mainlineから[small batches](/capabilities/working-in-small-batches)で作業する[trunk-based development](/capabilities/trunk-based-development)のpractice。
-- Developersがcommit前にlocalでtestsを実行するpractice。
+-   開発者がトランク/メインラインをベースとし、
+    [小規模なバッチ](/capabilities/working-in-small-batches)で作業を行う
+    [トランクベース開発](/capabilities/trunk-based-development)の実践。
+    開発者は、長期間存続するフィーチャーブランチで作業するのではなく、
+    少なくとも1日に1回は共有のトランク/メインラインに作業をマージする。
+-   ビルドが壊れた際、その修正を
+    [他のあらゆる作業よりも優先させる](/capabilities/continuous-delivery/)という合意。
 
-（注：このサンプルは主要セクションをカバーしています。完全版は順次生成中です。）
+CIには
+[自動ユニットテスト](/capabilities/test-automation)が必要である。
+これらのテストは、ソフトウェアが期待通りに動作するという確信を持てるほど
+包括的である必要がある。また、テストは数分以内に完了しなければならない。自動
+ユニットテストの実行に時間がかかる場合、開発者は頻繁にテストを実行したがらなくなる。
+テストの実行頻度が低いと、テスト失敗の原因が多くの異なる変更に
+及ぶ可能性があり、デバッグが困難になる。実行頻度の低いテストは
+保守が難しい。
 
-## What's next
+保守性の高い自動ユニットテストスイートを作成することは複雑である。この問題を解決する
+有効な方法は、
+[テスト駆動開発](https://wikipedia.org/wiki/Test-driven_development)
+(TDD)を実践することである。TDDでは、開発者はテストをパスさせるコードを実装する前に、
+最初は失敗する自動テストを記述する。TDDにはいくつかの利点があり、その一つは、
+開発者がモジュール化されておりテストしやすいコードを書くことが保証され、
+結果として自動テストスイートの保守コストが削減されることである。
+多くの組織では保守性の高い自動ユニットテストスイートを備えておらず、
+それにもかかわらず、依然としてTDDを実践していない。
 
-- 他のarticlesとresourcesへのlinksについては、[Google Cloud DevOps page](https://dora.dev)を参照してください。
-- Continuous integrationについてさらに学ぶには、Martin Fowlerの[Software delivery guide](https://martinfowler.com/delivery.html)を参照してください。
-- 私たちのDevOps [research program](/)を探索してください。
-- [DORA quick check](/quickcheck/)を受けて、industryの他の部分と比較してどこに立っているかを理解してください。
+### CIに対する懸念点
+
+前述の通り、CIは時に議論の分かれる手法と見なされることがある。CIでは、開発者が大規模な機能やその他の変更を、トランクに頻繁に統合できる[小規模な漸進的ステップ](/capabilities/working-in-small-batches)に分割することが求められる。これは、このようなやり方に慣れていない開発者にとっては変化となる。さらに、チームが小規模なステップへの移行を行うと、大規模な機能の完成までにより多くの時間を要する場合がある。しかし一般的に、開発者がブランチ上で大規模な機能の完了を宣言する速度を最適化すべきではない。むしろ、変更内容を可能な限り迅速にレビュー、統合、テスト、およびデプロイできるようにすることが重要である。変更内容が小規模で自己完結しており、それらが配置されるブランチの寿命が短い場合、このプロセスによってソフトウェアの開発とデリバリーは[より迅速かつ安定する](/research/2016/2016-state-of-devops-report.pdf#page=35) (PDF)。小規模バッチでの作業は、他の開発者やテスター、顧客、さらには自動化されたパフォーマンステストやセキュリティテストから、自身の作業がシステム全体に与える影響について定期的なフィードバックを開発者が確実に得られるようにする。これにより、あらゆる問題の検出、トリアージ、および修正がより容易かつ迅速になる。
+
+こうした懸念はあるものの、継続的デリバリーへの道のりを歩み始めたいあらゆる組織にとって、ソフトウェア開発チームによる継続的インテグレーションの導入を支援することは、最優先事項であるべきである。
+
+## よくある落とし穴
+
+CIの普及を妨げるよくある落とし穴には、以下のようなものがあります。
+
+-   **すべてをコードリポジトリに含めていない**。アプリケーションやシステムのビルドおよび設定に必要な
+    ものはすべてリポジトリに含めるべきである。これはCIの範囲外のように思えるかもしれないが、
+    重要な基盤となる。
+-   **ビルドプロセスを自動化していない**。手動の手順はミスの原因となり、
+    手順が文書化されないままになる。
+-   **変更のたびにクイックテストを実行していない**。完全なエンドツーエンドテストは
+    必要だが、迅速なフィードバックを得るためには、クイックテスト（通常はユニットテスト）も
+    重要である。
+-   **ビルドの失敗を即座に修正していない**。CIの主要な目的は、
+    全員が開発に利用できる安定したビルドを維持することである。数分で修正できない場合は、
+    ビルド失敗の原因となった変更を特定し、
+    リバートすべきである。
+-   **テストの実行に時間がかかりすぎる**。テストの実行時間は
+    数分以内であるべきで、上限は約10分とする
+    [DORAの調査による](/research/2018/dora-report/2018-dora-accelerate-state-of-devops-report.pdf#page=56)
+    (PDF)。ビルドにこれ以上の時間がかかる場合は、テストの効率を改善するか、
+    並列実行できるように計算リソースを追加するか、あるいは実行時間の長いテストを
+    [デプロイメントパイプラインパターン](https://continuousdelivery.com/implementing/patterns/#the-deployment-pipeline)を用いて別のビルドに分割すべきである。
+-   **トランクへのマージ頻度が不十分である**。多くの組織で
+    テストやビルドの自動化は行われているが、トランクへの日次マージを強制していない。
+    これにより、統合が格段に困難な長期存続ブランチが生じ、開発者の
+    フィードバックループが長くなる。
+
+## CIの測定方法
+
+前述のCIの概念では、以下の表に示すように、システムや開発環境におけるCIの有効性を測定する方法を概説している。
+これらのメトリクスを収集することで、プロセスやツールをそれらに合わせて最適化できる。これにより、より優れたCIプラクティスが実現し、開発者のフィードバックループが短縮される。
+
+<table>
+  <colgroup>
+    <col width="50%">
+    <col width="50%">
+  </colgroup>
+<thead>
+<tr>
+<th><strong>検証項目</strong></th>
+<th><strong>測定内容</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コードコミットがソフトウェアのビルドをトリガーする</td>
+<td>手動操作を必要とせずにソフトウェアビルドに至ったコードコミットの割合。</td>
+</tr>
+<tr>
+<td>コードコミットが一連の自動テストをトリガーする</td>
+<td>手動操作を必要とせずに自動テストスイートが実行されたコードコミットの割合。</td>
+</tr>
+<tr>
+<td>自動ビルドとテストが毎日正常に実行される</td>
+<td>毎日正常に実行される自動ビルドの割合および自動テストの割合。</td>
+</tr>
+<tr>
+<td>現在のビルドがテスターによる探索的テストに利用可能である</td>
+<td>テスターがビルドを利用できる状態、またはその逆、すなわちテスターがビルドを利用できない状態。</td>
+</tr>
+<tr>
+<td>開発者が受入テストおよびパフォーマンステストから毎日フィードバックを得られる</td>
+<td>受入テストおよびパフォーマンステストから開発者にフィードバックが得られる状態――すなわち、1日以内に開発者が利用可能なフィードバックを提供するテストの割合。</td>
+</tr>
+<tr>
+<td>ビルドの失敗が即座に修正される</td>
+<td>ビルドが失敗してから、問題を修正するチェックインまたは失敗の原因となった変更のリバートによって修正されるまでにかかる時間。</td>
+</tr>
+</tbody>
+</table>
+
+## 次のステップ
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)をご覧ください。
+-   Google Cloud の
+    [継続的インテグレーション ソリューション](https://cloud.google.com/solutions/continuous-integration)について詳しくご覧ください。
+-   [SRE ブック](https://landing.google.com/sre/books/)、
+    特に
+    [第 8 章 - リリース エンジニアリング](https://landing.google.com/sre/sre-book/chapters/release-engineering/)をお読みください。
+-   James Shore 氏の記事
+    [CI on a dollar a day](https://www.jamesshore.com/Blog/Continuous-Integration-on-a-Dollar-a-Day.html)をお読みください。
+-   Google の John Penix 氏が
+    [Google が大規模に CI を実践する方法](https://www.infoq.com/presentations/Continuous-Testing-Build-Cloud/)について解説する動画をご覧ください。
+-   当社の DevOps
+    [リサーチ プログラム](/)をご覧ください。
+-   [DORA クイックチェック](/quickcheck/)を
+    受けて、業界全体と比較してご自身の立ち位置を把握してください。

@@ -4,36 +4,92 @@ slug: well-being
 title: "Well-being"
 category: climate for learning
 core: true
-headline: Employee happinessとwork environmentへのfocusは、talentをretainするのを助けながらorganizational performanceを改善できる。
-summary: |
-    Well-beingはindividualsのhappinessとjob satisfactionのreflectionです。Increased well-beingはorganizational performanceとemployeesのjob tenureを予測します。DORAはdeployment pain、rework、およびburnoutのwell-beingへのimpactをstudyしました。
+headline: "従業員の幸福度や職場環境を重視することは、組織のパフォーマンスを向上させるとともに、人材の定着にも寄与する。"
+summary: |-
+    ウェルビーイングは、個人の幸福感や仕事への満足度を反映するものである。ウェルビーイングの向上は、組織のパフォーマンスや従業員の勤続年数を予測する指標となる。DORAでは、デプロイ時のストレス、手戻り、およびバーンアウトがウェルビーイングに与える影響について調査してきた。
 
-    **Deployment pain**は、engineersとtechnical staffがcodeをproductionにpushするときに感じるfearとanxietyのmeasureです。
+    **デプロイ時のストレス**とは、エンジニアや技術スタッフがコードを本番環境にプッシュする際に感じる不安や恐怖の度合いを示す指標である。
 
-    **Rework**はreactive unplanned workであり、任意のbreak/fix work、emergency software deploymentsとpatches、urgent audit documentation requestsへの対応などを含みます。
+    **手戻り**とは、あらゆる障害対応、緊急のソフトウェアデプロイやパッチ適用、急ぎの監査文書提出への対応などを含む、事後対応的な計画外の作業のことである。
 
-    **Burnout**はoverworkやstressによって引き起こされるphysical、mental、またはemotional exhaustionです。
+    **バーンアウト**とは、過労やストレスによって引き起こされる身体的、精神的、または感情的な疲弊のことである。
 date: 2023-03-25T16:35:37Z
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/well-being/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/well-being/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/well-being/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/well-being/index.md` です（CC-BY-4.0）。
 
-Well-beingはindividualsのhappinessとjob satisfactionのreflectionです。Increased well-beingはorganizational performanceとemployeesのjob tenureを予測します。DORAはdeployment pain、rework、およびburnoutのwell-beingへのimpactをstudyしました。
+ウェルビーイングは、個人の幸福感や仕事への満足度を反映するものである。ウェルビーイングの向上は、組織のパフォーマンスや従業員の勤続年数を予測する指標となる。DORAは、デプロイ時の負担、手戻り、およびバーンアウトがウェルビーイングに与える影響について調査してきた。
 
-## Deployment pain
-Deployment painは、engineersとtechnical staffがcodeをproductionにpushするときに感じるfearとanxietyのmeasureです。また、deploymentsがeasyでpain-freeなものではなくdisruptiveである程度をmeasureします。Deploymentsが最もpainfulなところでは、poorest software delivery performance、organizational performance、およびorganizational cultureを見つけます。
+## デプロイ時の負担
+デプロイ時の負担とは、エンジニアや技術スタッフがコードを本番環境にプッシュする際に感じる不安や恐怖の度合いを示す指標である。また、デプロイがスムーズで苦痛のないものであるか、あるいはむしろ支障をきたすものであるか、その程度を測るものでもある。デプロイ時の負担が最も大きい環境では、ソフトウェアデリバリーのパフォーマンス、組織のパフォーマンス、および組織文化が最も劣っている傾向にある。
 
-Teamsは[continuous delivery](/capabilities/continuous-delivery)を推進するtechnical practicesをimplementすることによってdeployment painを減らすことができます。別の言い方をすれば、speedとstabilityの両方でsoftwareをdeliverする能力を改善するtechnical practicesはまた、codeをproductionにpushすることに関連するstressとanxietyを減らします。
+チームは、[継続的デリバリー](/capabilities/continuous-delivery)を推進する技術的なプラクティスを導入することで、デプロイ時の負担を軽減できる。言い換えれば、スピードと安定性を兼ね備えたソフトウェアデリバリー能力を向上させる技術的なプラクティスは、コードを本番環境にプッシュすることに伴うストレスや不安も軽減するのである。
 
-## Rework
-Teamsがworkにqualityをbuildしているかどうかの1つのmeasureは、彼らがtimeをどのようにspendするかです。彼らは新しいfeaturesのdevelopingとsupporting infrastructureにeffortとenergyをdevotingすることにtimeをfocusできますか？それともteamsはproblemsのcorrecting、issuesのremediating、およびdefectsとcustomer-support workへのresponding（つまり、qualityがup frontにbuildされなかったために生じるissuesのfixing）にmost of their timeをspendしますか？このtimeを2つのcategoriesにconceptualizeします。最初のcategoryはproactiveまたはnew workであり、organizationsのためにvalueをcreateするためにstructuredでproductiveな方法でfeatures、tests、およびinfrastructureをdesign、create、およびworkすることができます。
+## リワーク
+チームが成果物に品質を組み込めているかを測る指標の一つに、時間の使い方がある。チームは、新機能の開発やインフラの整備に時間と労力、エネルギーを集中できているだろうか。それとも、大半の時間を問題の修正や不具合への対応、欠陥への対処やカスタマーサポート業務（つまり、事前に品質が組み込まれていなかったために発生した問題の解決）に費やしているだろうか。私たちはこの時間を2つのカテゴリーに分類している。1つ目は「プロアクティブな作業」または「新規作業」であり、組織に価値を提供するために、構造的かつ生産的な方法で機能、テスト、インフラの設計、作成、開発に取り組むものである。
 
-2番目のcategoryはreactive unplanned work、またはreworkと呼ばれます。Unplanned workには任意のbreak/fix work、emergency software deploymentsとpatches、urgent audit documentation requestsへの対応などが含まれます。Reworkは最初に正しく行われなかったthingsをfixすることであり、change fail rateと同様に、qualityのproxy measureです。
 
-[2016 State of DevOps survey](/research/2016/2016-state-of-devops-report.pdf)では、人々にreworkとunplanned work、および新しいfeaturesのdesigningとbuildingなどのnew workにspendしたtimeのpercentageについて尋ねました。High performersはtimeの49 percentをnew workに、21 percentをunplanned workまたはreworkにspendしたと報告しました。対照的に、low performersはtimeの38 percentをnew workに、27 percentをunplanned workまたはreworkにspendします。したがって、high performersはlow performersよりも29 percent多くnew workにtimeをspendし、22 percent少なくunplanned workとreworkにtimeをspendします。
+2つ目のカテゴリーは「リアクティブな計画外作業」、あるいは「リワーク」と呼ばれる。計画外作業には、あらゆるブレイク・フィックス対応、緊急のソフトウェアデプロイやパッチ適用、急ぎの監査文書提出要請への対応などが含まれる。リワークとは、一度で正しく行われなかった箇所を修正することであり、変更失敗率と同様に、品質の代理指標となる。
 
-[Continuous delivery](/capabilities/continuous-delivery)はstatistically significantな方法でunplanned workとreworkのlower levelsを予測し、continuous deliveryの背後にあるtechnical practicesをimplementすることがhigher qualityを推進することを示しています。
+[2016 State of DevOps survey](/research/2016/2016-state-of-devops-report.pdf)において、リワークや計画外作業に費やす時間の割合と、新機能の設計や構築といった新規作業に費やす時間の割合について調査した。ハイパフォーマーは、時間の49%を新規作業に、21%を計画外作業やリワークに費やしていると回答した。対照的に、ローパフォーマーは時間の38%を新規作業に、27%を計画外作業やリワークに費やしていた。つまり、ハイパフォーマーはローパフォーマーよりも新規作業に29%多く時間を割き、計画外作業やリワークに費やす時間は22%少ない。
 
-[2018 Accelerate State of DevOps survey](/research/2018/dora-report/2018-dora-accelerate-state-of-devops-report.pdf)では、respondentsにtimeをどのようにspendするかを尋ね、board全体でelite performersがdaysからmost value-add timeを得ており、すべてのgroupsの中でnon-value-add workをdoingすることにleast amount of timeをspendしていることを発見しました。続いてhigh performersとmedium performersです。Low performersはvalue-add vs. non-value-add timeの点ですべてのdimensionsでworstをdoingしています。
+[継続的デリバリー](/capabilities/continuous-delivery)は、統計的に有意な形で計画外作業やリワークの水準を低下させることが示されており、継続的デリバリーを支える技術的なプラクティスの導入が品質の向上につながることを裏付けている。
+
+[2018年 Accelerate State of DevOps 調査](/research/2018/dora-report/2018-dora-accelerate-state-of-devops-report.pdf)において、回答者に時間の使い方について尋ねたところ、全般的に、エリート層が1日の中で最も付加価値の高い時間を確保しており、付加価値のない業務に費やす時間がすべてのグループの中で最も短いことが分かった。次いでハイパフォーマー、ミディアムパフォーマーの順となっている。以下の表に示す通り、ローパフォーマーは、付加価値のある時間とない時間の比率というあらゆる側面において最も低い結果となっている。
+
+<!-- TODO: #323 remove inline styles -->
+<style>
+    .rework {
+        margin:auto;
+        border:1px solid #ccc;
+        border-collapse: collapse;
+    }
+
+    .rework tr:nth-child(even) {
+        background-color: #eee;
+    }
+
+    .rework th, .rework td {
+        padding:.25em;
+    }
+
+    .rework th {
+        text-align: left;
+    }
+
+    .rework td {
+        text-align: right;
+    }
+
+    .rework thead th {
+        background-color:#666;
+        color:white;
+    }
+
+</style>
+
+<table class="rework">
+    <thead><tr><th scope="col" class="ranking-key">時間配分</th><th scope="col">エリート</th><th scope="col">ハイ</th><th scope="col">ミディアム</th><th scope="col">ロー</th></tr></thead>
+    <tbody>
+    <tr class="row-highlight"#669df6><th scope="row">新規作業</th><td>50%</td><td>50%</td><td>40%</td><td>30%</td></tr>
+    <tr><th scope="row">計画外の作業および手戻り</th><td>19.5%</td><td>20%</td><td>20%</td><td>20%</td></tr>
+    <tr><th scope="row">セキュリティ問題の修正</th><td>5%</td><td>5%</td><td>5%</td><td>10%</td></tr>
+    <tr><th scope="row">エンドユーザーが特定した不具合への対応</th><td>10%</td><td>10%</td><td>10%</td><td>20%</td></tr>
+    <tr><th scope="row">カスタマーサポート業務</th><td>5%</td><td>10%</td><td>10%</td><td>15%</td></tr>
+    </tbody>
+</table>
+
+## バーンアウト
+バーンアウトとは、過労やストレスによって引き起こされる身体的、精神的、あるいは感情的な疲弊のことである。しかし、それは単に過労やストレスがあるということにとどまらない。バーンアウトに陥ると、かつて仕事や人生で愛していたものが、取るに足らない退屈なものに感じられるようになる。多くの場合、無力感として現れ、病理的な組織文化や、非生産的で無駄な業務と相関している。カリフォルニア大学バークレー校の心理学教授であり、[職務バーンアウトの先駆的な研究者](https://www.ncbi.nlm.nih.gov/pubmed/18457483)であるクリスティーナ・マスラック博士は、バーンアウトを予測する6つの組織的リスク要因を特定した：
+
+
+  - **業務過多**。人間の限界を超える職務上の要求。
+  - **コントロール感の欠如**。自身の仕事に影響を与える意思決定に関与できないこと。
+  - **報酬の不足**。金銭的、制度的、あるいは社会的な報酬が不十分であること。
+  - **コミュニティの崩壊**。支援体制のない職場環境。
+  - **公平性の欠如**。意思決定プロセスにおける公平性の欠如。
+  - **価値観の対立**。組織の価値観と個人の価値観の不一致。
+
+
+マスラック博士は、環境を改善する方が成功の可能性が高いというデータがあるにもかかわらず、ほとんどの組織が個人の改善を試み、職場環境を無視していることを突き止めた。経営陣には、これらすべてのリスク要因を変える力がある。

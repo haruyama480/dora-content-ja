@@ -5,54 +5,109 @@ slug: deployment-automation
 core: true
 category: fast flow
 draft: false
-headline: "Deployment automationとrelease processでのmanual interventionをreducingするためのbest practicesとapproaches。"
-summary: "Deploymentsがfully automatedであり、manual interventionをrequireしない程度。"
+headline: "デプロイ自動化およびリリースプロセスにおける手動作業の削減に向けたベストプラクティスとアプローチ。"
+summary: "デプロイが完全に自動化されており、手動による介入を必要としない度合い。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/deployment-automation/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/deployment-automation/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/deployment-automation/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/deployment-automation/index.md` です（CC-BY-4.0）。
 
-Deployment automationは、buttonのpushでsoftwareをtestingとproduction environmentsにdeployすることをenablesするものです。Automationはproduction deploymentsのriskをreduceするためにessentialです。また、changesの後できるだけ早くcomprehensive testingをteamsがdoすることをallowingすることによってsoftwareのqualityに関するfast feedbackをprovidingするためにもessentialです。
+デプロイの自動化により、ボタンひとつでソフトウェアをテスト環境や本番環境にデプロイできるようになります。自動化は、本番環境へのデプロイに伴うリスクを軽減するために不可欠です。また、変更後できるだけ早くチームが包括的なテストを実施できるようにすることで、ソフトウェアの品質に関する迅速なフィードバックを得るためにも不可欠です。
 
-Automated deployment processは以下のinputsを持っています：
+自動化されたデプロイプロセスには、以下の入力要素があります。
 
-- Continuous integration (CI) processによってcreatedされたpackages（これらのpackagesはproductionを含む任意のenvironmentにdeployableであるべきです）。
-- Environmentをconfigureし、packagesをdeployし、deployment test（*smoke test*としてsometimes known）をperformするためのscripts。
-- Environment-specific configuration information。
+-   継続的インテグレーション（CI）プロセスによって作成されたパッケージ（これらのパッケージは、本番環境を含むあらゆる環境にデプロイ可能である必要があります）。
+-   環境の設定、パッケージのデプロイ、およびデプロイテスト（*スモークテスト*と呼ばれることもあります）を実行するためのスクリプト。
+-   環境固有の設定情報。
 
-Scriptsとconfiguration informationをversion controlにstoreすることをrecommendします。Deployment processはartifact repository（例：[Artifact Registry](https://cloud.google.com/artifact-registry)、[Nexus](https://www.sonatype.com/nexus-repository-sonatype)、[Artifactory](https://jfrog.com/artifactory/)、またはCI toolのbuilt-in repository）からpackagesをdownloadすべきです。
+スクリプトと設定情報は、バージョン管理システムで管理することを推奨します。デプロイプロセスでは、アーティファクトリポジトリ（例えば、[Artifact Registry](https://cloud.google.com/artifact-registry)、[Nexus](https://www.sonatype.com/nexus-repository-sonatype)、[Artifactory](https://jfrog.com/artifactory/)、またはCIツール内蔵のリポジトリなど）からパッケージをダウンロードします。
 
-Scriptsは通常以下のtasksをperformします：
+スクリプトでは通常、以下のタスクを実行します。
 
-1. Target environmentをprepareする。おそらく必要なsoftwareをinstallingおよびconfiguringすることによって、またはGoogle Cloudなどのcloud providerのpre-prepared imageからvirtual hostをstarting upすることによって。
-2. Packagesをdeployする。
-3. Database migration scriptsをrunningするなどの任意のdeployment-related tasksをperformする。
-4. 任意のrequired configurationをperformする。
-5. 任意の必要なexternal servicesがreachableであり、systemがfunctioningであることをmake sureするためにdeployment testをperformする。
+1.  必要なソフトウェアのインストールと設定、またはGoogle Cloudなどのクラウドプロバイダーで事前に準備されたイメージから仮想ホストを起動するなどして、ターゲット環境を準備する。
+2.  パッケージをデプロイする。
+3.  データベースマイグレーションスクリプトの実行など、デプロイに関連するタスクを実行する。
+4.  必要な設定を行う。
+5.  必要な外部サービスに到達可能であること、およびシステムが正常に動作していることを確認するためのデプロイテストを実行する。
 
-## How to implement deployment automation
+## デプロイ自動化の実装方法
 
-Automated deployment processをdesignするとき、これらのbest practicesにfollowすることをrecommendします：
+自動デプロイプロセスを設計する際は、以下のベストプラクティスに従うことを推奨します。
 
--   **Productionを含むevery environmentのためにsame deployment processをuseする。** このruleは、productionにdeployするためにそれをuseする前にdeployment processをmany times testすることをensureするのに役立ちます。
--   **必要なcredentialsを持つanyoneがfully automated fashionでon demandに任意のenvironmentにartifactの任意のversionをdeployすることをallowする。** Ticketをcreateし、誰かがenvironmentをprepareするのをwaitしなければならない場合、fully automated deployment processを持っていません。
--   **Every environmentのためにsame packagesをuseする。** このruleは、environment-specific configurationをpackagesからseparateにkeepすべきであることを意味します。そうすれば、productionにdeployingしているpackagesがtestedしたものと同じであることをknowします。
--   **Version controlにstoredされたinformationから任意のenvironmentのstateをrecreateすることをpossibleにする。** このruleは、deploymentsがrepeatableであり、disaster recovery scenarioのeventでproductionのstateをdeterministicな方法でrestoreできることをensureするのに役立ちます。
+-   **本番環境を含むすべての環境で、同一のデプロイプロセスを使用する。** このルールにより、本番環境へのデプロイに適用する前に、デプロイプロセスを十分にテストすることが確実になります。
+-   **必要な認証情報を持つユーザーであれば誰でも、任意のバージョンのアーティファクトを任意の環境へ、オンデマンドで完全に自動化された形でデプロイできるようにする。** チケットを作成し、誰かが環境を準備するのを待つ必要がある場合、それは完全に自動化されたデプロイプロセスとは言えません。
+-   **すべての環境で同一のパッケージを使用する。** このルールは、環境固有の設定をパッケージから分離して管理することを意味します。これにより、本番環境にデプロイするパッケージが、テストに使用したものと同一であることを保証できます。
+-   **バージョン管理に保存された情報から、任意の環境の状態を再構築できるようにする。** このルールにより、デプロイの再現性が確保され、災害復旧シナリオにおいて本番環境の状態を決定論的な方法で復元できるようになります。
 
-Ideally、deploymentsをautonomouslyにmakeするためにuseできるtoolを持ち、各environmentにcurrentlyいるbuildsをrecordsし、audit purposesのためにdeployment processのoutputをrecordsします。多くのCI toolsはこのようなfeaturesを持っています。
+理想的には、自律的にデプロイを実行でき、各環境に現在どのビルドが存在するかを記録し、さらに監査目的でデプロイプロセスの出力を記録できるツールを使用することが望ましいです。多くのCIツールがこのような機能を備えています。
 
-## Common pitfalls in deployment automation
+## デプロイ自動化におけるよくある落とし穴
 
-Deployment processをautomateするとき、以下のpitfallsにfaceします：
+デプロイプロセスを自動化する際、以下のような落とし穴に直面することがあります。
 
-- Existing processのcomplexity。
-- Services間のdependencies。
-- Automationのためにdesignedされていないcomponents。
-- Teams間のpoor collaboration。
+-   既存プロセスの複雑さ。
+-   サービス間の依存関係。
+-   自動化を想定して設計されていないコンポーネント。
+-   チーム間の連携不足。
 
-### Complexity
+### 複雑性
 
-最初のpitfallはcomplexityです。Complex、fragile manual processをautomatingすることはcomplex、fragile automated processをproducesします。まずdeployabilityのためにre-architectする必要があります。これはdeployment scriptをpossibleな限りsimpleにし、complexityをapplication codeとinfrastructure platformにpushingすることを意味します。Deployment failure modesをlookし、services、components、infrastructure platform、およびmonitoringをよりsmartにすることによってそれらをavoidする方法をaskします。[App Engine](https://cloud.google.com/appengine)、[Cloud Run](https://cloud.google.com/run)、または[Pivotal Cloud Foundry](https://cloud.google.com/migrate/kf/docs/2.11/concepts/compare-services)などのplatform-as-a-serviceでrunningするcloud-native applicationsは、通常single commandをrunningすることによってdeployでき、deployment scriptingが全くrequiredされません：これはideal processです。
+最初の落とし穴は複雑性である。複雑で脆弱な手動プロセスを自動化すると、複雑で脆弱な自動プロセスが出来上がる。まずは、デプロイ可能性を高めるための再設計を行う必要がある。つまり、デプロイスクリプトを可能な限りシンプルにし、複雑さをアプリケーションコードやインフラストラクチャプラットフォーム側に移行させることだ。デプロイの失敗モードを洗い出し、サービス、コンポーネント、インフラストラクチャプラットフォーム、およびモニタリングをよりスマートにすることで、それらをどのように回避できるかを検討してほしい。[App Engine](https://cloud.google.com/appengine)、[Cloud Run](https://cloud.google.com/run)、あるいは[Pivotal Cloud Foundry](https://cloud.google.com/migrate/kf/docs/2.11/concepts/compare-services)のようなPaaS上で動作するクラウドネイティブアプリケーションは、通常、単一のコマンドを実行するだけでデプロイでき、デプロイスクリプトは一切不要である。これこそが理想的なプロセスである。
 
-Reliable deployment processの2つのimportant propertiesがあります。First、deployment processのindividual stepsは、possibleなgreatest extentでidempotentであるべきであり、neededなだけmany times repeatできます。
+信頼性の高いデプロイプロセスには、2つの重要な特性がある。第一に、デプロイプロセスの個々のステップは、可能な限りべき等（idempotent）であるべきだ。これにより、失敗時に必要に応じて何度でも繰り返し実行できる。第二に、順序に依存しないことである。つまり、期待している他のコンポーネントやサービスが存在しない場合でも、コンポーネントやサービスが制御不能な形でクラッシュしてはならない。代わりに、依存関係が利用可能になるまで、サービスは機能を制限した状態で動作し続けるべきである。
+
+新規の製品やサービスについては、設計段階からこれらの原則をシステム要件として扱うことを推奨する。既存のシステムに自動化を後付けする場合は、こうした特性を実装するか、あるいはデプロイプロセスが不整合な状態を検出して適切にフェイルオーバーできるよう、テレメトリを組み込むなどの対応が必要になる場合がある。
+
+### 依存関係
+
+2つ目の落とし穴は、特にエンタープライズ環境における多くのデプロイプロセスにおいて、オーケストレーションが必要となる点である。言い換えれば、複数のサービスを特定の順序で同時にデプロイしつつ、データベースマイグレーションなどの他のタスクを厳密に同期させて実行する必要がある。こうした状況を支援するエンタープライズ向けのデプロイワークフローツールは数多く存在するが、これらのツールは本質的に、各種コンポーネントやサービス間の密結合というアーキテクチャ上の問題に対する一時しのぎの対策に過ぎない。時間の経過とともに、この密結合を解消しなければならない。目標は、オーケストレーションを必要とせず、各サービスを独立してデプロイできるようにすることである。
+
+このアプローチでは通常、各サービスが後方互換性をサポートするよう慎重に設計する必要がある。これにより、サービスのクライアントが足並みを揃えてアップグレードする必要がなくなり、後日個別にアップグレードできるようになる。[APIバージョニング](https://cloud.google.com/architecture/migrating-a-monolithic-app-to-microservices-gke#api_contracts)などの手法がこれに役立つ。また、依存している他のサービスに接続できない場合でも（一部の機能が利用不能になるとしても）、サービスが動作し続けられるようにすることも重要である。この設計は、連鎖的な障害を防ぐのに役立つため、分散システムに適している。Michael Nygard氏の著書『Release It!』では、[サーキットブレーカー](https://martinfowler.com/bliki/CircuitBreaker.html)を含む、分散システムの設計に役立つ多くのパターンが紹介されている。さらに、[パラレルチェンジパターン](https://martinfowler.com/bliki/ParallelChange.html)を用いることで、データベースのアップグレードを、それが依存するサービスから切り離すことさえ可能である。
+
+### 自動化を想定していない設計
+
+3つ目のよくある落とし穴は、自動化を想定して設計されていないコンポーネントである。コンソールにログインし、あちこちをクリックして手動で操作する必要があるデプロイプロセスは、すべて改善の対象とすべきである。現在、ほとんどのプラットフォーム（Google Cloudを含む）では、デプロイスクリプトで利用できるAPIが提供されている。もしそうでない場合は、ツールの基盤となる設定ファイルやデータベースを探して直接変更を加えるか、あるいはAPIを備えた別のツールに置き換えるなど、こうした手動操作を回避するための工夫が必要となる。
+
+### チーム間の連携不足
+
+最後の落とし穴は、開発者とIT運用チームが足並みを揃えていない場合に発生する。これはいくつかの形で起こり得る。例えば、開発者がある手法でデプロイし、IT運用チームが別の手法を用いている場合などが挙げられる。あるいは、環境の構成が異なる場合、IT運用チームが手動でデプロイを行うリスクが大幅に高まり、不整合やエラーを招くことになる。デプロイの自動化プロセスは、開発者とIT運用チームが協力して構築しなければならない。このアプローチにより、両チームがデプロイの自動化を理解し、保守し、進化させていくことが可能になる。
+
+## デプロイ自動化の改善方法
+
+最初のステップは、Google ドキュメントや Wiki など、開発者と運用担当者がアクセスできる共通ツールで、既存のデプロイプロセスを文書化することである。
+次に、デプロイプロセスを段階的に簡素化し、自動化していく。このアプローチには通常、以下のようなタスクが含まれる。
+
+-   デプロイに適した形式でコードをパッケージ化する。
+-   事前設定済みの仮想マシンイメージやコンテナを作成する。
+-   ミドルウェアのデプロイと設定を自動化する。
+-   パッケージやファイルを本番環境にコピーする。
+-   サーバー、アプリケーション、またはサービスを再起動する。
+-   テンプレートから設定ファイルを生成する。
+-   自動デプロイテストを実行し、システムが正常に動作し、正しく設定されていることを確認する。
+-   テスト手順を実行する。
+-   データベースマイグレーションをスクリプト化し、自動化する。
+
+手動ステップを排除し、可能な限り冪等性と順序非依存性を実装し、インフラストラクチャプラットフォームの機能を最大限に活用するように取り組む。忘れてはならないのは、デプロイの自動化は可能な限りシンプルであるべきだということだ。
+
+## デプロイ自動化の測定方法
+
+デプロイ自動化の測定は簡単である。
+
+-   **デプロイプロセスにおける手動ステップの数を数える**。これらのステップを体系的に削減するように取り組む。手動ステップの数が増えると、デプロイ時間が長くなるだけでなく、エラーが発生する可能性も高まる。
+-   **デプロイパイプラインにおける自動化のレベル（または割合）を測定する**。そのレベルを継続的に向上させるように取り組む。
+-   **デプロイパイプラインにおける遅延に費やされている時間を把握する**。これらの遅延を削減するにあたり、デプロイパイプラインのどこで、なぜコードが停滞しているのかを理解する。
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)をご覧ください。
+-   Google Cloud の
+    [継続的デリバリー ソリューション](https://cloud.google.com/solutions/continuous-delivery)の詳細をご覧ください。
+-   [サイト信頼性エンジニアリング (SRE) の書籍](https://landing.google.com/sre/books/)、
+    特に
+    [第 8 章 - リリース エンジニアリング](https://landing.google.com/sre/sre-book/chapters/release-engineering/)をご覧ください。
+-   [低リスクなソフトウェア リリースの 4 つの原則](http://www.informit.com/articles/article.aspx?p=1833567)をご覧ください。
+-   当社の DevOps
+    [リサーチ プログラム](/)をご覧ください。
+-   [DORA クイックチェック](/quickcheck/)を
+    受けて、業界全体と比較してご自身の立ち位置を把握してください。

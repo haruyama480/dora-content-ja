@@ -3,32 +3,112 @@ title: "Visual management"
 date: 2023-03-25T16:35:37Z
 category: fast flow
 draft: false
-headline: "Information sharingをpromoteし、teamがどこにいるかのcommon understandingをgetし、どのようにimproveするかを知るためのvisual managementのprinciplesについて学ぶ。"
-summary: "Information sharingをpromoteし、teamがどこにいるかのcommon understandingをgetし、どのようにimproveするかを知るためのvisual managementのprinciplesについて学ぶ。"
+headline: "情報共有を促進するためのビジュアルマネジメントの原則を学び、チームの現状と改善策について共通認識を持とう。"
+summary: "情報共有を促進するためのビジュアルマネジメントの原則を学び、チームの現状と改善策について共通認識を持とう。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/visual-management/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/visual-management/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/visual-management/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/visual-management/index.md` です（CC-BY-4.0）。
 
-[Lean development practices](https://wikipedia.org/wiki/Lean_software_development)をadoptingしているteamsにとってcommon practiceは、everybodyがそれをseeできるteam areasでprocessesについてのkey informationをdisplayすることです。Visual management boardsはoperational effectivenessのtermsでteamがどこにいるかのshared understandingをcreateできます。また、higher performanceへのpathのobstaclesをidentifyおよびremoveするのをhelpできます。
+[リーン開発プラクティス](https://wikipedia.org/wiki/Lean_software_development)を
+導入しているチームでは、プロセスに関する重要な情報を、誰もが確認できる
+チームエリアに掲示するのが一般的である。ビジュアルマネジメントボードを活用することで、
+運用上の有効性の観点からチームが現在どのような状況にあるかについて、共通認識を形成できる。また、
+パフォーマンス向上への妨げとなる要因を特定し、排除するのにも役立つ。
 
-## How to implement visual management
+## ビジュアルマネジメントの導入方法
 
-Software deliveryのcontextでcommonなvisual displaysとdashboardsの多くのkindsがあります：
+ソフトウェアデリバリーの現場では、以下のようなさまざまな種類のビジュアル表示や
+ダッシュボードが一般的に利用されている。
 
--   **Card walls, storyboards or Kanban boards**、physicalまたはvirtualのいずれかで、in-progress work itemsをrepresentするindex cardsを持つ。
--   **Dashboards or other visual indicators**、continuous integration systems with monitors or traffic lights to show whether the build is passing or failingなど。Effective visual displaysはteamがcurrently interested in addressingしているissuesにresponseしてteamsによってcreated、updated、およびperhaps discardedされます。
--   **Burn-up or burn-down charts**（例：cumulative flow diagrams）で、doneされているすべてのworkのcumulative statusをshowingします。これらはteamがcurrent backlogをcompleteするのにhow long it will takeをprojectすることをallowします。
--   **Deployment pipeline monitors**で、latest deployable buildが何であるか、およびpipelineのstagesがfailingしているかどうか（acceptance testsまたはperformance testsなど）をshowingします。
--   **Production telemetryをshowingするmonitors**、receivedされているrequestsのnumber、latency statistics、cumulative `404`と`500` errors、およびどのpagesがmost popularであるかなど。
+-   **カードウォール、ストーリーボード、またはカンバンボード**（物理的または
+    仮想的なもの）。進行中のワークアイテムを表すインデックスカードを使用する。
+-   **ダッシュボードやその他の視覚的インジケーター**。例えば、モニターや
+    信号機を用いてビルドの成否を示す継続的インテグレーションシステムなど。効果的な
+    ビジュアル表示は、チームが現在対処したいと考えている課題に応じて、チームによって
+    作成、更新、そして場合によっては破棄される。
+-   **バーンアップチャートまたはバーンダウンチャート**（例：累積フロー図）。
+    実施中のすべての作業の累積状況を示す。これにより、チームは現在のバックログを
+    完了させるまでにどれくらいの時間がかかるかを予測できる。
+-   **デプロイメントパイプラインモニター**。最新のデプロイ可能なビルドがどれか、
+    また受け入れテストやパフォーマンステストなど、パイプラインの各ステージで
+    失敗が発生していないかを表示する。
+-   **本番環境のテレメトリを表示するモニター**。受信リクエスト数、レイテンシ統計、
+    累積的な `404` および `500` エラー数、どのページが最も人気があるかなど。
 
-[WIP limits](/capabilities/wip-limits)のuseとbusiness decisionsをmakeするためにproductionからのfeedbackをusingすることとcombinedされたとき、visual management displaysは[higher levels of delivery performance](/research/2015/2015-state-of-devops-report.pdf#page=15) (PDF)にcontributeできます。
+[WIP制限](/capabilities/wip-limits)の活用や、
+本番環境からのフィードバックをビジネス上の意思決定に活かすことと組み合わせることで、
+ビジュアルマネジメントの表示は
+[より高いレベルのデリバリーパフォーマンス](/research/2015/2015-state-of-devops-report.pdf#page=15)
+(PDF)の実現に寄与することができる。
 
-## Common pitfalls with visual management
+## ビジュアルマネジメントにおけるよくある落とし穴
 
-Visual management displaysの最もimportant characteristicsは、teamがinformationについてcaresし、act uponし、displayがhigher performanceへのobstaclesをidentifyおよびremoveするためにdaily work中にusedされることです。Visual managementをimplementingするときのcommon pitfallsには以下が含まれます：
+ビジュアルマネジメントの表示において最も重要な特性は、チームがその情報を重視して行動に移すこと、
+そして、その表示が日々の業務の中でパフォーマンス向上の妨げとなる要因を特定し、排除するために活用されることである。
+ビジュアルマネジメントを導入する際によくある落とし穴には、以下のようなものがある。
 
--   **Teamのinvolvementなしにmetricsをselectingすること**。Teamsにhighly relevantでusefulなmetricsをshowするvisual displaysはmore oftenにusedされます。Additionally、teamsがgoalsをselectingすることにparticipatingすることによってvisual displaysにdisplayedされるmetricsにinputをhaveできる場合（例：some teamsは[use OKRs](/guides/how-to-transform/)）、彼らはそれらのgoalsへのprogressをdriveすることによりmotivatedされます。
--   **Complex、hard to understand、またはactionable informationをprovideしないdisplaysをcreatingすること**。High levels of modificationをallowするtoolsをusingするかfun to play withなdisplaysをcreateすることはeasyです。しかし、teamがwrong metricsでworkingしているか、implementするのにseveral monthsをtakesする場合、custom dashboardのlayoutsとcolorをchangingすることはhelpfulではありません。Whiteboardにdrawnされdailyにupdatedされたkey metricsまたはrough graphsはteamをinformedにkeepするためにjust as effectiveであり得ます。
--   **Visual displaysをevolvingしないこと**。Visual management toolsはteamsがright now facingしているissuesにaddressesするinformationをteamsにprovideすべきです。Teamsがsame contextでworkし、same challengesとobstaclesを持っていない限り、他のteamsのdisplaysをcopyすることは1つのteamをhelpしません。As a...
+-   **チームを関与させずにメトリクスを選定すること**。チームにとって関連性が高く有用なメトリクスを表示するビジュアルディスプレイは、より頻繁に活用される。さらに、チームが目標設定（例えば一部のチームでは[OKRを活用](/guides/how-to-transform/)している）に参加することで、ディスプレイに表示されるメトリクスに意見を反映できれば、それらの目標に向けた進捗を促進しようとする意欲が高まる。
+-   **複雑で理解しにくい、あるいは実用的な情報を提供しないディスプレイを作成すること**。高度なカスタマイズが可能なツールや、操作して楽しめるツールを使えば、ディスプレイを簡単に作成できる。しかし、チームが誤ったメトリクスに基づいて作業していたり、実装に数ヶ月を要したりする場合、カスタムダッシュボードのレイアウトや色を変更しても役に立たない。ホワイトボードに描かれた主要なメトリクスや簡易的なグラフを毎日更新するだけでも、チームに情報を伝える手段として同様に効果的である。
+-   **ビジュアルディスプレイを進化させないこと**。ビジュアルマネジメントツールは、チームが現在直面している課題に対応する情報を提供すべきである。同じコンテキストで、同じ課題や障害を抱えている場合を除き、他のチームのディスプレイを模倣しても一つのチームにとって有益ではない。チームのコンテキストが進化するにつれて、ビジュアルディスプレイも変更すべきである。また、チームが障害に対処するにつれ、古い（以前は重要だった）メトリクスを除外し、新たな重要領域を強調するようにビジュアルディスプレイが変化する場合があることにも留意してほしい。
+-   **ビジュアルディスプレイが浮き彫りにした根本的な問題に対処しないこと**。チームは時に、ディスプレイを再び「グリーン」にするために場当たり的な修正を行うことがある。ディスプレイは改善を推進（問題を解決）するために活用すべきであり、それ自体が目標（ボードをグリーンに保つこと）になってはならない。メトリクスの管理だけに集中すると、意図しない結果や技術的負債を招くことになる。ディスプレイが問題を示唆している場合、チームは単に目の前の問題を修正するだけではいけない。組織の別の部署にある問題であっても、根本的な課題や制約を特定し、解決に取り組むべきである。非効率な点は繰り返し表面化し続けるため、早期に修正することがすべてのチームの助けとなる。
+
+## ビジュアルマネジメントを改善する方法
+
+ビジュアルマネジメントツールの目的は、迅速かつ分かりやすい
+フィードバックを提供することで、製品に品質を組み込めるようにすることである。このフィードバックにより、チームは
+製品の欠陥を特定し、システムの一部が効果的に機能していないかどうかを
+把握でき、問題への対処が可能になる。こうしたシステムが効果を発揮するためには、
+以下の条件を満たす必要がある。
+
+-   **チームが重視し、行動に移す情報を反映すること**。
+    ビルドモニターがあっても、チームが表示内容に問題があるかどうか（例えば、
+    ビルドステータスが赤で壊れていることを示している場合など）を気にかけず、
+    実際に集まって問題の修正に取りかからないのであれば、意味がない。
+-   **理解しやすいこと**。部屋の反対側からでも一目で、
+    対応が必要な事項があるかどうかが判断できる必要がある。問題が*発生している*
+    場合、チームはさらなる診断方法や問題の修正方法を把握していなければならない。
+-   **チームの業務に関連する情報を提供すること**。チームの業務について
+    可能な限り多くのデータを収集することは重要だが、表示にはチームの目標に
+    関連するデータのみを提示すべきである。情報過多、特に対処不可能な
+    情報に直面すると、人々はビジュアルマネジメントの表示を無視するようになり、
+    表示は単なるノイズとなってしまう。追加のデータは、チームが問題修正に
+    集まって取り組む際に参照・活用すればよい。
+-   **日常業務の一環として更新されること**。チームがデータを陳腐化させたり
+    不正確にしたりすれば、ビジュアル表示は無視されるようになり、重要な問題が
+    発生した際に役立つ指針ではなくなる。もし現在、表示内容が陳腐化していたり
+    不正確であったりする場合は、その原因を調査すること。そのデータはチームの
+    目標に関連していないのではないか。どのようなデータがあれば、その表示が
+    チームにとって重要で説得力のある情報源となるだろうか。
+
+チームは、重要ではない視覚的表示の側面に囚われてはならない。例えば、視覚的管理ディスプレイは必ずしも電子式である必要はない。物理的なカードウォールやカンバンボードの方が、特にチームが同一拠点に集まっている場合には、管理や理解が容易なことがある。また、こうしたディスプレイは、ボードの前に立って作業を取り出し、移動させるという、価値あるチームの儀式を育むのにも役立つ。チームによって毎日更新される、プロジェクトの主要情報が記載されたホワイトボードは、理解しにくく更新が困難な、あるいは必要な情報が揃っていない電子システムよりも、好ましいことが多い。
+
+## ビジュアルマネジメントの測定方法
+
+あらゆる改善活動と同様に、まずはチームが目指している測定可能なシステムレベルの目標から着手する。業務システムの現状を把握する。現状に関する情報と、目指すべき状態に関する主要な情報を表示する方法を検討する。これらの情報は、必要な精度でのみ表示されるようにする。
+
+定期的なレトロスペクティブの一環として、ビジュアルディスプレイを見直す。以下の質問を投げかけてみる。
+
+-   ディスプレイから必要な情報が得られているか？
+-   情報は最新の状態か？
+-   人々はこの情報に基づいて行動しているか？
+-   情報（およびそれを受けて人々が取る行動）は、チームが重視する目標に向けた測定可能な改善に寄与しているか？
+-   全員が目標を把握しているか？
+-   ビジュアルマネジメントのディスプレイを見て、重視している主要なプロセス指標を確認できるか？
+
+これらの質問のいずれかに対する答えが「いいえ」の場合は、さらに調査を行う。
+
+-   情報や表示方法を変更できるか？
+-   ディスプレイ自体を完全に撤去できるか？
+-   新しいディスプレイを作成できるか？プロトタイプはどのようなものになるか？含めるべき最も重要な情報は何か。また、問題解決や目標達成に役立つためには、どの程度の精度が必要か？
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)を参照。
+-   Dominica DeGrandis 著の書籍
+    [*Making Work Visible*](https://itrevolution.com/book/making-work-visible/)を読む。
+-   DORAの
+    [研究プログラム](/)を調べる。
+-   [DORA クイックチェック](/quickcheck/)を受けて、
+    業界全体と比較して自社がどのような状況にあるかを把握する。

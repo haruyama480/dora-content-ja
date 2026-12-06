@@ -6,34 +6,356 @@ date: 2023-03-27T09:48:50+01:00
 updated: 2025-10-20
 category: fast flow
 draft: false
-headline: "Everythingをonceにre-architectingすることなくtightly coupled architectureからservice-orientedとmicroservice architecturesにmovingすることについて学ぶ"
-summary: "他のservicesとのorchestrationをrequiringすることなく、teamsがapplicationsをon demandにtestおよびdeployすることをallowsするorganizational structure。Team structureとtechnical architectureはhighly interrelatedです：loosely coupled architectureを持つことは、teamsが他のteamsのsupportとservicesにrelyingすることなくindependentlyにworkすることをallowsし、それがturnで彼らがquicklyにworkしorganizationにvalueをdeliverすることをenablesします。"
+headline: "すべてを一度に再設計することなく、密結合なアーキテクチャからサービス指向およびマイクロサービスアーキテクチャへ移行する方法について学ぶ。"
+summary: "他のサービスとのオーケストレーションを必要とせず、チームがオンデマンドでアプリケーションをテスト・デプロイできる組織構造。チーム構造と技術アーキテクチャは密接に関連している。疎結合なアーキテクチャを採用することで、チームはサポートやサービスを他のチームに依存することなく独立して作業でき、その結果、迅速に作業を進めて組織に価値を提供することが可能になる。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/loosely-coupled-teams/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/loosely-coupled-teams/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/loosely-coupled-teams/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/loosely-coupled-teams/index.md` です（CC-BY-4.0）。
 
-DORA teamからのresearchは、effective organizationalとtechnical structuresがcontinuous deliveryをachievingするためのpredictorsであることを示しています。Kubernetesまたはmainframesをusingしているかどうかにかかわらず、organizationalとsystem architectureはteamsがhigher levelsのsoftware delivery performanceをfosterするpracticesをadoptすることをenablesします。
+DORAチームの研究によれば、効果的な組織構造と技術構造は、継続的デリバリーを実現するための予測因子となる。Kubernetesを使用しているかメインフレームを使用しているかにかかわらず、組織およびシステムアーキテクチャによって、チームはソフトウェアデリバリーパフォーマンスをより高めるプラクティスを採用できるようになる。
 
-以下のarchitectural practicesをadoptingすることはsuccessful outcomesをdrivesします：
+以下のアーキテクチャプラクティスを採用することで、成功へと導かれる：
 
-* Teamsはteamの外の誰かのpermissionまたは他のteamsにdependingすることなく、systemsのdesignにlarge-scale changesをmakeできます。
-* Teamsはteamの外の人々とのfine-grained communicationとcoordinationをneedingすることなくworkをcompleteできます。
-* Teamsはそれがdependsするservicesまたはそれにdependする他のservicesからindependentlyに、on demandにproductまたはserviceをdeployおよびreleaseします。
-* Teamsはintegrated test environmentをrequiringすることなく、on demandにmost of their testingをdoします。
-* Teamsはnegligible downtimeでnormal business hours中にdeployできます。
+* チームは、チーム外の誰かの許可を得たり、他のチームに依存したりすることなく、システム設計に大規模な変更を加えることができる。
+* チームは、チーム外の人々とのきめ細かなコミュニケーションや調整を必要とせずに、作業を完了できる。
+* チームは、依存先のサービスや自身に依存する他のサービスに関わらず、オンデマンドで製品やサービスをデプロイおよびリリースできる。
+* チームは、統合テスト環境を必要とせず、ほとんどのテストをオンデマンドで実施できる。
+* チームは、ダウンタイムをほとんど発生させずに、通常の営業時間内にデプロイできる。
 
-これらのoutcomesをmainframe technologiesでachieveすることはpossibleです。また、latest、most trendy technologiesをusingしていてもthemをachieveすることにfailすることもpossibleです。多くのorganizationsはtechnologiesをadoptingすることにlots of timeとeffortをinvestしますが、architectureによってimposedされたlimitationsのためにcritical software delivery outcomesをachieveすることにfailします。
+これらの成果はメインフレーム技術でも実現可能である。また、最新のトレンド技術を使用していても、達成できない場合がある。多くの組織が技術の導入に多大な時間と労力を費やしているが、アーキテクチャによる制約のため、ソフトウェアデリバリーにおける重要な成果を上げられないことがある。
 
-Systemのarchitectureがteamsが他のteamsへのdependenciesなしにsystemsをtest、deploy、およびchangeすることをenableするようにdesignedされているとき、teamsはworkをdoneするためにlittle communicationをrequireします。言い換えれば、architectureとteamsの両方がloosely coupledです。
+システムのアーキテクチャが、他のチームへの依存なしにチームがシステムのテスト、デプロイ、変更を行えるように設計されていれば、チームは作業を遂行するためのコミュニケーションをほとんど必要としない。言い換えれば、アーキテクチャとチームの両方が疎結合であるということだ。
 
-Communication bandwidthとsystems architectureの間のこのconnectionは最初に[Melvin Conway](https://en.wikipedia.org/wiki/Conway%27s_law)によってdiscussedされました。彼は"organizations which design systems ... are constrained to produce designs which are copies of the communication structures of these organizations."と言いました。Tightly-coupled architecturesをcounteractし、better communication patternsをsupportするのをhelpするために、teamsとorganizationsは[Inverse Conway Maneuver](https://medium.com/better-practices/how-to-dissolve-communication-barriers-in-your-api-development-organization-3347179b4ecc)をuseできます。それにより、team structuresとpatternsはexpected architectural stateをpromoteするようにdesignedされます。この方法で、team communication patternsはbuiltされたarchitectural patternsをsupportおよびenforceします。
+コミュニケーション帯域幅とシステムアーキテクチャのこうした関係は、
+[Melvin Conway](https://en.wikipedia.org/wiki/Conway%27s_law)によって初めて論じられた。彼は、
+「システムを設計する組織は……その組織のコミュニケーション構造を反映した設計を
+生み出さざるを得ない」と述べた。密結合なアーキテクチャに対処し、より優れた
+コミュニケーションパターンを支援するため、チームや組織は
+[Inverse Conway Maneuver](https://medium.com/better-practices/how-to-dissolve-communication-barriers-in-your-api-development-organization-3347179b4ecc)を活用できる。
+これは、期待されるアーキテクチャの状態を促進するようにチーム構造やパターンを
+設計する手法である。このようにして、チームのコミュニケーションパターンが、
+構築されるアーキテクチャパターンを支え、かつそれを強制することになる。
 
-Tightly coupled architectureでは、small changesはlarge-scale、cascading failuresにresultできます。結果として、systemの1つのpartでworkingするanyoneは、systemの別のpartでworkingするanyone elseとconstantlyにcoordinateしなければなりません。Complexでbureaucraticなchange management processesをnavigatingすることを含みます。
+密結合なアーキテクチャでは、わずかな変更が大規模な連鎖的障害を招く
+可能性がある。その結果、システムのある部分に携わる者は、システムの別の
+部分に携わるあらゆる関係者と絶えず連携しなければならず、そこには複雑で
+官僚的な変更管理プロセスへの対応も含まれる。
 
-Microservices architecturesはこれらのoutcomesをenableすることになっているべきであり、任意のtrue service-oriented architectureもそうであるべきです。Practiceでは、多くのso-called service-oriented architecturesはservicesを互いからindependentlyにtestingおよびdeployingすることをpermitせず、したがってteamsがhigher software delivery performanceをachieveすることをletしません。Service-orientedとmicroservice architecturesをimplementingするときにこれらのoutcomesについてstrictであることがessentialです。
+マイクロサービスアーキテクチャは、こうした成果を実現することを目的としており、
+真のサービス指向アーキテクチャも同様であるべきだ。実際には、いわゆる
+サービス指向アーキテクチャの多くが、サービス同士を独立してテストおよび
+デプロイすることを許可しておらず、そのためチームがより高いソフトウェア
+デリバリーパフォーマンスを達成することを妨げている。サービス指向および
+マイクロサービスアーキテクチャを実装する際は、こうした成果について厳格に
+取り組むことが不可欠である。
 
-## How to implement architectures for continuous delivery
+## 継続的デリバリーのためのアーキテクチャ実装方法
 
-Major architectural archetypesをconsiderします。[Randy Shoup](https://www.linkedin.com/in/randyshoup/)、formerly an...
+主要なアーキテクチャのアーキタイプを検討してみよう。
+かつてApp Engineのエンジニアリング・ディレクターを務めた
+[Randy Shoup](https://www.linkedin.com/in/randyshoup/)は、次のように述べている。
+
+> 「あらゆるプロダクトやあらゆるスケールに適合する、唯一の完璧なアーキテクチャというものは存在しない。いかなるアーキテクチャも、市場投入までの時間、機能開発の容易さ、スケーリングといった特定の目標や要件・制約の範囲を満たすものである。プロダクトやサービスの機能はほぼ確実に時間とともに進化するため、アーキテクチャ上のニーズも同様に変化するのは当然のことだ。スケール1倍で機能するものが、スケール10倍や100倍で機能することは稀である。」
+
+アーキテクチャのアーキタイプそれぞれの長所と短所を踏まえると、それぞれが組織の異なる進化上のニーズに適合することになる。
+
+<div class="architecture-table">
+  <table>
+    <thead>
+      <tr>
+        <th width="25%">アーキタイプ</th>
+        <th>メリット</th>
+        <th>デメリット</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>モノリシック v1</strong><br>（すべての機能を単一のアプリケーションに集約）</td>
+        <td>
+          <ul>
+            <li>初期段階ではシンプル</li>
+            <li>プロセス間レイテンシが低い</li>
+            <li>コードベースが単一で、デプロイ単位も一つ</li>
+            <li>小規模な環境ではリソース効率が良い</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li>チームの拡大に伴い調整コストが増大する</li>
+            <li>モジュール性の確保が困難</li>
+            <li>スケーラビリティに劣る</li>
+            <li>オール・オア・ナッシングのデプロイ（ダウンタイムを伴う障害）</li>
+            <li>ビルド時間が長い</li>
+          </ul>
+        </td>
+      </tr>
+        <tr>
+          <td><strong>モノリシック v2</strong><br>（モノリシックなティアの集合：フロントエンド・プレゼンテーション、アプリケーションサーバー、データベース層）</td>
+          <td>
+            <ul>
+              <li>初期段階ではシンプル</li>
+              <li>結合クエリが容易</li>
+              <li>スキーマのデプロイが単一で済む</li>
+              <li>小規模な環境ではリソース効率が良い</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>時間の経過とともに結合度が高まる傾向</li>
+              <li>スケーラビリティと冗長性に劣る（オール・オア・ナッシング、垂直スケールのみ）</li>
+              <li>適切なチューニングが困難</li>
+              <li>スキーマ管理がオール・オア・ナッシングになる</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>マイクロサービス</strong><br>（モジュール化・独立、グラフ関係またはティア構成、分離された永続化）</td>
+          <td>
+            <ul>
+              <li>各ユニットがシンプル</li>
+              <li>独立したスケーリングとパフォーマンス</li>
+              <li>独立したテストとデプロイが可能</li>
+              <li>パフォーマンスを最適にチューニング可能（キャッシュ、レプリケーションなど）</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>連携するユニット数が多い</li>
+              <li>小規模なリポジトリが多数存在する</li>
+              <li>より高度なツールと依存関係管理が必要</li>
+              <li>ネットワークレイテンシが発生する</li>
+            </ul>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+  <figcaption>出典：Shoup, "From the Monolith to Micro-services"</figcaption>
+</div>
+
+表に示されている通り、リーンなプロダクト開発（例えば、新機能の迅速なプロトタイピングや、方向転換の可能性、あるいは戦略の大幅な変更など）をサポートするモノリシックなアーキテクチャは、数百もの開発チームを必要とし、各チームが独立して顧客に価値を提供できなければならないアーキテクチャとは異なる。アーキテクチャの進化を可能にすることで、常に組織の現在のニーズに合致したアーキテクチャを維持できる。アーキタイプに関わらず、継続的デリバリーを促進するアーキテクチャを設計する際は、チームが本ドキュメントの導入部で述べたケイパビリティを実現できるよう権限を付与する必要がある。
+
+組織全体（プロダクト、開発、テスト、運用）からメンバーを集めたクロスファンクショナルチームを構築することで、チームは独立して活動でき、チーム境界を越えた構築が容易になる。チームがクロスファンクショナルであれば、自律的に機能し、[アイデアを試行](/capabilities/team-experimentation)し、[自らツールを選択](/capabilities/teams-empowered-to-choose-tools)することができる。チーム間のコミュニケーションやテストを円滑にするために、サービス間に明確に定義されたコントラクトを設けることが有用である。
+
+チームの独立性は重要であり、同様にプロダクトやサービスの独立性も重要である。サービスはオンデマンドでテスト可能である必要がある。外部サービスの[モッキングやスタブ化](https://martinfowler.com/bliki/TestDouble.html)に関する手法を採用することで、外部依存関係の影響を軽減し、チームが迅速にテスト環境を構築できるようになる。また、外部サービスの[コントラクトテスト](https://martinfowler.com/bliki/ContractTest.html)を実装することで、自サービスや他のサービスへの依存関係が引き続き満たされていることを確実にできる。継続的デリバリーを真に実現するには、個々のチームのプロダクトやサービスが、依存先のサービスから独立して受け入れテストされ、デプロイされる必要がある。
+
+いつでもデプロイ可能な体制を実現するには、ブルー/グリーンまたは
+ローリングデプロイメントモデルの導入を検討し、高度な
+[自動化](/capabilities/deployment-automation)を実現してください。
+これらのモデルでは、製品やサービスの少なくとも2つ以上のバージョンが
+同時に稼働します。こうしたデプロイメントモデルにより、チームは変更内容を検証し、
+ダウンタイムをほとんど、あるいは全く発生させずに本番環境へデプロイできます。重要な
+検討事項はデータのアップグレードをどのように行うかであり、つまりデータとスキーマは
+後方互換性のある方法で実装する必要があります。
+
+コンポーネントの独立したデプロイを支援するため、後方互換性のある
+バージョン管理されたAPIを作成することを推奨します。APIは契約であるため、適切に管理された
+APIバージョニング戦略は、APIの潜在的な利用者にとって安心感につながります。
+管理が不十分な変更は、開発者コミュニティに悪影響を及ぼす可能性があります。
+破壊的変更がある場合は新しいメジャーバージョンへ増分し、重要ではあるが破壊的ではない
+追加機能についてはマイナーバージョンを使用してください。APIの後方互換性を確保することは
+システムの複雑さを増大させますが、デプロイの容易さという点で得られる柔軟性は、
+その複雑さによるコストを十分に補って余りあるものです。
+
+推奨される標準は、いかなる時点においても、サポート対象とするAPIの同時バージョン数を
+2つ以内に抑えることです。クライアントが新バージョンへ移行するための
+移行期間は、旧バージョンが完全に廃止されるまで6か月以内に設定してください。
+廃止後、非推奨となったAPIエンドポイントにアクセスしようとしたクライアントには、
+必ずHTTPステータスコード `410 Gone` が返される必要があります。
+このステータスを、サポート対象外となったすべてのAPIバージョンに対する
+一律のレスポンスとして使用してください。多数の過去のAPIバージョンをサポートすることは、
+運用上の複雑さを大幅に増大させ、メンテナンスコストを高騰させるため、
+これらの厳格な制限を遵守することが極めて重要です。
+
+<figure style="text-align: center;">
+  <a href="api-versioning-strategy.png" target="_blank"><img src="api-versioning-strategy.png" alt="API versioning strategy" width="80%" height="80%" /></a>
+  <figcaption>APIバージョニング戦略</figcaption>
+</figure>
+
+APIアナリティクスとオブザーバビリティは、
+_コンシューマーの利用パターン_を把握するための不可欠なツールである。どのAPIバージョンが、
+どの程度の頻度で、どのようなクライアントから呼び出されているかという深い洞察を得ることで、チームは非推奨となったエンドポイントを依然として利用している顧客をプロアクティブに特定し、アプローチすることができる。この
+ターゲットを絞ったアプローチは、スムーズなクライアント移行計画を
+推進する上で不可欠である。[Apigee](https://cloud.google.com/apigee)のような専用の_API管理プラットフォーム_は、組み込みのアナリティクス機能と
+包括的なダッシュボードを提供し、このレベルの運用分析を
+サポートしている。
+
+サービス指向アーキテクチャやマイクロサービスアーキテクチャがこれらの機能を実現できるのは、
+[境界付けられたコンテキスト](https://martinfowler.com/bliki/BoundedContext.html)
+とAPIを用いて大規模なドメインをより小規模で疎結合なユニットに分割し、
+さらにテストダブルや仮想化を用いてサービスやコンポーネントを
+単体でテストしているためである。
+
+## アーキテクチャにおけるよくある落とし穴
+
+* **多数のサービスを同時にリリースすること**。テスト容易性や
+    デプロイ容易性が重視されていないチームでは、ほとんどのテストに
+    複雑でコストのかかる統合環境が必要となる。多くの場合、複雑な
+    相互依存関係があるため、デプロイに際して多数のサービスを同時に
+    リリースしなければならない。こうした「ビッグバン」型のデプロイでは、
+    チームが作業をオーケストレートする必要があり、数百から数千の
+    タスク間で数多くのハンドオフや依存関係が生じる。ビッグバン型の
+    デプロイには通常、数時間から数日を要し、大幅なダウンタイムの
+    計画が必要となる。
+
+* **数百、あるいは数千人もの他の開発者による変更と
+    変更内容を統合すること**。それらの開発者は、さらに数十、数百、
+    あるいは数千もの相互接続されたシステムに依存している場合がある。
+    テストは限られた統合テスト環境で行われ、その確保と設定に
+    数週間を要することも多い。これらの環境は通常、本番環境を
+    反映していないため、テストの価値と精度が低下する。その結果、
+    変更にかかるリードタイムが長くなる（通常は数週間から数ヶ月単位）
+    だけでなく、開発者の生産性が低下し、デプロイの結果も芳しくなくなる。
+
+* **ソフトウェアデリバリープロセスにボトルネックを生じさせること**。
+    ボトルネックの例としては、手動プロセス（テスト、デプロイなど）や
+    サービス運用の観点から、多くのチームに依存されている単一のチームが
+    挙げられる。いずれの例においても、こうしたボトルネックは単一障害点
+    となり、依存する多くのチームの需要に応えるために、当該チームや
+    サービスのスケールが求められることになる。
+
+## アーキテクチャを改善する方法
+
+少人数の開発チームが独立して、安全かつ迅速にコードの実装、テスト、本番環境へのデプロイを行えるアーキテクチャを採用することで、開発者の生産性を高め、デプロイの成果を向上させることができる。サービス指向アーキテクチャやマイクロサービスアーキテクチャの主な特徴は、境界付けられたコンテキストを持つ疎結合なサービスで構成されている点にある。これらの原則に基づいたモダンなWebアーキテクチャの代表的なパターンの一つに、[12ファクターアプリ](https://12factor.net/)がある。
+
+ランディ・ショープ氏は次のように述べている。
+
+> 「GoogleやAmazonのように、こうしたサービス指向アーキテクチャを採用している組織は、驚異的な柔軟性とスケーラビリティを備えている。こうした組織には数万人もの開発者がいるが、少人数のチームであっても極めて高い生産性を発揮できる」
+
+多くの組織において、サービスのテストやデプロイは非常に困難である。すべてを再構築するのではなく、エンタープライズシステムの設計を改善するための反復的なアプローチを推奨する。このアプローチは*進化型アーキテクチャ*として知られている。この手法では、成功するプロダクトやサービスは、課せられる要件の変化に伴い、そのライフサイクルの中で再構築が必要になることが前提となっている。
+
+この文脈において有用なパターンの一つに、[ストラングラー・フィグ・アプリケーション](https://martinfowler.com/bliki/StranglerFigApplication.html)がある。このパターンでは、新しい開発作業をサービス指向アーキテクチャの原則に従って行うことで、モノリシックなアーキテクチャをよりコンポーネント化されたものへと反復的に置き換えていく。新しいアーキテクチャが、置き換え対象のシステムに処理を委譲する場合があることを前提とする。時間の経過とともに、新しいアーキテクチャで処理される機能が増えるにつれ、古いシステムは「絞め殺されて」いく。
+
+<a href="strangler-fig-pattern.svg" target="_blank"><img src="strangler-fig-pattern.svg" alt="モノリシックなアーキテクチャをよりコンポーネント化されたものに置き換える" /></a>
+
+プロダクトやサービスのアーキテクチャは絶えず進化している。何を新しいモジュールやサービスとするかを決定する方法は多岐にわたり、そのプロセスは反復的である。
+ある機能をサービス化するかどうかを判断する際は、それが以下の特性を備えているか検討してほしい。
+
+* 単一のビジネス機能または能力を実装している。
+* 他のサービスとのやり取りを最小限に抑えて機能を実行する。
+* 他のサービスから独立して構築、スケーリング、デプロイされる。
+* メッセージバスやHTTPエンドポイントなどの軽量な通信方式を用いて、
+    他のサービスと連携する。
+* 異なるツール、プログラミング言語、データストアなどで
+    実装可能である。
+
+マイクロサービスやサービス指向アーキテクチャへの移行は、組織全体にわたって多くの変化をもたらす。Steve Yegge氏は自身の
+[platform rant](https://gist.github.com/chitchcock/1281611/9621c8859db00bf08b98212a109fa2dec4c6d601)
+の中で、SOAへの移行から得たいくつかの重要な教訓を提示している。
+
+* メトリクスとモニタリングの重要性が高まり、エスカレーションがより困難になる。あるサービスで表面化した問題が、実際には数段階先のサービス呼び出しに起因している可能性があるためである。
+* 内部サービスがDoS（Denial of Service）型の問題を引き起こす可能性があるため、すべてのサービスにおいてクォータやメッセージスロットリングが重要となる。
+* モニタリングは包括的である必要があり、サービスのビジネスロジックやデータを検証しなければならないため、QAとモニタリングが融合し始める。
+* サービス数が多くなると、システムを効率的に運用するためにサービスディスカバリ機構を備えることが重要になる。
+* デバッグ可能な環境でサービスを実行するための共通規格がなければ、他者のサービスにおける問題のデバッグは格段に困難になる。
+
+## ケーススタディ：Datastore
+
+密結合なアーキテクチャは、全員の生産性や安全に変更を加える能力を
+阻害する可能性がある。対照的に、疎結合なアーキテクチャは、モジュール間の
+接続方法を規定する明確に定義されたインターフェースにより、生産性と安全性を
+高める。疎結合なアーキテクチャを採用すれば、小規模で生産性の高いチームが、
+安全に、かつ独立してデプロイ可能な変更を行えるようになる。また、
+各サービスに明確に定義されたAPIがあるため、サービスのテストが容易になり、
+チーム間でのコントラクトやサービスレベル合意（SLA）の
+策定も容易になる。
+
+<a href="loosely-coupled-architecture.svg" target="_blank"><img src="loosely-coupled-architecture.svg" alt="疎結合なチーム." /></a>
+
+ランディ・ショープ氏は、このアーキテクチャについて次のように述べている。
+
+> 「この種のアーキテクチャはGoogleにおいて極めて有効に機能してきた。
+例えばGmailのようなサービスの下には5〜6層のサービスが存在し、
+それぞれが非常に特定の機能に特化している。各サービスは、
+その構築と運用を担う小規模なチームによってサポートされており、
+グループごとに異なる技術選択を行うこともある。もう一つの例が
+Datastoreサービスだ。これは世界最大級のNoSQLサービスの一つであるが、
+サポートしているのはわずか8名程度のチームである。その主な理由は、
+互いに積み上げられた信頼性の高いサービスのレイヤーに基づいて
+構築されているためである。」
+
+このようなサービス指向アーキテクチャにより、小規模なチームは、
+より小さくシンプルな開発単位に取り組むことができ、
+各チームが独立して、迅速に、かつ安全にデプロイすることが可能になる。
+
+## アーキテクチャ改善の測定方法
+
+メインフレームであれマイクロサービスであれ、アーキテクチャ改善に必要なプラクティスを促進することは、[ソフトウェアデリバリーパフォーマンス](/guides/dora-metrics/)の向上に不可欠である。サービスやプロダクトの結合度が低下するにつれて、デプロイ頻度は向上するはずである。さらに、問題の検知と復旧にかかる時間、および変更が本番環境に反映されるまでの時間も短縮されるはずである。
+
+疎結合なチームの核心的な考え方は、独立して迅速に価値を提供できる点にある。これには、依存関係とコミュニケーションオーバーヘッドを最小限に抑える技術的アーキテクチャと組織構造の両方が必要となる。
+
+以下に、検証可能ないくつかの要素と、それぞれで測定できる項目を挙げる。
+
+<table class="measures-table">
+  <colgroup>
+    <col width="50%">
+    <col width="50%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th><strong>検証項目</strong></th>
+      <th><strong>測定内容</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>チームの自律性と独立性。</td>
+      <td>
+        <ul>
+          <li><strong>意思決定</strong>: サービスの設計およびアーキテクチャの変更のうち、チーム外の機関（例：アーキテクチャレビューボード）による正式な承認プロセスを必要とする割合は何％か？</li>
+          <li><strong>デプロイの依存関係</strong>: サービスの本番環境へのデプロイのうち、他のサービスと連携してリリースする必要がある割合は何％か？</li>
+          <li><strong>テストの依存関係</strong>: チームの機能検証のうち、共有・統合されたテスト環境なしで完了できる割合は何％か？また、サービス専用のテスト環境を確保するのにどれくらいの時間がかかるか？</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>コミュニケーションと調整のオーバーヘッド。</td>
+      <td>
+        <ul>
+          <li><strong>チーム間コミュニケーション</strong>: チームメンバーが、他のチームとの業務調整（会議、チャット、メールなど）に週平均で何時間費やしているか？</li>
+          <li><strong>ハンドオフの回数</strong>: 典型的な機能や変更が「コード完成」から「ユーザーへのリリース」に至るまでに必要なハンドオフの回数はいくつか？</li>
+          <li><strong>待ち時間</strong>: チームが依存している他チームからのレビュー、承認、または必要な作業にかかる平均待ち時間はどれくらいか？</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>独立した作業のためのアーキテクチャ的サポート。</td>
+      <td>
+        <ul>
+          <li><strong>独立したデプロイ可能性</strong>: 通常の営業時間内に、ダウンタイムを無視できるレベルでサービスを本番環境にデプロイできるか？</li>
+          <li><strong>独立したテスト可能性</strong>: 依存関係にテストダブル（スタブ、モック、フェイク）を用いて、チームはサービスを単体でテストできるか？</li>
+          <li><strong>サービスコントラクト</strong>: チームは、自サービスと他サービス間の依存関係が満たされていることを検証するために、コントラクトテストを利用し、維持管理しているか？これらのコントラクトテストの失敗率はどれくらいか？</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>外部変更による影響。</td>
+      <td>
+        <ul>
+          <li><strong>上流側の障害</strong>: チームが依存しているサービスの障害により、自サービスで停止や性能低下が発生する頻度はどれくらいか？</li>
+          <li><strong>上流側の変更</strong>: 上流チームによる変更により、自サービスに計画外の変更を加える必要が生じる頻度はどれくらいか？</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+より自律的に活動するチームは、
+[職務満足度](/capabilities/job-satisfaction)
+や
+[チームの実験](/capabilities/team-experimentation)
+の向上が見られ、ニーズに応じて異なる技術やツールを選択する傾向がある。
+
+## DORAのその他のリソース
+
+本機能および関連研究の詳細については、以下の刊行物をご参照ください。
+
+* [Accelerate State of DevOps Report 2023](/research/2023/dora-report/)
+* [Accelerate State of DevOps Report 2022](/research/2022/dora-report/)
+* [Accelerate State of DevOps Report 2021](/research/2021/dora-report/)
+* [State of DevOps Report 2017](/research/2017/)
+
+## 次のステップ
+
+*   [DORAクイックチェック](/quickcheck/)
+    を受けて、業界全体と比較した自社の立ち位置を把握しましょう。

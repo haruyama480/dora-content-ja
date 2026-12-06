@@ -5,37 +5,127 @@ category: fast flow
 core: true
 ai: true
 updated: 2025-12-08
-headline: "Small batchesでworkingすることによってshorter lead timesとfaster feedback loopsをcreateし、AIがdevelopmentをacceleratesするにつれてinstabilityのriskをcounteractingする。"
-summary: "Small batchesでworkingすることによってshorter lead timesとfaster feedback loopsをcreateする。このcritical capabilityへのcommon obstaclesとそれらをovercomeする方法を学ぶ。"
+headline: "小規模バッチで開発を行うことでリードタイムを短縮し、フィードバックループを高速化し、AIによる開発加速に伴う不安定化のリスクを軽減する。"
+summary: "スモールバッチで取り組むことで、リードタイムを短縮し、フィードバックループを高速化しよう。この重要な能力を実現する上でよくある障壁と、その克服方法について学ぼう。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/working-in-small-batches/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/working-in-small-batches/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/working-in-small-batches/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/working-in-small-batches/index.md` です（CC-BY-4.0）。
 
-Working in small batchesはfeedback loopsが重要であるか、decisionsからquicklyにlearnしたい任意のdisciplineのessential principleです。Small batchesでworkingすることは、particular improvementがwantするeffectをhaveするlikelyであるかどうかに関するhypothesesをrapidlyにtestすることをallowsし、そうでない場合はcourse correctまたはassumptionsをrevisitすることをletsします。このarticleはorganizational transformationとprocess improvementを含む任意のtypeのchangeにappliesしますが、primarilyにsoftware deliveryにfocusesします。
+スモールバッチでの作業は、フィードバックループが重要となる分野や、自らの意思決定から迅速に学びたいあらゆる領域において不可欠な原則である。スモールバッチで作業することで、特定の改善が意図した効果をもたらす可能性が高いかという仮説を迅速に検証でき、もしそうでない場合は、軌道修正を行ったり前提条件を見直したりすることが可能になる。本記事は、組織変革やプロセス改善を含むあらゆる種類の変更に適用可能だが、主にソフトウェアデリバリーに焦点を当てている。
 
-Working in small batchesはlean product managementの一部です。[Visibility of work in the value stream](/capabilities/work-visibility-in-value-stream)、[team experimentation](/capabilities/team-experimentation)、および[visibility into customer feedback](/capabilities/customer-feedback)などのcapabilitiesとともに、working in small batchesはsoftware delivery performanceとorganizational performanceを予測します。
+スモールバッチでの作業は、リーンプロダクトマネジメントの一環である。[バリューストリームにおける作業の可視化](/capabilities/work-visibility-in-value-stream)、[チームによる実験](/capabilities/team-experimentation)、[顧客フィードバックの可視化](/capabilities/customer-feedback)といったケイパビリティと相まって、スモールバッチでの作業はソフトウェアデリバリーのパフォーマンスと組織のパフォーマンスを予測する指標となる。
 
-> In the era of generative AI, this capability has become even more critical. DORA research shows that working in small batches amplifies the positive impact of AI adoption on **product performance** and helps turn AI’s neutral effect on organizational friction into a net positive.
+> 生成AIの時代において、このケイパビリティはさらに重要性を増している。DORAの研究によれば、スモールバッチでの作業は、AI導入が**プロダクトパフォーマンス**に与える好影響を増幅させ、組織的な摩擦に対するAIの中立的な影響を正味のプラスへと転換させるのに役立つ。
 
-Workがlarge batchesでdoneされる1つのreasonは[the large fixed cost of handing off changes](/capabilities/streamlining-change-approval)のためです。Software developmentへのtraditional phased approachesでは、developmentからtestへのまたはtestからIT operationsへのhandoffsはwhole releasesからconsistします：tensまたはhundredsのpeopleからconsistingするteamsによるmonths worthのwork。このtraditional approachでは、changeに関するfeedbackをcollectingすることはweeksまたはmonthsをtakeできます。
+作業が大規模なバッチで行われる理由の一つに、[変更の引き継ぎに伴う多額の固定コスト](/capabilities/streamlining-change-approval)がある。従来のフェーズ分けされたソフトウェア開発手法では、開発からテストへ、あるいはテストからIT運用への引き継ぎは、リリース単位で行われる。つまり、数十人から数百人規模のチームによる数ヶ月分の作業が一度に引き継がれるのである。このような従来の手法では、変更に対するフィードバックを収集するのに数週間から数ヶ月かかることもある。
 
-対照的に、cross-functional teamsとlightweight approachesをutilizeするmodern practicesは、softwareがdevelopmentからtestとoperationsを通じてproductionにminutesのmatterでprogressすることをallowします。しかし、このrapid progressionはsmall batchesでcodeとworkingすることをrequiresします。
+対照的に、クロスファンクショナルチームと軽量なアプローチを活用する現代的なプラクティスでは、ソフトウェアを開発からテスト、運用を経て、わずか数分で本番環境へ移行させることができる。しかし、この迅速な移行を実現するには、コードをスモールバッチで扱うことが不可欠である。
 
-Working in small batchesは多くのbenefitsを持っています：
+スモールバッチでの開発には多くのメリットがある：
 
-* それはchangesに関するfeedbackをgetするのにtakesするtimeをreducesし、problemsをtriageおよびremediateすることをeasierにします。
-* それはefficiencyとmotivationをincreasesします。
-* それはorganizationがsunk-cost fallacyにsuccumbingすることをpreventsします。
-* それはAI adoptionのためのsafety netとしてactsします。AI adoptionはしばしばincreased [software delivery instability](/guides/dora-metrics/#instability)につながります。Working in small batchesはこのriskへのcritical countermeasureとしてactsし、AIからのincreased velocityがchaosではなくvalueにtranslatesすることをensuringします。
+* 変更に対するフィードバックを得るまでの時間が短縮され、問題の切り分けや修正が容易になる。
+* 効率性とモチベーションが向上する。
+* 組織がサンクコストの誤謬に陥るのを防ぐことができる。
+* AI導入におけるセーフティネットとして機能する。AIの導入はしばしば[ソフトウェアデリバリーの不安定性](/guides/dora-metrics/#instability)の増大を招くが、スモールバッチでの開発はこのリスクに対する重要な対抗策となり、AIによるベロシティの向上が混乱ではなく価値につながることを確実にする。
 
-Small batches approachをfeatureとproduct levelでapplyできます。Illustrationとして、minimum viable product、またはMVPは、productとそのbusiness modelについてvalidated learningをenableするのにjust enough featuresを持つproductのprototypeです。
+スモールバッチのアプローチは、機能レベルおよびプロダクトレベルで適用できる。
+具体例を挙げると、実用最小限の製品（MVP）とは、プロダクトとそのビジネスモデルについて検証済みの学習を可能にするのに十分な機能だけを備えたプロダクトのプロトタイプのことである。
 
-Continuous deliveryはworking in small batchesにbuilds uponし、version controlのevery changeをpossibleな限りearlyにgetすることをtriesします。Continuous deliveryのgoalはsoftware delivery processのeconomicsをchangeし、small batchesでworkingすることをviableにすることです。このapproachはteamsがworkをimproveできるようにfast、comprehensive feedbackをprovidesします。
+継続的デリバリーは、スモールバッチでの開発を基盤とし、あらゆる変更を可能な限り早い段階でバージョン管理下に置くことを目指す。継続的デリバリーの目的は、ソフトウェアデリバリープロセスの経済性を変え、スモールバッチでの開発を現実的なものにすることにある。このアプローチにより、チームは迅速かつ包括的なフィードバックを得ることができ、業務を改善することが可能になる。
 
-## How to work in small batches
+## スモールバッチでの作業方法
 
-新しいfeaturesをplanするとき、independentlyにかつshort timeframesでcompletedできるwork unitsにthemをbreak downすることをtryします。各featureまたはbatch of workがagile conceptの[INVEST principle](https://wikipedia.org/wiki/INVEST_(mnemonic))にfollowすることをrecommendします：
+新機能を計画する際は、独立して、かつ短期間で完了できる作業単位に
+分割するよう心がけてください。各機能や作業バッチについては、アジャイルの
+[INVEST原則](https://wikipedia.org/wiki/INVEST_(mnemonic))に従うことを推奨します：
 
-* **Independent**。他のbatchesからpossibleな限りindependentなworkのbatchesをmakeし、teamsが任意のorderでthemにworkし、deployおよび...
+* **独立性 (Independent)**. 作業バッチを他のバッチから可能な限り独立させ、
+    チームが任意の順序で作業でき、他の作業バッチとは独立してデプロイおよび
+    検証できるようにする。
+* **交渉可能性 (Negotiable)**. 各作業バッチは反復可能であり、フィードバックを
+    得ながら再交渉できる。
+* **価値 (Valuable)**. 個別の作業バッチは利用可能であり、ステークホルダーに
+    価値を提供する。
+* **見積もり可能性 (Estimable)**. 作業バッチに関する十分な情報があり、
+    スコープを容易に見積もることができる。
+* **小規模性 (Small)**. スプリント期間中、数時間から数日という短い時間単位で
+    作業バッチを完了できる必要がある。
+* **テスト可能性 (Testable)**. 各作業バッチをテスト、監視し、ユーザーが期待する
+    通りに動作することを検証できる。
+
+機能が適切なサイズである場合、その開発をさらに小さなバッチに分割できます。このプロセスは困難を伴う場合があり、習得には経験が必要です。理想的には、開発者が複数の小規模でリリース可能な変更を
+[少なくとも1日1回はトランクにチェックイン](/capabilities/trunk-based-development)するようにします。
+
+この規律は、AIコーディングアシスタントを使用する際に特に重要です。AIは大量のコードを迅速に生成することに長けていますが、大規模な変更はレビュー、テスト、および安全な統合が困難です。スモールバッチを徹底することで、開発者の焦点を単なるコード生成から、思慮深い分解と検証へと移すことができます。
+
+重要なのは、UIレイヤーではなく、サービスまたはAPIレイヤーで開発を開始することだ。これにより、当初はアプリのユーザーに提供しないAPIの追加を行い、それらの変更をトランクにチェックインできる。これらの変更をユーザーに公開することなく、本番環境にリリースすることが可能だ。この「ダークローンチ」と呼ばれる手法により、開発者は完了した小規模なバッチのコードを、まだ完全には完成していない機能であってもチェックインできるようになる。その後、[自動テスト](/capabilities/test-automation)をこれらの変更に対して実行し、期待通りに動作することを検証できる。この方法であれば、チームは迅速な開発を維持しつつ、長期にわたるフィーチャーブランチではなく、[トランクベース開発](/capabilities/trunk-based-development)を行うことができる。
+
+また、設定に基づいた条件文である[フィーチャートグル](https://martinfowler.com/bliki/FeatureToggle.html)を使用して、変更をダークローンチすることもできる。例えば、UI要素の表示・非表示を切り替えたり、サービスロジックを有効化・無効化したりできる。フィーチャートグルの設定は、デプロイ時または実行時に読み込まれる。これらの設定を利用して、スタックのより下位にある新しいコードの動作を切り替えることができる。さらに、[抽象化によるブランチ](https://continuousdelivery.com/2011/05/make-large-scale-changes-incrementally-with-branch-by-abstraction/)として知られる同様の手法を用いれば、長期にわたるフィーチャーブランチを使用することなく、トランク外での開発とリリースを継続しながら、システムに大規模な変更を加えることができる。
+
+このアプローチでは、変更が本番環境にデプロイされ、フィードバックプロセスによって変更の検証が始まるまで、作業バッチは完了したとは言えない。フィードバックは、ユーザー、システムモニタリング、品質保証、自動テストなど、多くのソースからさまざまな形式で得られる。目標はスピードを最適化し、変更をユーザーに届けるまでのサイクルタイムを短縮することだ。これにより、仮説を可能な限り迅速に検証できる。
+
+## スモールバッチ開発におけるよくある落とし穴
+
+作業をスモールバッチに分割すると、2つの落とし穴に直面します。
+
+* **作業を十分に細分化できていない**。最初のタスクは、
+    作業を意味のある形で細分化することです。機能の状態に関わらずコードをコミットし、
+    個々の機能の開発期間は数日以内に抑えることを推奨します。完了と確認に
+    1週間以上かかるコードのバッチは大きすぎます。開発プロセス全体を通じて、
+    アイデアを反復的に開発可能なインクリメントにどう分割するかを
+    分析することが不可欠です。
+    * *AI注記:* この落とし穴はAIツールでよく見られます。AIツールは大規模で完結した機能を生成することに最適化されていることが多いためです。巨大なプルリクエストを作成したいという誘惑は避けてください。機械生成コードの小さな塊をレビューする際にかかる認知負荷は、1行あたりで見ると人間が記述したコードをレビューする場合よりも高くなる可能性があります。
+
+* **スモールバッチで作業しながら、テストやリリースに向けて
+    下流に送る前にバッチを再集約してしまう**。このように作業を再集約すると、
+    変更に欠陥がないか、また、ユーザーや組織がその変更がそもそも
+    正しい実装であったかという点に関するフィードバックが遅れることになります。
+
+## 作業バッチのサイズを縮小する方法
+
+作業を数時間で完了できる小さなバッチに分割すれば、通常、それらのバッチを1時間足らずでテストし、本番環境にデプロイできる。重要なのは、ブランチで複雑な機能を開発して不定期にリリースするのではなく、迅速な開発が可能な小さな機能に作業を分解することである。
+
+小規模バッチ開発を改善するには、環境を確認し、以下の条件が満たされているかチェックする。
+
+* チームがより頻繁に本番リリースを行えるよう、作業が分解されている。
+* 開発者が、数日ではなく数時間で完了できる小さな変更に作業を分割することに習熟している。
+
+コード変更を小規模で自己完結した単位に分割するための実践的なアドバイスについては、Google の [Small CLs (changelists)](https://google.github.io/eng-practices/review/developer/small-cls.html) ガイドを参照してほしい。変更が小さいほど、レビュー、マージ、ロールバックが容易になる。
+
+小規模バッチ開発のエキスパートになるには、すべての開発チームにおいてこれらの条件をそれぞれ満たすよう努めてほしい。このプラクティスは、[継続的インテグレーション](/capabilities/continuous-integration) と [トランクベース開発](/capabilities/trunk-based-development) の両方にとって必須の条件である。
+
+## ワークバッチのサイズを測定する方法
+
+[継続的インテグレーション](/capabilities/continuous-integration)
+と
+[モニタリング](/capabilities/monitoring-systems)
+について理解すれば、システムや開発環境におけるスモールバッチ開発を測定するための
+考えられる方法を概説できる。
+
+* **アプリケーション機能が、頻繁なリリースを可能にする形で分解されている**。どの程度の頻度でリリースが可能か。このリリースケイデンスはチーム間でどのように異なるか。本番環境での遅延は、規模の大きい機能に関連しているか。
+* **アプリケーション機能が、開発者が1週間以内に作業を完了できる形でスライスされている**。機能のうち、1週間以内に完了できる割合はどのくらいか。1週間以内に完了できない機能は何か。機能が完了する前に、変更をコミットしてリリースできるか。
+* **MVPが定義され、チームの目標として設定されている**。作業は、複雑で時間のかかるプロセスではなく、MVPの実現と迅速な開発を可能にする機能へと分解されているか。
+
+測定にあたっては、以下の点が重要となる。
+
+* 組織のプロセスを把握していること。
+* ムダを削減するための目標を設定すること。
+* 開発プロセスの複雑さを軽減する方法を模索すること。
+
+## DORA のその他のリソース
+
+スモールバッチでの開発に関する詳細は、以下の資料を参照してほしい。
+
+* [DORA AI Capabilities Model report](/ai/capabilities-model/report/)
+* [2025 State of AI-assisted Software Development](/research/2025/dora-report)
+* [Accelerate State of DevOps Report 2023](/research/2023/dora-report)
+* [State of DevOps Report 2017](/research/2017/)
+* [State of DevOps Report 2016](/research/2016/)
+
+## 次のステップ
+
+* [DORA クイックチェック](/quickcheck/)
+    を受けて、業界全体と比較して自社がどのような状況にあるかを把握しよう。
+* [DORA AI Capabilities Model](/ai/#explore-the-model)
+    を探索し、スモールバッチが成功する AI 戦略にどのように組み込まれるかを確認しよう。

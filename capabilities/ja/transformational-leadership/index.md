@@ -3,26 +3,89 @@ title: "Transformational leadership"
 date: 2023-03-22T13:43:36Z
 category: climate for learning
 draft: false
-headline: "Effective leadersがtechnicalとproduct management capabilitiesのadoptionをdrivingすることによってsoftware delivery performanceにinfluenceする方法を学ぶ。"
-summary: "Effective leadershipはsoftware delivery outcomesにmeasurable、significant impactを持っています。しかし、これらのoutcomesをdirectlyにdrivingするのではなく、effective transformational leadersはpractitionersによるtechnicalとproduct management capabilitiesとpracticesのadoptionをenablingすることによってsoftware delivery performanceにinfluenceし、それがturnでleadersがcare aboutするoutcomesをdrivesします。"
+headline: "優れたリーダーが、技術およびプロダクトマネジメント能力の導入を推進することで、ソフトウェアデリバリーのパフォーマンスにどのような影響を与えるかを学びましょう。"
+summary: "効果的なリーダーシップは、ソフトウェアデリバリーの成果に測定可能かつ顕著な影響を及ぼす。しかし、効果的な変革型リーダーは、こうした成果を直接的に引き出すのではなく、実務者が技術的およびプロダクトマネジメントの能力やプラクティスを採用できるようにすることでソフトウェアデリバリーのパフォーマンスに影響を与え、それが結果としてリーダーが重視する成果へと結びつくのである。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/transformational-leadership/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/transformational-leadership/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/transformational-leadership/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/transformational-leadership/index.md` です（CC-BY-4.0）。
 
-[DORA](https://dora.dev) researchは、effective leadershipがsoftware delivery outcomesにmeasurable、significant impactを持っていることを示しています。しかし、これらのoutcomesをdirectlyにdrivingするのではなく、effective transformational leadersはpractitionersによるtechnicalとproduct management capabilitiesとpracticesのadoptionをenablingすることによってsoftware delivery performanceにinfluenceし、それがturnでleadersがcare aboutするoutcomesをdrivesします。
+[DORA](https://dora.dev)の調査によると、効果的なリーダーシップはソフトウェアデリバリーの成果に対して、測定可能な有意な影響を及ぼすことが示されている。しかし、効果的な変革型リーダーは、これらの成果を直接的に引き出すのではなく、実務者が技術的およびプロダクトマネジメントの能力やプラクティスを採用できるようにすることでソフトウェアデリバリーのパフォーマンスに影響を与え、それが結果としてリーダーが重視する成果へと結びつくのである。
 
-DevOps transformationsにおけるleadershipのroleをstudyするために、DORAは5つのdimensionsを含むtransformational leadershipのmeasureを使用しました。このmodelによると、[Dimensions of transformational leadership: Conceptual and empirical extensions](https://www.sciencedirect.com/science/article/pii/S1048984304000207) (Rafferty, A. E., & Griffin, M. A.)でvalidatedされ、transformational leaderの5つのcharacteristicsは以下の通りです：
+DevOps変革におけるリーダーシップの役割を研究するため、DORAは5つの次元からなる変革型リーダーシップの指標を用いた。[Dimensions of transformational leadership: Conceptual and empirical extensions](https://www.sciencedirect.com/science/article/pii/S1048984304000207)（Rafferty, A. E., & Griffin, M. A.）で検証されたこのモデルによれば、変革型リーダーの5つの特性は以下の通りである。
 
--   **Vision**: Teamとorganizationがどこにgoingしているか、および5年後にteamがどこにいたいのかをclearlyにunderstandsします。
--   **Inspirational communication**: Teamについてpositive thingsをsaysします。Employeesがorganizationの一部であることをproudにさせるthingsをsaysします。Changing conditionsをopportunitiesにfullなsituationsとしてseeすることをpeopleにencouragesします。
--   **Intellectual stimulation**: Team membersにold problemsをnew waysでthinkし、workについてのbasic assumptionsの一部をrethinkすることをchallengesします。Team membersに以前にnever questionedしたsome thingsをrethinkすることをforceするideasを持っています。
--   **Supportive leadership**: Actingする前にothersのpersonal feelingsをconsidersします。Othersのpersonal needsをthoughtfulなmannerでbehavesします。Team membersのinterestsがdue considerationをgivenされることをseesします。
--   **Personal recognition**: Team membersがaverageよりもbetterなjobをdoするときにcommendsします。Team membersのworkのqualityのimprovementをacknowledgesします。Outstanding workをdoするときにteam membersをpersonallyにcomplimentsします。
+-   **ビジョン**：チームと組織がどこに向かっているのか、また5年後にチームがどのような状態であってほしいのかを明確に理解している。
+-   **鼓舞するコミュニケーション**：チームについて肯定的な言葉をかけ、従業員が組織の一員であることに誇りを持てるような言葉をかける。また、変化する状況をチャンスに満ちた状況として捉えるよう促す。
+-   **知的刺激**：チームメンバーに対し、従来の課題について新しい視点から考え、業務に関する基本的な前提を再考するよう促す。また、メンバーがこれまで疑問を持たなかったことを再考させるようなアイデアを提示する。
+-   **支援的なリーダーシップ**：行動する前に他者の個人的な感情に配慮し、他者の個人的なニーズに配慮した振る舞いをする。また、チームメンバーの利益が適切に考慮されるようにする。
+-   **個人の承認**：チームメンバーが平均以上の成果を上げた際に称賛し、成果の質の向上を認める。また、卓越した成果を上げたメンバーに対して個人的に賛辞を送る。
 
-Transformational leadershipのこれらの5つのcharacteristicsは[software delivery performance](/quickcheck/)とhighly correlatedです。実際、DORAはhigh-、medium-およびlow-performing software delivery teamsの間でleadership characteristicsにstatistically significant differencesをobservedしました（[2017 State of DevOps Report](/research/2017/2017-state-of-devops-report.pdf#page=12) pp. 12-19を参照）。High-performing teamsはすべてのdimensionsでstrongest behaviorsを持つleadersを持っているとreportedしました。対照的に、low-performing teamsはこれらのleadership characteristicsのlowest levelsをreportedしました。
+変革型リーダーシップのこれら5つの特性は、
+[ソフトウェアデリバリーのパフォーマンス](/quickcheck/)と
+高い相関がある。
+実際、DORAは、ソフトウェアデリバリーチームのパフォーマンスが高いグループ、中程度のグループ、低いグループの間で、リーダーシップ特性に統計的に有意な差があることを確認している（[2017 State of DevOps Report](/research/2017/2017-state-of-devops-report.pdf#page=12)の12〜19ページを参照）。パフォーマンスの高いチームは、あらゆる次元において最も優れた行動を示すリーダーがいると報告した。対照的に、パフォーマンスの低いチームは、これらのリーダーシップ特性のレベルが最も低いと報告した。
 
-しかし、最もstrikingだったのは、least transformative leaders（bottom third）を持つteamsがsoftware deliveryでhigh performersである可能性がfar lessであったことです—実際、彼らはhigh software delivery performanceをexhibitする可能性がhalfでした。これはcommon experienceをvalidatesします：Grassrootsからemergingする多くのDevOpsとtechnology transformation success storiesがありますが、effective、transformational leadershipを持っているときにsuccessをachieveすることはfar easierです。
+しかし、最も顕著だったのは、変革型リーダーシップが最も不十分なチーム（下位3分の1）が、ソフトウェアデリバリーにおいて高いパフォーマンスを発揮する可能性が著しく低く、実際、高いソフトウェアデリバリーパフォーマンスを示す確率は半分にとどまった点である。これは、現場から多くのDevOpsやテクノロジー変革の成功事例が生まれているとはいえ、効果的な変革型リーダーシップがある場合の方が成功を収めるのがはるかに容易であるという、一般的な経験を裏付けるものである。
 
-Correlationを超えてeffective transformational leadersがresultsをachieveする*how*をlookするとき、resultsはinterestingです。DORA teamはtransformational leadership、いくつかのtechnicalとproduct management practices、およびsoftware deliveryとorganizational performanceの間のrelationshipsをtestするために[structural equation modeling](https://wikipedia.org/wiki/Partial_least_squares_path_modeling)と呼ばれるtechniqueを使用してpredictive modelをcreatedしました。Validated modelは以下のdiagramにshownされています。Arrowsをそれらがpointするcapabilitiesとoutcomesを*driving*または*impacting*するものとしてreadできます。
+相関関係にとどまらず、効果的な変革型リーダーが「どのように」成果を上げているかを見ると、興味深い結果が得られる。DORAチームは、[構造方程式モデリング](https://wikipedia.org/wiki/Partial_least_squares_path_modeling)という手法を用いて予測モデルを作成し、変革型リーダーシップ、数々の技術的・プロダクトマネジメント上のプラクティス、そしてソフトウェアデリバリーおよび組織のパフォーマンスの間の関係性を検証した。検証済みのモデルを以下の図に示す。矢印は、それが指し示す能力や成果を「牽引する」あるいは「影響を与える」ものとして読み解くことができる。
+
+![リーダーシップがプラクティスとパフォーマンスに与える影響を示すフローチャート](./transformational-leadership-validated-model.png)
+
+検証済みのモデルによれば、効果的なリーダーは、チームが技術的なプラクティスやリーンなプロダクトマネジメントのプラクティスを採用できるようにすることで、ソフトウェアデリバリーと組織パフォーマンスに*間接的に*影響を与える。ソフトウェアデリバリーパフォーマンスの向上や組織パフォーマンスといった組織的な成果を牽引するのは、まさにこうしたプラクティスである。また、[全体的な研究プログラム](/)で示されているように、これらの能力は文化的な変革も推進する。
+
+## 変革型リーダーシップの実践方法
+
+変革型リーダーシップは、取引型リーダーシップと対比される。
+取引型リーダーシップでは、従業員はリーダーの指示に従うことで金銭的報酬や地位を与えられ、
+従わなかった場合には罰せられる。
+
+しかし、[Rafferty and Griffin](https://www.sciencedirect.com/science/article/pii/S1048984304000207)によれば、
+変革型リーダーは「単に従順さを得るのではなく、フォロワーの態度、信念、価値観を変容させることで、
+期待を超えるパフォーマンスを達成するよう動機付ける」という。
+
+DORAの研究では、変革型の特性を持つリーダーが存在するだけでは、
+高いパフォーマンスを実現するには不十分であるという証拠が得られた。
+変革型リーダーシップにおいて上位10%に入るリーダーが率いるチームを分析したところ、
+それらが最高のパフォーマンスを発揮していたわけではなかった。
+実際、これらのチーム間ではソフトウェアデリバリーのパフォーマンス水準に
+顕著なばらつきが見られた。
+
+この結果は、リーダー単独で高いパフォーマンスを実現することはできないという
+観察結果によって説明できる。成功には、効果的な技術的プラクティス、
+マネジメントプラクティス、およびプロダクトマネジメントプラクティスの導入に加え、
+DORAの[研究](https://devops-research.com/research.html)で論じられている
+その他の能力も不可欠である。
+前述した変革型リーダーシップの行動が、これらの能力の導入に向けられていることが不可欠である。
+
+ビジョンを例に挙げてみよう。ソフトウェアデリバリーチームにとって明確なビジョンを
+策定する一つの方法は、[ソフトウェアデリバリーのパフォーマンス](/quickcheck/)に関して、
+測定可能な相対的目標を設定することである。
+[例えば](https://www.linkedin.com/pulse/double-half-quarter-lesson-from-book-richard-david-knott/)、
+HSBC Marketsのグローバルバンキング担当CIOであるRichard Herbert氏は、すべてのチームに対し、
+「リリース頻度を2倍にし、影響度の低いインシデント数を半分に、
+影響度の高いインシデント数を4分の1にする」という目標を掲げた。
+
+リチャード・ハーバートが掲げたような目標を達成するには、大きな障害が伴う場合がある。ここでも、リーダーは知的刺激を活用することで、チームがより高いパフォーマンスを発揮するための障害を特定し、取り除く手助けができる。チームメンバーは、[継続的テスト](/capabilities/test-automation)の導入が役に立つと考えていても、過去に試みて失敗したことがあるかもしれない。リーダーはチームに対し、「前回はなぜ失敗したのか？」「どのような教訓を得たか？」「今回は何を変えて取り組むか？」「今回はどのようなアイデアを試してみたいか？」といった問いを投げかけることができる。
+
+個人への承認も重要であり、チームが改善するのに役立つ行動を強化する形で行われなければならない。具体例としては、たとえうまくいかなくても実験を試みることや、他のチームが新しいアイデアを導入するのを支援するために時間を割くことなどが挙げられる。効果的な個人への承認のもう一つの例は、EC企業のEtsyである。同社は年次のエンジニアリングカンファレンスにおいて、「意図せずして最も興味深い、あるいは最も学びの多いインシデントを引き起こしたエンジニア」に[賞を授与している](https://www.infoq.com/articles/crafting-resilient-culture/)。
+
+こうした行動が一貫して、特にチームがストレス下にあるときに示されることが極めて重要である。
+
+最後に、リーダーシップとは単にエグゼクティブやマネージャーだけを指すのではなく、誰もがリーダーになれるということを心に留めておいてほしい。これらの行動のほとんどは、組織内の誰もが実践できる。組織内の他者との日々のやり取りの中で、どのようにこれらの行動を取り入れていけるかを考えてみてほしい。
+
+## 変革型リーダーシップの測定方法
+
+変革型リーダーシップは、チームメンバーに対し、リーダーが記述された行動をどの程度示していると考えているかを尋ねることで、直接的に測定できる。
+
+変革型リーダーシップの効果も測定可能である。例えば、リーダーがビジョンの策定と伝達において優れた役割を果たしていれば、組織内の誰もが、改めて確認することなく、一貫してそのビジョンを説明できるはずである。
+
+## 次のステップ
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)を参照。
+-   自己評価と改善のためのアクションプランが含まれている、IT Revolution の [Transformational Leadership: A Quick Start Guide](https://itrevolution.com/product/transformational-leadership-a-quick-start-guide/) を読む。
+-   Bernad M. Bass 著 [*Leadership and Performance Beyond Expectations*](https://books.google.com/books/about/Leadership_and_Performance_Beyond_Expect.html?id=NCd-QgAACAAJ)（Free Press, 1985年）を読む。
+-   記事 [How to transform your organization.](/guides/how-to-transform/) を確認する。
+-   DORAの
+    [研究プログラム](https://www.devops-research.com/research.html)を調べる。
+-   [DORA クイックチェック](/quickcheck/)
+    を受けて、業界全体と比較して自社がどのような状況にあるかを把握する。

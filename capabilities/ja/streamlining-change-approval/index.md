@@ -6,39 +6,113 @@ date: 2023-03-22T11:02:58Z
 updated: 2025-10-30
 category: fast flow
 draft: false
-headline: "Heavyweight change-approval processesをpeer reviewにreplaceし、speedをsacrificingすることなくよりreliable、compliantなrelease processのbenefitsをgetする。"
-summary: |
-    ほとんどのIT organizationsは、internalとcustomer-facingの両方のIT servicesへのchangesのlife cycleをmanageするためのchange management processesを持っています。これらのprocessesはしばしばchangeのoperationalとsecurity risksをreduceするためのprimary controlsです。Change management processesはしばしばsystemを通じてchangesをpromoteするためにexternal reviewersまたはchange approval boards (CABs)によるapprovalsを含みます。
+headline: "煩雑な変更承認プロセスをピアレビューに置き換えることで、スピードを損なうことなく、より信頼性が高くコンプライアンスに準拠したリリースプロセスのメリットを享受できる。"
+summary: |-
+    ほとんどのIT組織では、社内向けおよび顧客向け双方のITサービスにおける変更のライフサイクルを管理するため、変更管理プロセスを導入している。これらのプロセスは、変更に伴う運用上およびセキュリティ上のリスクを軽減するための主要な統制手段となることが多い。変更管理プロセスには、システムを通じて変更を推進するために、外部レビュー担当者や変更承認委員会（CAB）による承認が含まれることが一般的である。
 
-    私たちのresearchは、change advisory board (CAB)またはsenior managerなどのexternal bodyのapprovalをrequireするformal change management processesがsoftware delivery performanceにnegative impactを持っていることを示しています。さらに、よりformalなapproval processがlower change fail ratesにassociatedされているというhypothesisをsupportするevidenceを発見しませんでした。しかし、dataはより多くのapprovalsをintroducingすることがslower processとlarge batchesのless frequent releasesをresultsし、higher levels of riskにlikelyにassociatedされたproduction systemへのhigher impactを伴い、したがってhigher change fail ratesを伴うというhypothesisをsupportします。
+    当社の調査によると、変更諮問委員会（CAB）や上級管理職などの外部機関による承認を必要とする形式的な変更管理プロセスは、ソフトウェアデリバリーのパフォーマンスに悪影響を及ぼすことが明らかになった。さらに、より形式的な承認プロセスが変更失敗率の低下に関連しているという仮説を裏付ける根拠は見出されなかった。一方で、承認手続きを増やすことでプロセスが遅延し、大規模なバッチでのリリース頻度が低下するという仮説はデータによって裏付けられており、それに伴い本番システムへの影響が増大し、それがより高いリスクレベル、ひいては変更失敗率の上昇につながる可能性が高い。
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/streamlining-change-approval/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/streamlining-change-approval/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/streamlining-change-approval/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/streamlining-change-approval/index.md` です（CC-BY-4.0）。
 
-ほとんどのIT organizationsは、internalとcustomer-facingの両方のIT servicesへのchangesのlife cycleをmanageするためのchange management processesを持っています。これらのprocessesはしばしばchangeのoperationalとsecurity risksをreduceするためのprimary controlsです。
+ほとんどのIT組織では、社内向けおよび顧客向けの双方におけるITサービスの変更ライフサイクルを管理するための変更管理プロセスを導入している。これらのプロセスは、変更に伴う運用上およびセキュリティ上のリスクを軽減するための主要な統制手段となることが多い。
 
-Change management processesはしばしばsystemを通じてchangesをpromoteするためにexternal reviewersまたはchange approval boards (CABs)によるapprovalsを含みます。
+変更管理プロセスには、システムを通じて変更を推進するために、外部レビュアーや変更承認委員会（CAB）による承認が含まれることが一般的である。
 
-Compliance managersとsecurity managersは、すべてのchangesがappropriatelyにauthorizedされているというevidenceをtypicallyにrequireするcompliance requirementsをvalidateするためにchange management processesにrelyします。
+コンプライアンス管理者やセキュリティ管理者は、変更管理プロセスを活用してコンプライアンス要件を検証する。通常、これらの要件では、すべての変更が適切に承認されていることを示すエビデンスが求められる。
 
-[2019 State of DevOps Report](/research/2019/dora-report/)でpresentedされたDORAによるresearchは、change approvalsがdevelopment process中のpeer reviewを通じてbestにimplementedされ、software delivery life cycleのearlyにbad changesをdetect、prevent、およびcorrectするためのautomationによってsupplementedされることをfindsします。[Continuous testing](/capabilities/test-automation)、[continuous integration](/capabilities/continuous-integration)、および[comprehensive monitoring and observability](/capabilities/monitoring-and-observability)などのtechniquesはearlyでautomatedなdetection、visibility、およびfast feedbackをprovideします。
+[2019 State of DevOps Report](/research/2019/dora-report/)で発表されたDORAの調査によると、変更承認は、開発プロセスにおけるピアレビューを通じて実施し、ソフトウェアデリバリーライフサイクルの早期段階で不適切な変更を検出・防止・修正するための自動化を組み合わせることが最適であるとされる。[継続的テスト](/capabilities/test-automation)、[継続的インテグレーション](/capabilities/continuous-integration)、および[包括的なモニタリングとオブザーバビリティ](/capabilities/monitoring-and-observability)といった手法により、早期かつ自動化された検出、可視性、および迅速なフィードバックが実現する。
 
-さらに、organizationsはexisting processをよりbetterにcommunicatingし、teamsがそれをefficientlyにnavigateするのをhelpingすることによってperformanceをimproveできます。Team membersがchange approval processのclear understandingを持っているとき、これはhigher performanceをdrivesします。
+さらに、組織は既存のプロセスの周知を徹底し、チームが効率的にプロセスを運用できるよう支援することで、パフォーマンスを向上させることができる。チームメンバーが変更承認プロセスを明確に理解していれば、それがパフォーマンスの向上につながる。
 
-## How to implement a change approval process
+## 変更承認プロセスの実装方法
 
-Change approval processの2つのimportant goalsは、changesをmakingするriskをdecreasingすること、およびregulatory requirementsをsatisfyingすることです。1つのcommon regulatory requirementはsegregation of dutiesであり、それはchangesがauthor以外の誰かによってapprovedされなければならないことをstatesし、したがってno individualがprocessのend-to-end controlを持っていないことをensuringします。
+変更承認プロセスの重要な目的は、変更に伴うリスクの低減と、規制要件への準拠の2点である。一般的な規制要件の一つに「職務分掌」があり、これは変更を起案した本人以外の者が承認しなければならないというものであり、これにより特定の個人がプロセス全体をエンドツーエンドで制御できないようにしている。
 
-Traditionally、これらのgoalsはchangeをproposingするteamのexternalな人々によるapprovalをinvolvingするheavyweight processを通じてmetされてきました：change advisory board (CAB)またはsenior manager。しかし、DORAのresearchはこれらのapproachesがsoftware delivery performanceにnegative impactを持っていることを示しています。さらに、よりformal、external review processがlower change fail ratesにassociatedされていたというhypothesisをsupportするevidenceはfoundされませんでした。
+従来、これらの目的は、変更を提案するチーム外部の関係者（変更諮問委員会（CAB）や上級管理職など）による承認を伴う、煩雑なプロセスを通じて達成されてきた。しかし、DORAの調査によれば、こうしたアプローチはソフトウェアデリバリーのパフォーマンスに悪影響を及ぼすことが示されている。さらに、より形式的な外部レビュープロセスが変更失敗率の低下に関連しているという仮説を裏付ける証拠は見つからなかった。
 
-このようなheavyweight approachesはdelivery processをslow downする傾向があり、less frequentlyにlarger batchesのreleaseにつながり、higher levels of riskにlikelyにassociatedされたproduction systemへのhigher impactを伴い、したがってhigher change fail ratesを伴います。DORAのresearchはこのhypothesisがdataでsupportedされたことをfoundしました。
+このような煩雑なアプローチはデリバリープロセスを遅らせる傾向があり、その結果、より大規模なバッチを低頻度でリリースすることになり、本番システムへの影響が大きくなる。これはより高いリスクレベルにつながり、ひいては変更失敗率の上昇を招く可能性が高い。DORAの調査では、この仮説がデータによって裏付けられていることが判明した。
 
-代わりに、teamsは以下をすべきです：
+代わりに、チームは以下のように取り組むべきである。
 
-*   Segregation of dutiesのgoalをmeetするためにpeer reviewをuseし、reviews、comments、およびapprovalsをdevelopment processの一部としてteamの[development platform](/capabilities/code-maintainability)にcapturedします。
-*   Bad changesをrapidlyにdetect、prevent、およびcorrectするために[continuous testing](/capabilities/test-automation)、[continuous integration](/capabilities/continuous-integration)、および[comprehensive monitoring and observability](/capabilities/monitoring-and-observability)をemployします。
-*   Development platformをproductとしてtreatし、developersがchangesのimpactに関するfast feedbackをmultiple axes—security、performance、およびstability、ならびにdefectsを含む—でgetすることをeasyにします。
+*   職務分掌の目的を達成するためにピアレビューを活用し、レビュー、コメント、承認を開発プロセスの一環としてチームの[開発プラットフォーム](/capabilities/code-maintainability)に記録する。
+*   [継続的テスト](/capabilities/test-automation)、[継続的インテグレーション](/capabilities/continuous-integration)、および[包括的なモニタリングとオブザーバビリティ](/capabilities/monitoring-and-observability)を採用し、不適切な変更を迅速に検出、防止、および修正する。
+*   開発プラットフォームを、開発者がセキュリティ、パフォーマンス、安定性、および欠陥を含む複数の観点において、自身の変更がもたらす影響について迅速なフィードバックを容易に得られる「プロダクト」として扱う。
 
-Goalはregular change management processをfastで...
+通常の変更管理プロセスを迅速かつ
+信頼性の高いものにし、緊急時の変更にも活用できるようにすることを目指すべきである。
+
+[継続的デリバリー](/capabilities/continuous-delivery)
+パラダイムにおいても、CABは依然として重要な役割を担っており、それには以下が含まれる。
+
+*   チーム間の通知と調整の円滑化。
+*   ソフトウェアデリバリーのパフォーマンス向上に向けたプロセス改善作業における
+    チームへの支援。
+*   市場投入までの時間とビジネスリスクのトレードオフなど、
+    ビジネス上層部での判断と承認を必要とする重要な経営判断への
+    意見提供。
+
+CABのこの新たな役割は戦略的なものである。詳細なコードレビューを実務者や
+自動化手法に移行することで、リーダーや管理職の時間と注意力が確保され、
+より戦略的な業務に集中できるようになる。
+ゲートキーパーからプロセスアーキテクトおよび情報のビーコンへのこの移行は、
+ソフトウェアデリバリーのパフォーマンスに優れた組織の実践と
+合致している。
+
+## 変更承認プロセスにおけるよくある落とし穴
+
+変更承認プロセスでは、以下のような落とし穴がよく見られる。
+
+**エラーの検出や変更の承認を、中央集権的な変更承認委員会（CAB）に**依存すること。このアプローチは遅延を招きやすく、しばしばミスの原因となる。CABは変更を周知することには長けているが、変更から遠く離れた関係者は、その変更がもたらす影響を十分に理解できない可能性がある。
+
+**すべての変更を一律に扱うこと。** すべての変更に同じ承認プロセスを適用すると、変更レビューの効率が低下し、リスクプロファイルやタイミングの違いにより、真に集中を要する変更に十分な時間と注意を割くことができなくなる。
+
+**継続的な改善を怠ること。** 他のあらゆるプロセスと同様に、リードタイムや変更失敗率などの主要業績指標を目標とし、チームがより効果的にプロセスを運用できるようツールやトレーニングを提供することを含め、変更管理プロセスのパフォーマンス向上を図るべきである。
+
+**問題への対応として、さらにプロセスを追加すること。** 本番環境で安定性の問題に直面した際、組織が追加のプロセスやより厳格な承認手続きを導入することがよくある。分析によれば、このアプローチはリードタイムの長期化とバッチサイズの増大を招き、悪循環を生み出すため、状況を悪化させる。むしろ、変更をより迅速かつ安全に行えるようにすることに投資すべきである。
+
+## 変更承認プロセスを改善する方法
+
+変更承認プロセスを改善するには、以下の実装に注力してください。
+
+1.  個別の変更に対して、コードチェックイン時に強制され、
+    自動テストによってサポートされるピアレビューベースのプロセスへの移行。
+1.  変更がコミットされた後、可能な限り速やかに、
+    リグレッション、パフォーマンス問題、セキュリティ上の問題などの問題を
+    自動的に検出する方法の模索。
+1.  継続的な分析を行い、リスクの高い変更を早期に検出してフラグを立てることで、
+    追加の精査を行えるようにすること。
+1.  変更プロセスをエンドツーエンドで見直し、ボトルネックを特定し、
+    検証を開発プラットフォームへ移行する方法を試行すること。
+1.  情報セキュリティ管理策を、ソフトウェアデリバリープロセスの一環として
+    手動でレビューするのではなく、プラットフォームおよびインフラストラクチャ層、
+    ならびに開発ツールチェーンに実装すること。
+
+[2019 State of DevOps Report](/research/2019/dora-report/)
+の調査によると、従来の形式的な変更管理プロセスから脱却することが
+最終的な目標である一方で、単に既存のプロセスの周知を徹底し、
+チームが効率的にプロセスを進められるよう支援するだけでも、ソフトウェアデリバリーのパフォーマンスに好影響を与えることが分かっています。チームメンバーが実装に向けた変更承認プロセスを明確に理解していれば、それが高いパフォーマンスにつながります。つまり、メンバーは変更を適時に承認プロセスに通せるという自信を持ち、通常行うあらゆる種類の変更において、「提出済み」から「承認済み」に至るまでに必要な手順を常に把握しているということです。
+
+## システムにおける変更承認の測定方法
+
+チームで、変更承認を測定するための考えられる方法をリストアップしてみましょう。
+
+
+|  検証項目                                                                                       |   測定内容    |
+| ---   | ---   |
+| 手動による変更承認なしに、変更を本番環境へプロモーションできるか？                                | 本番環境へプロモーションする際に、手動による変更承認が必要な（あるいは不要な）変更の割合。 <br> **ヒント:** この項目はリスクプロファイルに基づいて測定することも可能です。低・中・高リスクの変更のうち、どの程度の割合が本番環境へのプロモーションに手動による変更承認を必要とするかを確認してください。  <br><br>  |
+| 本番環境への変更は、デプロイまたは実装前に外部機関による承認が必要か？    | 外部機関からの承認待ちに費やされる時間。 <br> **ヒント:** 承認プロセスを作業現場に近づける際は、ローカルの承認機関やレビュアーからの承認待ちに費やされる時間を測定してください。 <br><br>     |
+| 変更管理においてピアレビューに依拠しているか？                                                         | この項目もリスクプロファイルに基づいて測定できます。外部機関による承認を必要とする変更の数や割合、およびそれらの承認待ちに費やされる時間を測定してください。   <br><br>   |
+| チームメンバーは、実装に向けた変更承認を得るためのプロセスを明確に理解しているか？    | チームメンバーが、変更を適時に承認プロセスに通せるという自信をどの程度持っているか、また、通常行うあらゆる種類の変更において、「提出済み」から「承認済み」に至るまでの手順を常に把握しているか、という点。    |
+
+
+自社の環境を検討していく中で、変更承認プロセスを理解し洞察を得るための独自の指標を策定することになるでしょう。これらの指標を、単にプロセスを測定するためだけでなく、プロセスの改善に役立てることをお勧めします。
+
+## 次のステップ
+
+-   Artifact Analysis を使用して、
+    [デプロイ パイプラインの一環として脆弱性スキャンを実行する](https://docs.cloud.google.com/artifact-analysis/docs/scan-os-automatically)
+    方法を確認する。
+-   [DORA クイックチェック](/quickcheck/)
+    を受けて、業界全体と比較して自社がどのような状況にあるかを把握する。

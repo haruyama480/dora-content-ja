@@ -5,53 +5,148 @@ category: climate for learning
 slug: generative-organizational-culture
 core: true
 draft: false
-headline: "Generative、high-trust cultureをgrowingすることがより良いorganizationalとsoftware delivery performanceをdrivesする方法をdiscoverする。"
-summary: "Organizational cultureのこのmeasureは、aviationとhealthcareのdomainsでsafety-critical complex systemsをstudiedしたsociologistであるRon Westrumによってdevelopedされたtypologyにbasedしています。私たちのown researchは、cultureのこのmeasureがIT Performance、organizational performance、およびdecreasing burnoutを予測することを発見しました。このhallmarksにはgood information flow、high cooperationとtrust、teams間のbridging、およびnovel solutionsをembracingすることが含まれます。"
+headline: "生成的で信頼の高い文化を醸成することが、いかに組織およびソフトウェアデリバリーのパフォーマンス向上につながるかをご紹介します。"
+summary: "この組織文化の指標は、航空および医療分野における安全重要複合システムを研究した社会学者、ロン・ウェストラムが提唱した類型論に基づいている。我々の研究では、この文化指標がITパフォーマンス、組織パフォーマンス、およびバーンアウトの軽減を予測できることが明らかになった。その特徴としては、円滑な情報流通、高い協力関係と信頼、チーム間の橋渡し、そして斬新な解決策の積極的な導入などが挙げられる。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/generative-organizational-culture/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/generative-organizational-culture/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/generative-organizational-culture/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/generative-organizational-culture/index.md` です（CC-BY-4.0）。
 
-[DORA](https://dora.dev)によるresearchによると、high-trustでinformation flowをemphasizesするorganizational cultureはtechnologyにおけるsoftware delivery performanceとorganizational performanceを予測します。Good cultureがinformation flowをoptimizesすることがgood outcomesを予測するというideaは新しいideaではありません。それはsociologist Dr. Ron Westrumによるresearchにbasedしています。Westrumの[research](http://bmj.co/1BRGh5q)はsystem safetyにおけるhuman factorsを含み、特にaviationとhealthcareなどのtechnological domainsでのaccidentsのcontextで。
+[DORA](https://dora.dev)の研究によると、信頼が高く情報の流れを重視する組織文化は、テクノロジー分野におけるソフトウェアデリバリーのパフォーマンスおよび組織パフォーマンスの予測因子となる。情報の流れを最適化する優れた文化が良い成果をもたらすという考え方は、今に始まったことではなく、社会学者のロン・ウェストラム博士の研究に基づいている。ウェストラム博士の[研究](http://bmj.co/1BRGh5q)では、システム安全におけるヒューマンファクター、特に航空や医療といった技術領域における事故の文脈が取り上げられた。
 
-これらのhigh risk、highly complex fieldsでのworkで、Westrumはこのようなcultureがinformationがorganizationを通じてflowsする方法にinfluenceすることをnotedしました。Westrumはgood informationの3つのcharacteristicsをprovidesします：
+こうしたリスクが高く極めて複雑な分野における研究を通じて、ウェストラム博士は、そのような文化が組織内の情報の流れ方に影響を与えることを指摘した。博士は、優れた情報の3つの特性を次のように挙げている。
 
-1. それはreceiverがansweredされる必要があるquestionsへのanswersをprovidesします。
-1. それはtimelyです。
-1. それはreceiverがeffectivelyにそれをuseできるような方法でpresentedされます。
+1.  受け手が答えを必要としている問いに対する回答を提供していること。
+1.  適時であること。
+1.  受け手が効果的に活用できる形で提示されていること。
 
-彼のresearchで、彼はorganizational culturesの以下のtypologyをdevelopedしました。
+博士は研究の中で、組織文化に関する次のような類型論を策定した。
 
-| Pathological                  | Bureaucratic              | Generative                |
+| 病理的                  | 官僚的              | 生成的                |
 | :---                          | :---                      | :---                      |
-| Power oriented                | Rule oriented             | Performance oriented      |
-| Low cooperation               | Modest cooperation        | High cooperation          |
-| Messengers punished           | Messengers neglected      | Messengers trained        |
-| Responsibilities shirked      | Narrow responsibilities   | Risks are shared          |
-| Bridging discouraged          | Bridging tolerated        | Bridging encouraged       |
-| Failure leads to scapegoating | Failure leads to justice  | Failure leads to inquiry  |
-| Novelty crushed               | Novelty leads to problems | Novelty implemented       |
+| 権力志向                | 規則志向             | パフォーマンス志向      |
+| 協力度が低い               | 協力度は中程度        | 協力度が高い          |
+| 伝達者が罰せられる           | 伝達者が軽視される      | 伝達者が育成される        |
+| 責任の回避               | 限定的な責任           | リスクの共有          |
+| ブリッジングが抑制される          | ブリッジングが容認される        | ブリッジングが奨励される       |
+| 失敗はスケープゴート化を招く | 失敗は公正な裁きにつながる  | 失敗は調査につながる  |
+| 新規性が潰される               | 新規性が問題を引き起こす | 新規性が導入される       |
 
-<small><strong>Table 1</strong>: The Westrum organizational typology model: How organizations process information (Source: Ron Westrum, "<a href="https://qualitysafety.bmj.com/content/13/suppl_2/ii22.short">A typology of organisation culture</a>", BMJ Quality & Safety 13, no. 2(2004), doi:10.1136/qshc.2003.009522.)</small>
+<small><strong>表1</strong>：ウェストラムの組織類型モデル：組織における情報処理の仕組み（出典：Ron Westrum, "<a href="https://qualitysafety.bmj.com/content/13/suppl_2/ii22.short">A typology of organisation culture</a>", BMJ Quality &amp; Safety 13, no. 2(2004), doi:10.1136/qshc.2003.009522.）</small>
 
-Dr. Westrumのfindingsと同様に、DORA researchはhigh-trust、generative cultureがtechnologyにおけるsoftware deliveryとorganizational performanceを予測することを示しています。
+ウェストラム博士の知見と同様に、DORAの研究では、信頼が高く
+生成的な文化が、テクノロジー分野におけるソフトウェアデリバリーと組織パフォーマンスを
+予測することが示されている。
 
-[Googleでのlarge two-year study](https://www.nytimes.com/2016/02/28/magazine/what-google-learned-from-its-quest-to-build-the-perfect-team.html)からのresearchはsimilar resultsを発見しました：high performing teamsはtrustと[psychological safety](https://en.wikipedia.org/wiki/Psychological_safety)のculture、meaningful work、およびclarityを必要とします。[2019 State of DevOps Report](/research/2019/dora-report/2019-dora-accelerate-state-of-devops-report.pdf)でのfurther analysisは、psychological safetyのcultureがsoftware delivery performance、organizational performance、およびproductivityを予測することを示しています。
+[Google社による大規模な2年間の調査](https://www.nytimes.com/2016/02/28/magazine/what-google-learned-from-its-quest-to-build-the-perfect-team.html)
+でも同様の結果が得られており、高いパフォーマンスを発揮するチームには、信頼と
+[心理的安全性](https://en.wikipedia.org/wiki/Psychological_safety)、
+意義のある仕事、そして明確さを備えた文化が必要であることが明らかになった。[2019 State of DevOps Report](/research/2019/dora-report/2019-dora-accelerate-state-of-devops-report.pdf)
+におけるさらなる分析では、心理的安全性の文化が、ソフトウェアデリバリーのパフォーマンス、
+組織パフォーマンス、および生産性の予測因子となることが示されている。
 
-## How to implement organizational culture
+## 組織文化の導入方法
 
-DORA researchは、人々がworkする方法をchangingすることがcultureをchangesすることを示しています。これはJohn Shookのworkでechoedされており、彼はcultureをtransformingするexperiencesについてspokeしました："The way to change culture is not to first change how people think, but instead to start by changing how people behave—what they do." これは彼らがresearchedしたtechnical、lean、およびproduct management capabilitiesでseenされ、cultureにinfluenceします。
+DORAの研究では、働き方を変えることが文化を変えることにつながると示されており、これは文化変革の経験について語ったジョン・シュック氏の見解とも一致している。「文化を変える方法は、まず人々の考え方を変えることではなく、むしろ人々の行動――つまり何をするか――を変えることから始めることだ」。このことは、彼らが研究してきた、文化に影響を与える技術的能力、リーン能力、およびプロダクトマネジメント能力にも表れている。
 
-Additionally、teamsはinformation flowとtrustをfostersするgenerative cultureをcreateするためにhelpful practicesをidentifyできます。Westrumのorganizational cultureのmodelの6つのaspectsをexaminingすることによって、generative cultureでseenされるbehaviorsにfocusingして：
+さらに、チームはウェストラムの組織文化モデルの6つの側面を検討し、生成的文化に見られる以下の行動に焦点を当てることで、情報の流れと信頼を育む生成的文化を構築するための有用なプラクティスを特定できる。
 
-- High cooperation。
-- Messengers are trained。
-- Risks are shared。
-- Bridging is encouraged。
-- Failure leads to inquiry。
-- Novelty is implemented。
+-   高い協調性。
+-   伝達者のトレーニング。
+-   リスクの共有。
+-   ブリッジングの奨励。
+-   失敗が探究につながること。
+-   新規性の導入。
 
-これらのaspectsにbasedして、cultureをimproveするためにimplementできるいくつかのpracticesは以下の通りです：
+これらの側面に基づき、文化を改善するために導入できるいくつかのプラクティスを以下に挙げる。
 
--   **High cooperation**。Software delivery processの各functional areaからのrepresentativesを含むcross-functional teamsをcreateします（business analysts、developers、quality engineers、ops、securityなど）。
+-   **高い協力体制**。ソフトウェアデリバリープロセスの各機能領域から
+    代表者を集めたクロスファンクショナルチームを編成する
+    （ビジネスアナリスト、開発者、品質エンジニア、運用、セキュリティなど）。
+    このプラクティスにより、製品の構築、デプロイ、保守に対する責任を全員で
+    共有できるようになる。また、チーム内で良好な協力関係を築くことも重要である。
+-   **報告者を信頼する**。これは、状況を改善できるよう、悪い知らせを
+    報告してもらう文化を目指すということだ。非難のないポストモーテムを実施する。
+    非難をなくすことで恐怖心が取り除かれ、恐怖心がなくなることで、チームは
+    問題を表面化させ、より効果的に解決できるようになる。また、賢明なリスクを
+    取り、失敗しても安全な環境を構築・育成し、ポストモーテムという形式的な
+    手続きがなくても、誰でもいつでも問題を報告できるようにすること。
+-   **リスクを共有する**。これと併せて、責任の共有を促す。
+    品質、可用性、信頼性、セキュリティは全員の責務である。サービスの品質を
+    向上させる一つの方法は、開発者が本番環境におけるコードの保守責任を
+    共有するようにすることだ。責任を共有することで得られるコラボレーションの
+    向上は、本質的にリスクを低減させる。ソフトウェアデリバリープロセスを
+    監視する目が増えれば増えるほど、プロセスや計画上のミスを回避できる。
+    自動化もリスクを低減し、適切なツールを選択すればコラボレーションを
+    促進できる。
+-   **橋渡しを促す**。サイロ化を解消する。クロスファンクショナルチームの
+    編成に加え、サイロ化を解消する手法としては、運用チームを開発チームと
+    同じ場所に配置すること、ソフトウェアデリバリーライフサイクル全体の
+    計画に運用チームを参画させること、ChatOpsの導入などが挙げられる。
+    もう一つのヒントは、組織内で業務内容が理解できない人物（あるいは
+    調達部門のように不満を感じる相手）を特定し、コーヒーやランチに
+    誘うことだ。非公式な話し合いはコミュニケーションの促進に役立ち、
+    相手がなぜそのような行動をとるのかを理解でき、共に創造的な解決策を
+    導き出せるかもしれない。
+-   **失敗を問い直しにつなげる**。ここでも改めて、非難のないポストモーテムを
+    実施すること。失敗への対応が組織の文化を形作る。失敗を個人の責任に
+    帰することはネガティブな文化を生む。代わりに、失敗をきっかけとして、
+    何が原因で失敗が起きたのか、将来的にどうすれば再発を防げるのかという
+    問いを立てることができれば、技術システム、プロセス、そして文化を
+    改善したことになる。
+-   **新規性を取り入れる**。実験を奨励する。従業員に新しいアイデアを模索する
+    自由を与えることは、素晴らしい成果につながる。エンジニアに毎週、
+    実験のための時間を設けている企業もある。また、アイデアを共有し
+    コラボレーションするために、社内ハッカソンやミニカンファレンスを
+    開催する企業もある。多くの新機能や製品は、このようにして始まった。
+    従業員を習慣的なやり方や反復的なタスクから解放すれば、組織に絶大な
+    価値をもたらすことができる。また、新規性は新製品や新機能だけに
+    限定されるものではないことも忘れてはならない。プロセスの改善や、
+    コラボレーションを促進するアイデアも奨励し、評価すること。
+
+## 組織文化におけるよくある落とし穴
+
+情報の流れが活発な組織文化では、しばしば以下のような
+落とし穴に陥ることがあります。
+
+-   文化の重要性を完全に無視し、技術的な業務を
+    単なる技術やプロセスの課題としてのみ扱うこと。
+-   ローカルなチーム文化にのみ焦点を当て、チーム文化が
+    より広範な組織文化とどのように相互作用しているかを
+    理解しようとしないこと。
+-   必要な文化の転換や変革に向けて、リーダーやマネージャーから
+    十分な、あるいは適切な支援が得られていないこと。
+-   悪い知らせを無視したり、罰したりすること。複雑なシステムにおいて
+    失敗は避けられないものであると理解し、それを改善と学習の
+    機会として捉える方が望ましい。
+-   新規性を奨励しないこと。コンピュータサイエンスの著名な先駆者であり
+    コンパイラの発明者であるグレース・ホッパー提督は、かつて「言葉の中で
+    最も危険なフレーズは、『ずっとこのやり方でやってきた』である」と述べた。チームが
+    実験し、新しいことに挑戦することを認め、奨励することで、業務はより良くなる。
+
+ウェストラムの類型論における6つの側面に着目することで、チームや組織は
+自らの文化の改善に向けて、思慮深く有意義な取り組みを行うことができる。
+
+## 組織文化の測定方法
+
+組織文化は知覚的な尺度であるため、アンケート調査手法を用いて測定するのが最適である。ここに掲載しているウェストラム（Westrum）の調査項目は、統計的に高い妥当性と信頼性を備えている。
+
+-   私のチームでは、積極的に情報が収集されている。
+-   失敗やその他の悪い知らせを伝えた者が、罰せられることはない。
+-   私のチームでは、責任が共有されている。
+-   私のチームでは、部門横断的な連携が奨励され、評価されている。
+-   私のチームでは、失敗は主にシステム改善の機会として捉えられている。
+-   私のチームでは、新しいアイデアが歓迎されている。
+
+これらの項目を、ラベルやタイトルを付けずにまとめて提示し、回答選択肢を「強く反対」（=1）から「どちらとも言えない」（=4）、「強く賛成」（=7）とする。これらは潜在構成概念であるため、スコアを平均してウェストラム文化指標の単一スコアを算出することができる。必要に応じて、状況に合わせて項目をわずかに修正することも可能だが、統計的特性を維持するため、軽微な変更にとどめることを推奨する。
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)を参照してください。
+-   ロン・ウェストラム（Ron Westrum）著
+    [組織文化の類型論](https://qualitysafety.bmj.com/content/13/suppl_2/ii22.short)をお読みください。
+-   当社の DevOps
+    [研究プログラム](https://www.devops-research.com/research.html)をご覧ください。
+-   [DORA クイックチェック](/quickcheck/)を受けて、
+    業界全体と比較して自社がどのような状況にあるかを把握してください。

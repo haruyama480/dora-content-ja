@@ -5,39 +5,146 @@ slug: database-change-management
 core: true
 category: fast flow
 draft: false
-headline: "Database changesがproblemsをcauseしたり、slow downしたりしないことをmake sureする。"
-summary: "Database changesは、version controlにscriptsとしてdatabase changesをstoringすること（およびこれらのchangesをproduction application changesと同じ方法でmanagingすること）、software delivery lifecycleのeveryone（engineersを含む）にdatabase changesをvisibleにすること、およびapplicationへのchangesがdatabase changesをrequireするときにすべてのpartiesとcommunicatingすることを含むいくつかのkey practicesにfollowする場合、teamsをslow downしません。"
+headline: "データベースの変更で問題が発生したり、処理が遅くなったりしないようにしてください。"
+summary: "データベースの変更がチームの足かせにならないためには、いくつかの重要なプラクティスを実践することが有効だ。具体的には、データベースの変更をスクリプトとしてバージョン管理に保存し（かつ、これらの変更を本番アプリケーションの変更と同様に管理する）、ソフトウェアデリバリーライフサイクルに関わる全員（エンジニアを含む）がデータベースの変更を把握できるようにし、アプリケーションの変更に伴いデータベースの変更が必要になった際にはすべての関係者とコミュニケーションを図ることなどが挙げられる。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/database-change-management/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/database-change-management/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/database-change-management/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/database-change-management/index.md` です（CC-BY-4.0）。
 
-Database changesは、deploymentsをperformingするときにriskとdelayのmajor sourceであることがよくあります。[DORA](https://dora.dev)は、continuous deliveryをimplementingするprocess中にどのdatabase-related practicesがhelpするかをinvestigatedし、software delivery performanceとavailabilityの両方をimprovingします。
+データベースの変更は、デプロイを行う際のリスクや遅延の大きな要因となることが多い。[DORA](https://dora.dev)は、継続的デリバリーの実装プロセスにおいて、ソフトウェアデリバリーのパフォーマンスと可用性の両方を向上させるために、どのようなデータベース関連のプラクティスが有効かを調査した。
 
-DORAのresearchは、database workをsoftware delivery processにintegratingすることが[continuous delivery](/capabilities/continuous-delivery)にpositivelyにcontributesすることを発見しました。しかし、continuous deliveryをimplementingする一部としてdatabase deliveryをimproveすることをteamsはどのようにできますか？いくつかのpracticesがperformance outcomesを予測します。
+DORAの調査では、データベース関連の作業をソフトウェアデリバリープロセスに組み込むことが、[継続的デリバリー](/capabilities/continuous-delivery)にプラスの影響を与えることが分かった。
+では、継続的デリバリーを実装するにあたり、チームはどのようにしてデータベースデリバリーを改善できるのだろうか。いくつかのプラクティスが、パフォーマンスの成果を左右することが分かっている。
 
-DORAは、good communicationとdatabaseを含むcomprehensive configuration managementがmatterすることをdiscoveredしました。Continuous deliveryでwellをdoするteamsはdatabase changesをversion controlにscriptsとしてstoreし、これらのchangesをproduction application changesをmanageする方法と同じ方法でmanageします。さらに、applicationへのchangesがdatabase changesをrequireするとき、これらのteamsはproduction databaseにresponsibleな人々とthemをdiscussし、engineering teamがpending database changesのprogressへのvisibilityを持っていることをensureします。
+DORAは、良好なコミュニケーションと、データベースを含む包括的な構成管理が重要であることを明らかにした。継続的デリバリーに長けているチームは、データベースの変更をスクリプトとしてバージョン管理に保存し、本番アプリケーションの変更と同様の方法で管理している。さらに、アプリケーションの変更に伴いデータベースの変更が必要になった場合、これらのチームは本番データベースの責任者と協議し、エンジニアリングチームが保留中のデータベース変更の進捗状況を把握できるようにしている。
 
-Teamsがこれらのpracticesにfollowするとき、database changesはcode deploymentsをperformするときにthemをslow downしたりproblemsをcauseしたりしません。
+チームがこれらのプラクティスに従うことで、コードのデプロイを行う際に、データベースの変更が足かせとなったり問題を引き起こしたりすることがなくなる。
 
-## How to implement database change management
+## データベース変更管理の実装方法
 
-Effective database change managementをimplementingすることには2つのaspectsがあります：culturalとtechnical。このsectionは両方をdiscussesします。
+効果的なデータベース変更管理の実装には、「文化的側面」と「技術的側面」の2つの側面がある。本セクションでは、これら両方について解説する。
 
-### Establish effective communication of database changes
+### データベース変更に関する効果的なコミュニケーション体制の確立
 
-Researchは、teamsがproduction databaseをmanagingすることにresponsibleな人々とchangesをdiscussするとき、およびeveryoneがpending database changesのprogressへのvisibilityを持っているときにbestをdoすることを示しています。
+研究によると、チームが最高のパフォーマンスを発揮するのは、本番データベースの管理責任者と変更内容について協議し、かつ保留中のデータベース変更の進捗状況を全員が把握できている場合であることが示されている。
 
-Production database administrators (DBAs)とproposed changesをdiscussingすることはいくつかのreasonsのために重要です。First、これらのexpertsはresultsをachieveするためのbest方法についてadviseでき、performance problemsなどのpotential issuesをpoint outできます。（多くのoperationsはdeveloper workstationsと比較してproduction systemsで非常にdifferentなperformance characteristicsを持っています）。このdiscussionはまた、DBAsにupstreamで何がhappeningしているかについてのinsightをgivesし、upcoming changesのimpactのためにbetterにprepareするのを助けます。
+提案された変更内容について本番データベース管理者（DBA）と協議することは、いくつかの理由から重要である。第一に、これらの専門家は最適な実現方法について助言でき、パフォーマンス上の問題などの潜在的な問題を指摘できる（多くの操作は、開発者のワークステーションと比較して、本番システムではパフォーマンス特性が大きく異なる）。また、こうした協議を通じてDBAは上流で何が起きているかを把握でき、今後の変更による影響への備えをより万全にすることができる。
 
-Everybodyがchangesのprogressへのvisibilityを持っていることをmaking sureすることはまたcrucialです。そうすれば、DBAsを含むteamsは、どのchangesがcoming upしているか、そのtesting status、およびどのschema changesがさまざまなproductionとnon-production shared databasesにmade itしたかをunderstandできます。Visibilityをfacilitateすることは以下によってできます：
+DBAを含むチームが、どのような変更が予定されており、そのテスト状況はどうなっているか、またどのスキーマ変更が各種本番および非本番の共有データベースに反映されたかを把握できるよう、全員が変更の進捗状況を確認できるようにすることも極めて重要である。可視性を高めるには、以下のような方法が有効である。
 
-- Application codeがschemaがbelongsするすべてのdatabase schema changesをversion controlにkeepingすること。
-- どのchangesがどのenvironmentsに対してrunされたか、およびresultsが何であったかをrecordsするtoolをusingすること。
+-  すべてのデータベーススキーマ変更を、そのスキーマが属するアプリケーションコードと共にバージョン管理下に置く。
+-  どの変更がどの環境に対して実行され、その結果がどうであったかを記録するツールを使用する。
 
-これらのpracticesはまた、すべてのchangesのためのcanonical source of truthがあることをensureし、auditing purposesのためにchangesのhistoryをaccessすることをeasyにします。
+これらのプラクティスにより、すべての変更に関する正準な情報源（canonical source of truth）が確保され、監査目的で変更履歴に容易にアクセスできるようになる。
 
-### Treat all database schema changes as migrations
+### すべてのデータベーススキーマ変更をマイグレーションとして扱う
 
-Database changesをversioningするためのwidely used patternは、以下のdiagramにshownされるように、version controlにkeptされるmigration scriptとしてevery changeをcaptureすることです。各migration scriptはunique sequence numberを持っています。
+データベース変更のバージョン管理において広く用いられているパターンは、以下の図に示すように、あらゆる変更をバージョン管理下で管理するマイグレーションスクリプトとして記録することである。各マイグレーションスクリプトには一意のシーケンス番号が付与されており、これによりマイグレーションを適用する順序を把握できる。
+
+![データベースへのあらゆる変更を、一意のシーケンス番号を持つマイグレーションスクリプトとして記録する様子を示す図](1.png)
+
+次に、すべてのデータベースインスタンスに、そのインスタンスに対してどのマイグレーションが実行されたかを記録するテーブルを用意する。このようにしてデータベーススキーマをバージョン管理することで、ツールを用いてマイグレーションスクリプトを適用し、データベースを目的のスキーマバージョンに移行させることができる。ツールの例は以下の通りである。
+
+-  [migrate](https://github.com/golang-migrate/migrate)
+(Go)
+-  [alembic](https://pypi.org/project/alembic/)
+(Python)
+-  [Active Record Migrations](https://guides.rubyonrails.org/active_record_migrations.html)
+(Ruby on Rails)
+-  [dbup](https://github.com/dbup/dbup)
+(.NET)
+-  [Entity Framework Migrations](https://docs.microsoft.com/en-us/ef/core/managing-schemas/migrations/)
+(.NET)
+-  [Laravel Migrations](https://laravel.com/docs/7.x/migrations)
+(PHP)
+-  [Flyway](https://flywaydb.org/)
+(プラットフォーム非依存)
+- [Liquibase](https://www.liquibase.org/)
+(プラットフォーム非依存)
+
+また、マイグレーションを利用して、開発やテスト用の空のデータベーススキーマを作成することもできる。
+
+以下の図に示すように、すべてのデータベースインスタンスには、そのインスタンスに対してどのマイグレーションを実行したかを記録するテーブルがある。これにより、データベースインスタンスに対してまだ適用されていないマイグレーションを実行するツールやスクリプトを用いて自動的にアップデートを行い、各マイグレーションが正常に完了するたびにマイグレーションテーブルを更新することができる。
+
+![インスタンスに対するマイグレーションを記録するテーブルの例](2.png)
+
+データベースの変更も、アプリケーションの変更と同様に管理できます。
+バージョン管理を正として利用する自動化プロセスを通じて行います。
+
+### ダウンタイムゼロのデータベース変更
+
+多くの組織では、アプリケーションのデプロイとの調整が必要な場合や、変更実行中にデータベーステーブルがロックされるため、データベーススキーマの変更に際してサービスのダウンタイムを計画している。
+継続的デリバリーはデプロイ時のダウンタイムをなくすことを目的としているため、ダウンタイムなしでデータベーススキーマを変更するためのいくつかの戦略を以下に挙げる。
+
+-   **オンラインスキーマ移行フレームワーク**（[gh-ost](https://github.com/github/gh-ost) や [pt-online-schema-change](https://www.percona.com/doc/percona-toolkit/3.0/pt-online-schema-change.html) など）を利用する。
+    これらのツールは、変更対象の各テーブルの「ゴースト」コピーを作成し、空のコピーに移行を行った後、移行中に発生した更新内容を含めて元のテーブルからデータを段階的にコピーする。このプロセスが完了すると、元のテーブルをゴーストコピーに置き換える。一部のデータベース（例えば [Cloud Spanner](https://cloud.google.com/spanner/docs/schema-updates)）では、ダウンタイムゼロでスキーマ更新を実行できる。
+-   **データベースの変更とアプリケーションの変更を分離**する [並列変更パターン](https://medium.com/continuousdelivery/expand-contract-pattern-and-continuous-delivery-of-databases-4cfa00c23d2e) を採用する。
+    このパターンでは、既存のデータベースオブジェクトを変更することはない。代わりに、古い構造と並行して新しい構造を追加する。例えば、「address」列を `address_1` と `address_2` の2つの列に変更する場合を考えてみよう。
+
+古いカラムを削除して新しいカラムを追加し、同時にアプリケーションの
+    新バージョンをデプロイするのではなく、新しいカラムを追加しつつ古い
+    カラムも保持する。これはアプリケーションのデプロイ前に行うことが
+    できる。これにより、アプリケーションの新バージョンは新しいカラムを
+    参照し、存在してかつnullでない場合はそこから読み取り、そうでない
+    場合は古いカラムから読み取ることができる。また、アプリケーションは
+    新旧両方のカラムに書き込みを行うことでデータを遅延的に移行でき、
+    データベースのロールバックを必要とせずにアプリケーションのロールバックも可能になる。
+
+    このようにして、アプリケーションのデプロイをデータベースの変更から
+    切り離すことができる。データベースの変更はデータの移行を伴わないため、
+    通常はダウンタイムなしで実施できる。デプロイ時の負担を軽減するため、
+    アプリケーション側に多少の複雑さが加わっている。
+    あるいは、データベーストリガーを使用して、新旧のカラムのデータを
+    同期させることもできる。
+
+-   **データのパーティショニングおよびアーカイブ戦略を設計し、実装する**。移行に時間を要する主な原因は、行数が非常に多いデータベーステーブルにある。テーブルが肥大化しないよう、データのパーティショニングやアーカイブが可能なアプリケーション設計を徹底すること。具体例としては、四半期ごとにテーブルのインスタンスを複数作成することが挙げられる。例えば、`survey_answers` テーブルの代わりに、`survey_answers_2020Q1`、`survey_answers_2020Q2` といった形式にする。アプリケーションの設計およびアーキテクチャレビューにおいて、データのパーティショニング／アーカイブ戦略の検証を必ず含めるようにすること。
+-   **イベントソーシングアーキテクチャを採用する**。[イベントソーシングアーキテクチャ](https://microservices.io/patterns/data/event-sourcing.html)では、データベースにアプリケーションの現在の状態を保持させるのではなく、*コマンド*と呼ばれるイベントログの形式で、状態の*変更*を保存する。したがって、顧客が住所を変更した際、顧客詳細のテーブルを更新するのではなく、アプリケーションが住所変更コマンドを発行し、それをデータベースに保存する。これはデータベースのトランザクションログやバージョン管理の仕組みと同様であり、分散システムにおける一般的なパターンである。イベントソーシングアーキテクチャでは、イベントをキューに溜めることができるため、イベントが蓄積されている間にデータベースの移行を進めることが可能だ。移行完了後、キューに溜まったイベントをデータベースにフラッシュできる。一部のデータベースでは、スキーマ移行の実行中にクエリをキューに溜めることができ、移行が十分に短時間で完了する場合には有効である。
+-   **NoSQLソリューションを利用する。** [Firestore](https://firebase.google.com/docs/firestore) や [Cloud BigTable](https://cloud.google.com/bigtable) などの一部のNoSQLデータベースは、スキーマ変更に伴うダウンタイムの問題が発生しない。Firestoreのようなドキュメントデータベースは暗黙的なスキーマを持っており、これはスキーマがデータベース層ではなくアプリケーション層で管理されることを意味する。ただし、NoSQLデータベースの利用にはトレードオフがあり、あらゆるアプリケーションにとって最適であるとは限らない。
+
+計画的なダウンタイムを排除するだけでなく、予期せぬ
+ダウンタイムも回避したい。スキーマ変更を行う際は、必ず
+[本番環境に近いデータセット](/capabilities/test-data-management)
+（もちろん、個人情報や機密情報は削除済みのもの）を用いてテストを行い、
+移行中および移行後にアプリケーションが期待通りに動作することを確認してほしい。組織によっては、
+この目的のために、本番データベースの個人情報等を削除したバージョンを
+日次で作成しているところもある。本番環境で複数のノードを持つデータベース管理システムを
+使用している場合は、分散システムの問題を検出しやすくするため、
+少なくとも2つのノードを持つインスタンスでテストを行うようにしてほしい。
+
+## データベース変更管理の導入におけるよくある落とし穴
+
+ここで説明する主要なプラクティスを導入する際には、注意すべきよくある落とし穴がいくつかある。
+
+まず、多くの組織では部門間の壁が非常に強い。多くの場合、DBAは独自のチームに属し、変更管理に独自のプロセスを用いている。ソフトウェアデリバリーチームがDBAチームに相談せずにデータベース変更管理の新しいプロセスを導入した場合、DBAチームが管理するデータベースへの変更に新プロセスを適用しようとする際、抵抗に遭う可能性が高い。これにより、新しいプロセスへの移行によるメリットが大幅に損なわれる恐れがある。
+
+最初のステップは、DBAチームと協議し、本記事で提示した目標をどのように達成するかを話し合うことである。提案するプロセスや技術的な変更について、彼らの賛同を得ることが重要だ。その最善の方法は、彼らがどのような課題に直面しているかを尋ね、本記事で提示したアイデアがそれらの課題解決にどう役立つかを確認し、支援を申し出ることである。理想的には、デリバリーチームとDBAが互いに受け入れ可能な解決策を見出せることが望ましい。
+
+この障害は、もう一つの落とし穴によってさらに深刻化することが多い。それは、複数のアプリケーションが同一のデータベーススキーマを共有しているという一般的な状況である。つまり、あるアプリケーションを担当するチームは、他のアプリケーションに影響を及ぼす可能性があるため、スキーマを変更することができない。このため、データベーススキーマを共有するすべてのアプリケーションの変更を管理するための、単一のソリューションを導入する必要がある。このような状況において、バージョン管理されたセルフサービス型のメカニズムを導入してデータベース変更をデプロイすることは十分に可能であり、むしろその方がさらに有益である。ただし、これには慎重な計画とロールアウトが必要となる。
+
+最後に、マイグレーションベースのデータベース変更管理とゼロダウンタイムデプロイメントの両方を導入する場合、大幅な
+[アーキテクチャ変更](/capabilities/loosely-coupled-teams)を伴う可能性がある。
+これらのプラクティスの導入に必要な工数を見積もる際は、この点を考慮に入れるべきである。
+
+## データベース変更管理の測定方法
+
+効果的なデータベース変更管理システムの目的は、データベースの変更がデプロイを遅延させたり、問題を引き起こしたりしないようにすることである。データベースの変更が要因となった変更失敗の割合や、データベース変更に関連する作業がバージョン管理からリリースまでの全体的なリードタイムにどの程度寄与しているかを測定することは有益である。
+
+データベースの変更に計画的なダウンタイムが必要な場合、これも重要な検討事項となる。計画的なダウンタイムによる経済的影響を測定するには、ダウンタイムによって生じる潜在的な収益損失と、デプロイを実施するために通常時間外に勤務する人員への給与コストの両方を考慮すべきである。営業時間外のデプロイは、チームのバーンアウトを招く要因にもなり得る。これらの影響は、本ドキュメントで述べるゼロダウンタイムデプロイを実現するためのソリューション導入に必要な作業を正当化する根拠として活用できる。
+
+自動化レベルの測定に関しては、完全に自動化されたプロセスを用いてボタン一つで実施されるデータベース変更の割合を考慮すべきである。目標は、データベース変更の100%をこの方法で実施することである。
+
+## 次のステップ
+
+-  他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)をご覧ください。
+-   [進化型データベース設計](https://www.martinfowler.com/articles/evodb.html)について読む。
+-   [Cloud Spanner への/からのゼロダウンタイム・データベース移行とレプリケーション](https://medium.com/@chbussler/zero-downtime-database-migration-and-replication-to-and-from-cloud-spanner-99ad0c654d12)について読む。
+-   [Google Cloud のデータベース ソリューション](https://cloud.google.com/solutions/databases)の詳細を確認する。
+-   おすすめの書籍：
+    -   Laine Campbell および Charity Majors 著 [*Database Reliability Engineering*](http://shop.oreilly.com/product/0636920039761.do)。
+    -   Scott W. Ambler および Pramod J. Sadalage 著 [*Refactoring Databases*](https://books.google.com/books/about/Refactoring_Databases.html?id=puBQAAAAMAAJ)
+-   当社の DevOps
+    [リサーチプログラム](/)をご覧ください。
+-   [DORA クイックチェック](/quickcheck/)を
+    受けて、業界全体と比較して自社がどのような状況にあるかを把握してください。

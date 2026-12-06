@@ -5,81 +5,200 @@ date: 2023-03-27T09:48:50+01:00
 category: fast flow
 draft: false
 core: true
-headline: "ソフトウェアのdeployを、いつでもオンデマンドで実行できる信頼性の高い低リスクなプロセスにする。"
-summary: |
-    Teamsがcontinuous deliveryを実装したと言えるのは、以下の成果を達成したときです：
+headline: "ソフトウェアのデプロイを、いつでもオンデマンドで実行可能な、信頼性が高くリスクの低いプロセスにする。"
+summary: |-
+    チームが以下の成果を達成したとき、継続的デリバリーを実現していると言える。
 
-    * Teamsはsoftware delivery lifecycle全体を通じて、production（またはend users）へオンデマンドでdeployできる。
-    * システムの品質とdeployabilityに関するfast feedbackがteam全員に利用可能で、人々はこのfeedbackに対応することを最優先にする。
+    * ソフトウェアデリバリーライフサイクル全体を通じて、オンデマンドで本番環境（またはエンドユーザー）へのデプロイが可能である。
+    * システムの品質とデプロイ可能性に関する迅速なフィードバックがチーム全員に共有されており、メンバーはそのフィードバックに基づく対応を最優先事項としている。
 
-    Continuous deliveryには、continuous integration、trunk-based development、version controlの包括的な使用、continuous testingなどの技術的なpracticesの実装が必要です。
+    継続的デリバリーには、継続的インテグレーション、トランクベース開発、バージョン管理の徹底、および継続的テストなど、多くの技術的プラクティスの導入が必要となる。
 
-    その結果、continuous deliveryは次のような成果をもたらします：より高いsoftware delivery performance、より良いorganizational culture、より少ないrework、より低いdeployment pain、より少ないburnout。
+    また、継続的デリバリーは、ソフトウェアデリバリーパフォーマンスの向上、組織文化の改善、手戻りの削減、デプロイ時の負担軽減、そしてバーンアウトの抑制といった多くの成果をもたらす。
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/continuous-delivery/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/continuous-delivery/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/continuous-delivery/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/continuous-delivery/index.md` です（CC-BY-4.0）。
 
-Continuous deliveryとは、あらゆる種類の変更をオンデマンドで迅速・安全・持続可能にリリースする能力です。Continuous deliveryをよく実践しているteamsは、通常の営業時間中を含むいつでも、ユーザーに影響を与えることなく、低リスクな方法でsoftwareをリリースしたりproductionへの変更を行ったりできます。
+継続的デリバリーとは、あらゆる種類の変更を、オンデマンドで迅速、安全、かつ持続可能な形でリリースできる能力のことである。継続的デリバリーを適切に実践しているチームは、通常の営業時間中であっても、ユーザーに影響を与えることなく、いつでも低リスクでソフトウェアをリリースし、本番環境に変更を加えることができる。
 
-Continuous deliveryの原則とpracticesは、以下を含むあらゆるsoftwareのコンテキストに適用できます：
+継続的デリバリーの原則とプラクティスは、以下のようなあらゆるソフトウェアのコンテキストに適用できる。
 
-- 複雑なdistributed system内のservicesの更新。
-- Mainframe softwareのアップグレード。
-- Infrastructure configuration changesの実施。
-- Database schema changesの実施。
-- Firmwareの自動更新。
-- Mobile appの新しいバージョンのリリース。
+-   複雑な分散システムにおけるサービスの更新
+-   メインフレームソフトウェアのアップグレード
+-   インフラストラクチャの設定変更
+-   データベーススキーマの変更
+-   ファームウェアの自動更新
+-   モバイルアプリの新バージョンのリリース
 
-Teamがcontinuous deliveryを実践している場合、以下の質問に「はい」と答えられます：
+チームが継続的デリバリーを実践していれば、以下の質問に「はい」と答えられるはずである。
 
-- 私たちのsoftwareはlifecycle全体を通じてdeployableな状態ですか？
-- 新しいfeaturesに取り組むよりも、softwareをdeployableに保つことを優先していますか？
-- 作業中のシステムの品質とdeployabilityに関するfast feedbackが、team全員に利用可能ですか？
-- システムがdeployableでないというfeedback（失敗したbuildsやtestsなど）を受け取ったとき、これらの問題を修正することを最優先にしますか？
-- いつでもオンデマンドで、システムをproductionまたはend usersにdeployできますか？
+-   ソフトウェアは、そのライフサイクルを通じてデプロイ可能な状態にあるか？
+-   新機能の開発よりも、ソフトウェアのデプロイ可能な状態を維持することを優先しているか？
+-   取り組んでいるシステムの品質とデプロイ可能性に関する迅速なフィードバックを、チーム全員が得られているか？
+-   システムがデプロイ不可能な状態であるというフィードバック（ビルドやテストの失敗など）を得た際、それらの問題の修正を最優先事項としているか？
+-   いつでもオンデマンドで、システムを本番環境やエンドユーザーにデプロイできるか？
 
-Continuous deliveryはしばしばcontinuous deploymentと混同されますが、これらは別のpracticesです。Continuous deploymentとは、teamsが可能な限り早くすべてのcode changeをproductionにdeployしようとするものです。Continuous deploymentはweb servicesではうまく機能しますが、firmwareやmobile appsのようなsoftwareには適用できません。Continuous deliveryはfirmwareやmainframe systemsを含むあらゆる種類のsoftwareに適用され、高度に規制された環境でも使用されます。Continuous deploymentを使用するつもりがなくても、continuous deliveryから始めるべきです。
+継続的デリバリーは継続的デプロイメントと混同されがちだが、これらは別個のプラクティスである。継続的デプロイメントとは、チームがすべてのコード変更を可能な限り速やかに本番環境にデプロイしようとすることである。継続的デプロイメントはウェブサービスには適しているが、ファームウェアやモバイルアプリなどのソフトウェアには適用できない。継続的デリバリーは、ファームウェアやメインフレームシステムを含むあらゆる種類のソフトウェア、および規制の厳しい環境に適用される。継続的デプロイメントを利用するつもりがない場合でも、継続的デリバリーから開始することができ、またそうすべきである。
 
-Continuous deliveryとcontinuous deploymentは、規制された領域やsafety-criticalな領域に適さないリスクの高いものと誤解されることがあります。実際には、continuous deliveryの目標はsoftware riskを減らすことであり、DORAの研究は一貫してhigh performersがより高いレベルのreliabilityとavailabilityを達成していることを示しています。Continuous deliveryを推進する技術的なpractices—continuous testing、pervasive security、包括的なtestingとobservability—は、高度に規制された領域やsafety-criticalな領域ではさらに重要です。Continuous deliveryは、financial servicesやgovernmentなどの高度に規制された領域で何度も成功裏に適用されています。
+継続的デリバリーと継続的デプロイメントは、リスクが高く、
+規制対象領域やセーフティクリティカルな領域には適さないと誤解されがちである。実際には、
+継続的デリバリーの目的はソフトウェアリスクを低減することであり、DORAの研究では、
+ハイパフォーマーほど高いレベルの信頼性と可用性を実現していることが一貫して示されている。
+継続的デリバリーを推進する技術的プラクティス――継続的テスト、
+徹底したセキュリティ、そして包括的なテストとオブザーバビリティ――は、
+規制の厳しい領域やセーフティクリティカルな領域においてさらに重要となる。継続的デリバリーは、金融サービスや政府機関といった規制の厳しい領域で数多く成功裏に導入されてきた。
 
-あらゆる種類のsoftwareでcontinuous deliveryは可能ですが、それは難しい作業です。それでも、大きなbenefitsをもたらします。[DORA](https://dora.dev)の研究は、continuous deliveryをうまく行うことで以下のbenefitsが得られることを示しています：
+継続的デリバリーはあらゆる種類のソフトウェアで実現可能だが、
+多大な労力を要する。それでも、大きなメリットが得られる。[DORA](https://dora.dev)の研究によれば、継続的デリバリーを適切に実践することで、以下のようなメリットが得られる：
 
-- [four key metrics](/quickcheck/)で測定されるsoftware delivery performanceの向上、およびより高いレベルのavailability。
-- より高いレベルのquality（teamsがreworkやunplanned workに費やす時間の割合で測定。詳細は[2016 State of DevOps Report](/research/2016/2016-state-of-devops-report.pdf#page=25) (pp. 25-26) および [2018 State of DevOps Report](/research/2018/dora-report/2018-dora-accelerate-state-of-devops-report.pdf#page=27) (pp. 27-29) を参照）。
-- より低いレベルのburnout（過労やストレスによる身体的・精神的・感情的な疲労）、より高いレベルの[job satisfaction](/capabilities/job-satisfaction)、より良い[organizational culture](/capabilities/generative-organizational-culture)。
-- Deployment pain（deploymentsが容易で痛みのないものではなく破壊的である程度、およびengineersやtechnical staffがcodeをproductionにpushする際に感じる恐怖や不安の程度）の減少。
-- Cultureへの影響：より高いレベルの[psychological safety](https://en.wikipedia.org/wiki/Psychological_safety)と、より[mission-driven organizational culture](/capabilities/generative-organizational-culture)へ。
+-   [4つの主要指標](/quickcheck/)で測定されるソフトウェアデリバリーのパフォーマンスを
+    向上させ、可用性も高める。
+-   チームが手戻りや計画外の作業に費やす時間の割合（[2016 State of DevOps Report](/research/2016/2016-state-of-devops-report.pdf#page=25)
+     (pp. 25-26) および
+    [2018 State of DevOps Report](/research/2018/dora-report/2018-dora-accelerate-state-of-devops-report.pdf#page=27)
+     (pp. 27-29) に示されている通り）で測定される品質レベルの向上につながる。
+-   バーンアウト（過労やストレスによる身体的、精神的、または感情的な
+    疲弊）の軽減、[職務満足度](/capabilities/job-satisfaction)の向上、
+    および
+    [組織文化](/capabilities/generative-organizational-culture)の改善を予測する。
+-   デプロイの負担（デプロイがスムーズでストレスがないのではなく、いかに
+    支障をきたすかという度合い）、およびエンジニアや技術スタッフがコードを
+    本番環境にプッシュする際に感じる不安や恐怖を軽減する。
+-   文化に影響を与え、[心理的安全性](https://en.wikipedia.org/wiki/Psychological_safety)の
+    向上と、より[ミッション駆動型の組織文化](/capabilities/generative-organizational-culture)をもたらす。
 
-以下の図は、一連の技術的なpracticesがcontinuous deliveryにどのように影響し、それが上記のoutcomesをどのように推進するかを示しています：
+以下の図は、一連のテクニカルプラクティスが継続的デリバリーにどのような影響を与え、それがさらに上述の成果を導くかを示している。
 
-![Shows how technical practices drive outcomes in other capabilities](./continuous-delivery-technical-practices.png)
+![テクニカルプラクティスが他のケイパビリティの成果をどのように導くかを示す図](./continuous-delivery-technical-practices.png)
 
-Continuous deliveryは、前述のoutcomesを推進する一つの側面に過ぎませんが、重要なものです。[DORA research program](https://devops-research.com/research.html)で議論されている他のculturalおよびorganizational capabilitiesも、これらのoutcomesを推進するのに役立ちます。このドキュメントで説明されている技術的なpracticesを実装することで、continuous deliveryを達成できます。
 
-## Implementing continuous delivery
+継続的デリバリーは、前述の成果を導くための一つの側面に過ぎないが、極めて重要な要素である。[DORAリサーチプログラム](https://devops-research.com/research.html)で取り上げられているその他の文化的・組織的なケイパビリティも、これらの成果を導く一助となる。本ドキュメントで説明されているテクニカルプラクティスを実装することで、継続的デリバリーを実現できる。
 
-DORAの研究は、以下の技術的なcapabilitiesがcontinuous deliveryを達成する能力を推進することを発見しました。組織内の[Transformational leadership](/capabilities/transformational-leadership)も、これらの技術的なcapabilitiesの多くを実装するのを推進します。
+## 継続的デリバリーの実装
 
-より高いthroughputとより低いリスクのreleasesを得るために、以下のcontinuous delivery practicesを実装してください：
+DORAの調査により、以下の技術的能力が継続的デリバリーの実現を後押しすることが明らかになった。また、組織内の[変革型リーダーシップ](/capabilities/transformational-leadership)も、こうした技術的能力の多くを実装する原動力となる。
 
-- [Test automation](/capabilities/test-automation/):
-    主にdevelopersによって作成・維持される包括的なautomated test suitesの使用。効果的なtest suitesは信頼性が高く、つまりtestsは本物のfailuresを見つけ、releasableなcodeのみをpassさせます。
-- [Deployment automation](/capabilities/deployment-automation/):
-    Deploymentsが完全に自動化されており、manual interventionを必要としない程度。
-- [Trunk-based development](/capabilities/trunk-based-development/):
-    Code repository内のactive branchesが3つ未満であること；branchesとforksの寿命が非常に短い（例：1日未満）後にmainlineにmergeされること；application teamsがmerging conflicts、code freezes、stabilization phasesのために誰もcodeをcheck inできずpull requestsを行えない*code lock* periodsをほとんどまたは全く持たないこと。
-- [Pervasive security](/capabilities/pervasive-security/):
-    Software development processのdesignとtesting phasesにsecurityを統合すること。これには、applicationsのsecurity reviewsの実施、information security teamをapplicationsのdesignとdemonstration processに含めること、事前承認されたsecurity librariesとpackagesの使用、automated test suiteの一部としてsecurity featuresのtestingが含まれます。
-- [Loosely coupled teams](/capabilities/loosely-coupled-teams/):
-    他のservicesとのorchestrationを必要とせずに、teamsが自分のapplicationsをオンデマンドでtestおよびdeployできるorganizational structure。Team structureとtechnical architectureは密接に関連しています：loosely coupled architectureを持つことで、teamsは他のteamsのsupportやservicesに依存せずに独立して作業でき、これにより迅速に作業して組織にvalueを届けることができます。[2021 DORA report](/research/2021/dora-report/2021-dora-accelerate-state-of-devops-report.pdf#page=26) (p. 26) は、loosely coupled architectureがsuccessful continuous deliveryの最も強いpredictorsの一つであることを示しています：reliability targetsを満たすelite teamsは、low-performing teamsよりも3倍もそのようなarchitectureを採用している可能性が高いです。
-- [Empowering teams to choose tools](/capabilities/teams-empowered-to-choose-tools/):
-    使用するtoolsを選択できるteamsはcontinuous deliveryでより良い結果を出します。効果的になるために何が必要かを、practitioners以上に知っている人はいません。
-- [Continuous integration (CI)](/capabilities/continuous-integration/):
-    Codeが定期的にcheck inされ、各check-inがregressionsを発見するための一連のquick testsをトリガーし、developersがすぐに修正するdevelopment practice。CI processは、最終的にdeployおよびreleaseされるcanonical buildsとpackagesを作成します。
-- [Continuous testing](/capabilities/test-automation/):
-    *dev complete*後の別のphaseとしてではなく、software delivery lifecycle全体を通じてtestingを行うこと。Continuous testingでは、developersとtestersが並んで作業します。High performersはtest-driven developmentを実践し、testsからのfeedbackを10分以内に得て、test suitesを継続的にreviewおよび改善します（例：defectsをより良く見つけ、complexityを制御下に保つため）。
-- [Version control](/capabilities/version-control/):
-    Application code、application configurations、system configurations、environmentsのbuildとconfigurationを自動化するためのscriptsを含む、すべてのproduction artifactsに対するversion control system（GitやSubversionなど）の使用。
+チームがより高いスループットを実現し、リスクを抑えたリリースを行えるよう、以下の継続的デリバリーのプラクティスを導入してください。
 
+-   [テスト自動化](/capabilities/test-automation/):
+    主に開発者によって作成・維持される、包括的な自動テストスイートの活用。効果的なテストスイートは信頼性が高く、すなわちテストが実際の不具合を検出し、リリース可能なコードのみがパスすることを意味する。
+-   [デプロイ自動化](/capabilities/deployment-automation/):
+    デプロイがどの程度完全に自動化されており、手動による介入を必要としないかという度合い。
+-   [トランクベース開発](/capabilities/trunk-based-development/):
+    コードリポジトリ内のアクティブなブランチが3つ未満であること、ブランチやフォークの寿命が極めて短く（例：1日未満）、メインラインにマージされるまでであること、および、マージコンフリクトやコードフリーズ、安定化フェーズにより、誰もコードをチェックインしたりプルリクエストを行ったりできない「コードロック」期間がアプリケーションチームにほとんど、あるいは全くないことが特徴である。
+-   [パーベイシブ・セキュリティ](/capabilities/pervasive-security/):
+    ソフトウェア開発プロセスの設計およびテストフェーズにセキュリティを統合すること。このプロセスには、アプリケーションのセキュリティレビューの実施、アプリケーションの設計およびデモンストレーションプロセスへの情報セキュリティチームの参画、事前承認済みのセキュリティライブラリやパッケージの使用、および自動テストスイートの一環としてのセキュリティ機能のテストが含まれる。
+-   [疎結合なチーム](/capabilities/loosely-coupled-teams/):
+    他のサービスとのオーケストレーションを必要とせず、チームがオンデマンドでアプリケーションのテストとデプロイを行える組織構造。チーム構造と技術アーキテクチャは密接に関連している。疎結合なアーキテクチャを採用することで、チームはサポートやサービスを他のチームに依存することなく独立して作業でき、その結果、迅速に作業して組織に価値を提供することが可能になる。[2021 DORAレポート](/research/2021/dora-report/2021-dora-accelerate-state-of-devops-report.pdf#page=26)（p. 26）によれば、疎結合なアーキテクチャは継続的デリバリーの成功における最も強力な予測因子の一つであり、信頼性目標を達成しているエリートチームは、パフォーマンスの低いチームに比べて、このようなアーキテクチャを採用している確率が3倍高い。
+-   [ツール選択をチームに委ねる](/capabilities/teams-empowered-to-choose-tools/):
+    使用するツールを選択できるチームは、継続的デリバリーにおいてより高い成果を上げる。実務者が効果的に活動するために何が必要かを、実務者以上に熟知している者はいない。
+-   [継続的インテグレーション (CI)](/capabilities/continuous-integration/):
+    コードが定期的にチェックインされ、各チェックインがリグレッションを検出するための一連の迅速なテストをトリガーし、開発者が即座にそれを修正するという開発プラクティス。CIプロセスは、最終的にデプロイおよびリリースされる正準ビルドとパッケージを作成する。
+-   [継続的テスト](/capabilities/test-automation/):
+    *開発完了*後の別フェーズとしてではなく、ソフトウェアデリバリーライフサイクル全体を通じてテストを行うこと。継続的テストでは、開発者とテスターが密接に連携して作業する。ハイパフォーマーはテスト駆動開発を実践し、10分未満でテストからフィードバックを得て、テストスイートを継続的にレビューし改善している（例えば、欠陥をより適切に検出し、複雑性を抑制するため）。
+-   [バージョン管理](/capabilities/version-control/):
+    アプリケーションコード、アプリケーション設定、システム設定、および環境のビルドと設定を自動化するためのスクリプトを含む、すべてのプロダクションアーティファクトに対して、GitやSubversionなどのバージョン管理システムを使用すること。
+-   [テストデータ管理](/capabilities/test-data-management/):
+    効果的なプラクティスには、テストスイートを実行するための十分なデータの確保、必要なデータをオンデマンドで取得できる能力、およびデータが実行可能なテスト数を制限しないことが含まれる。自動化テストの実行に必要なテストデータの量は、可能な限り最小限に抑えるべきであることに留意されたい。
+-   [包括的なモニタリングとオブザーバビリティ](/capabilities/monitoring-and-observability/): チームがシステムの健全性を把握できるようにする。効果的なソリューションは、ユーザーが体感するシステム状態を含む事前定義されたメトリクスのモニタリングを可能にするとともに、エンジニアがシステムをインタラクティブにデバッグし、出現しつつある特性やパターンを探索できるようにする。
+-   [プロアクティブな通知](/capabilities/proactive-failure-notification/):
+    システムの健全性をモニタリングし、チームが問題を未然に検出して軽減できるようにすること。
+-   [データベース変更管理](/capabilities/database-change-management): データベースの変更がチームの足かせにならないためには、いくつかの主要なプラクティスに従う必要がある。具体的には、データベースの変更をスクリプトとしてバージョン管理に保存し（かつ、これらの変更をプロダクションアプリケーションの変更と同様に管理する）、ソフトウェアデリバリーライフサイクルに関わるすべての関係者（エンジニアを含む）がデータベースの変更を可視化できるようにし、アプリケーションの変更に伴いデータベースの変更が必要になった場合にはすべての関係者とコミュニケーションを取ることである。
+-   [コードの保守性](/capabilities/code-maintainability): 開発者が、他者が保守しているコードを容易に変更でき、コードベースの中から例を見つけやすく、他者のコードを再利用でき、さらに自身のコードを壊すことなく依存関係の新しいバージョンを追加、アップグレード、移行できるシステムおよびツール。
+
+継続的デリバリーは、継続的インテグレーションと組み合わせて
+*CI/CD*と略されることが多いが、研究によれば、継続的インテグレーションは継続的デリバリーを実現するための要素の一つに過ぎない。信頼性が高くリスクの低いリリースを実現するには、ソフトウェア開発者だけでなく、ソフトウェアデリバリープロセスに関わるすべての関係者が密接に連携する必要がある。また、チームは新しい働き方を取り入れ、新たなスキルを習得する必要がある。
+
+## 継続的デリバリー導入におけるよくある落とし穴
+
+一部の組織では、既存のデプロイプロセスの頻度を上げるだけで継続的
+デリバリーを導入できると誤解している。しかし、
+継続的デリバリーを推進する技術的な能力を実装するには、通常、
+プロセスやアーキテクチャの大幅な変更が必要となる。プロセスやアーキテクチャを改善せずに
+デプロイ頻度だけを高めると、失敗率の上昇やチームの疲弊を招く
+可能性が高い。
+
+継続的デリバリーに関する多くの解説では、バージョン管理から本番環境へ
+変更を届けるデプロイパイプラインなどの、ツールやパターンに焦点が当てられている。
+しかし、本ドキュメントで説明する必要な技術的プラクティスやプロセスの変更を
+実施せずに最新のツールを導入しただけでは、期待される効果は得られない。
+
+以下の図は、DORAの調査で変革プログラムに典型的であると判明したJカーブを
+示している。Jカーブの底から脱却するには、チームは
+自動化やツールの導入に加え、プロセスの再設計と簡素化、アーキテクチャの改善、
+および能力とスキルの向上に取り組む必要がある。
+
+![2018年版 State of DevOps Reportによる、典型的な変革のJカーブの
+図。](./continuous-delivery-2.png)
+
+
+図中では、以下のステージがラベル付けされている：
+
+-   カーブの開始時点で、チームは変革に着手し、
+    クイックウィンを特定する。
+-   初期の改善段階では、自動化によってパフォーマンスの低いチームが
+    中程度のレベルへと向上する。
+-   効率の低下――Jカーブの底――においては、自動化によって
+    テスト要件が増加し、それらは手動で処理される。膨大な
+    技術的負債が進捗を妨げる。
+-   チームがカーブを脱し始めると、技術的負債と複雑性の増大により、
+    変更に伴う追加の手動コントロールやプロセスの階層が生じ、
+    作業速度が低下する。
+-   カーブの頂点では、絶え間ない改善活動が卓越した水準と
+    高いパフォーマンスをもたらす。ハイパフォーマーやエリートパフォーマーは、
+    専門知識を活用し、環境から学ぶことで生産性を向上させる。
+
+Jカーブの影響を軽減する有効な方法は、*バリューストリームマッピング*
+（VSM）を実施し、ボトルネックの影響を把握し予測することである。
+VSMでは、単一の変更がバージョン管理から本番環境へ移行する過程を
+確認する：
+
+1.  自動テストや手動テスト、セキュリティレビュー、変更管理、
+    本番リリースなど、各変更が経るさまざまなプロセスを検討する。
+1.  変更がバージョン管理からリリースされるまでの総時間を測定する。
+    各プロセスについて、以下を測定する：
+    -   プロセスのエンドツーエンドの実行にかかる実際の経過時間と、
+        付加価値時間（実際に作業が行われている時間）。
+    -   初回で正しく完了しなかったために作業が差し戻された時間の割合。
+        この指標は*完了率および正確性率*（%C/A）として知られている。
+
+バリューストリームマッピングを実施する目的は、プロセスにおける非効率性を特定することにある。チームとして、6か月後にバリューストリームがどのような状態であってほしいかを示す図を作成し、この将来像の実現に向けた取り組みにチームのリソースを割り当てる。付加価値時間に比べて経過時間が長いプロセスや、%C/Aが低いプロセスにおける障害を特定し、排除する。
+
+通常、デプロイメントパイプラインの実装の一環として、プロセスやアーキテクチャの大幅な再設計に取り組む必要がある。デプロイメントパイプラインはチェックインからリリースまでを網羅するため、複数のチームが連携することになる。すべてのチームから代表者がバリューストリームマッピングを実施し、将来像の一環として共通のツールチェーンとプロセス（例えば、テスト環境や本番環境へのデプロイに関するもの）について合意することが不可欠である。
+
+継続的デリバリーの実装は、達成したい成果を指針とした、継続的かつ日々の改善活動のプロセスである。ツールやパターンは有用だが、それはあくまでこの本質的な改善活動を支援するためのものである。
+
+## 継続的デリバリーの測定
+
+究極的に、継続的デリバリーの目的は、通常の営業時間内に低リスクでリリースを
+実施できるようにすることにある。デプロイやリリースを行うために、通常の営業時間外に
+作業する必要がないようにすることが目標であり、そのためこれは測定すべき重要な項目である。
+
+継続的デリバリーがどの程度うまく機能しているかは、得られる成果に
+反映される。以下の
+[DORAクイックチェック](/quickcheck/)
+を利用して、主要な継続的デリバリー指標における現状を確認できる。
+
+-   通常の変更と緊急の変更の両方におけるリードタイムの短縮。緊急の変更においても
+    通常のプロセスを利用することを目標とする。
+-   変更失敗率の低さ。
+-   障害やサービス品質の低下が発生した際の、サービス復旧までの時間の短さ。
+-   優先度の高い機能やバグ修正が適時にリリースされることを保証する
+    リリース頻度。
+
+本ドキュメントの冒頭で述べたように、継続的デリバリーの導入は、手戻りの
+削減、デプロイに伴う負担の軽減、および手戻りや計画外の作業に費やす
+時間の短縮にもつながるはずである。
+
+## 次のステップ
+
+-  他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://dora.dev)を参照。
+-  継続的デリバリーの詳細については、Martin Fowler 氏の
+    [Software delivery guide](https://martinfowler.com/delivery.html)を参照。
+-   Karen Martin 氏と Mike Osterling 氏による [*Value Stream Mapping: How to Visualize Work and Align Leadership for Organizational Transformation*](https://books.google.com/books/about/Value_Stream_Mapping_How_to_Visualize_Wo.html?id=ll7imAEACAAJ) を読む。
+-   当社の DevOps
+    [リサーチプログラム](/)を調べる。
+-   [DORAクイックチェック](/quickcheck/)
+    を受けて、業界全体と比較して自社がどのような状況にあるかを把握する。

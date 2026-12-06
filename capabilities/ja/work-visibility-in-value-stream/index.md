@@ -3,34 +3,136 @@ title: "Visibility of work in the value stream"
 date: 2023-03-24T12:54:18Z
 category: fast feedback
 draft: false
-headline: "Higher performanceをdriveするためにideaからcustomer outcomeまでのworkのflowをunderstandおよびvisualizeする。"
-summary: "Higher performanceをdriveするためにideaからcustomer outcomeまでのworkのflowをunderstandおよびvisualizeする。"
+headline: "より高いパフォーマンスを引き出すため、アイデアから顧客の成果に至る業務の流れを把握し、可視化する。"
+summary: "より高いパフォーマンスを引き出すため、アイデアから顧客の成果に至る業務の流れを把握し、可視化する。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/work-visibility-in-value-stream/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/work-visibility-in-value-stream/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/work-visibility-in-value-stream/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/work-visibility-in-value-stream/index.md` です（CC-BY-4.0）。
 
-*Visibility of work*は、teamsがbusinessからcustomersまでall the way throughのworkのflowのgood understandingを持っているextent、およびproductsとfeaturesのstatusを含むこのflowへのvisibilityを持っているかどうかをrepresentsします。Visibility of workはlean product managementをrepresentするwider groupのcapabilitiesの一部です。これらのcapabilitiesには[working in small batches](/capabilities/working-in-small-batches)、[team experimentation](/capabilities/team-experimentation)、および[visibility into customer feedback](/capabilities/customer-feedback)が含まれます。これらのcapabilitiesはsoftware delivery performanceとorganizational performance（profitability、market share、およびproductivityのtermsでmeasuredされる）の両方を予測します。
+*ワークの可視化*とは、チームがビジネスから顧客に至るまでのワークの流れを十分に把握しているか、また、プロダクトや機能のステータスを含め、この流れを可視化できているかを示すものである。ワークの可視化は、リーンプロダクトマネジメントを構成するより広範なケイパビリティ群の一部であり、これらのケイパビリティには、[スモールバッチでの開発](/capabilities/working-in-small-batches)、[チームによる実験](/capabilities/team-experimentation)、および[顧客フィードバックの可視化](/capabilities/customer-feedback)が含まれる。これらのケイパビリティは、ソフトウェアデリバリーのパフォーマンスと組織のパフォーマンス（収益性、市場シェア、生産性の観点から測定される）の両方を予測する指標となる。
 
-## How to implement work visibility
+## ワークの可視化を実現する方法
 
-このcapabilityにproficientなteamsは以下のcharacteristicsを持っています：
+このケイパビリティに習熟したチームには、次のような特徴がある。
 
-- Teamはideaからcustomerまでのbusinessを通じて**how work moves**をunderstandします。Productsまたはfeaturesを含む。
-- Teamは**flow of this work**へのvisibilityを持っています。
-- Workのflow、そのcurrent stateを含む、は**visual displays**またはdashboardsにshownされます。
-- Whole value stream全体のproduct development workの**flowについてのinformation**はreadily availableです。
+-   チームは、プロダクトや機能を含め、アイデアから顧客に至るまで、ビジネスの中で**ワークがどのように流れるか**を理解している。
+-   チームは、**このワークの流れ**を可視化できている。
+-   現在の状態を含むワークの流れが、**視覚的な表示**やダッシュボードに表示されている。
+-   バリューストリーム全体におけるプロダクト開発ワークの**流れに関する情報**が、容易に入手できる。
 
-### Use value stream mapping to understand how work flows
+### バリューストリームマッピングを活用して業務フローを把握する
 
-Productまたはfeature development value streamを通じてworkがmovesする方法をunderstandingすることはworkflowをimprovingするessential stepです。Useful techniqueは[*value stream mapping*](https://books.google.com/books/about/Value_Stream_Mapping_How_to_Visualize_Wo.html?id=ll7imAEACAAJ) (VSM)です。Product development value streamのevery partからのstakeholdersをgatheringすることによってvalue stream mapをcreateできます：business line、design、testing、QA、operations、およびsupport。Value streamを5から15 process blocksにbreakします。各blockで、performedされるactivityを、それをperformsするteamとともにrecordします。以下のdiagramにshownされるように：
+プロダクトや機能開発のバリューストリームにおいて業務がどのように流れているかを把握することは、ワークフローを改善する上で不可欠なステップである。有用な手法の一つに[*バリューストリームマッピング*](https://books.google.com/books/about/Value_Stream_Mapping_How_to_Visualize_Wo.html?id=ll7imAEACAAJ)（VSM）がある。プロダクト開発バリューストリームのあらゆる部門（事業部門、デザイン、テスト、QA、運用、サポート）からステークホルダーを集めて、バリューストリームマップを作成することができる。バリューストリームを5〜15個のプロセスブロックに分割する。各ブロックでは、以下の図に示すように、実施されるアクティビティと、それを担当しているチームを記録する。
 
-![Value stream showing 9 stages from customer to product deployment.](./work-visibility-in-value-stream-9-stages.svg)
+![顧客からプロダクトのデプロイまでの9つのステージを示すバリューストリーム](./work-visibility-in-value-stream-9-stages.svg)
 
-Source: [*Lean Enterprise*](https://www.oreilly.com/library/view/lean-enterprise/9781491946527/) (O'Reilly) by Jez Humble, Joanne Molesky, and Barry O'Reilly, 2014
+出典：
+[*Lean Enterprise*](https://www.oreilly.com/library/view/lean-enterprise/9781491946527/)
+(O'Reilly) Jez Humble, Joanne Molesky, Barry O'Reilly 著, 2014年
 
-Next、value stream内のworkのstateをanalyzeし、flowへのbarriersをdetermineするためのinformationをgatheringします。特に、各process blockのために、以下のkey metricsをmeasureします：
+次に、バリューストリーム内の業務の状態を分析し、フローの阻害要因を特定するための情報を収集する。特に、各プロセスブロックについて、以下の主要メトリクスを測定する。
 
--   **Lead time**: Processがpiece of workをacceptsするpointから、そのworkをnext downstream processにhands offするpointまでのtime。
--   **Process time**: Personがそれをperformingするすべての必要なinformationを持っている場合にsingle item of workをcompleteするのにtakesするtime。
+-   **リードタイム**：プロセスが作業項目を受け付けた時点から、その作業を下流の次のプロセスに引き渡すまでの時間。
+-   **プロセスタイム**：作業を行う担当者が、完了に必要なすべての情報とリソースを備え、中断なく作業できた場合に、単一の作業項目を完了させるのにかかる時間。
+-   **完了率および正確性 (%C/A)**：上流プロセスから受け取ったものが、手戻りを必要とせずにそのまま使用できる割合。
+
+この演習を実施する当日のプロセスの状態を、常にありのままに記録すること。人々が「こうあってほしい」と願う数値ではなく、実際のメトリクスを算出するように注意すること。
+
+以下の図に、最終的なアウトプットの例を示す。
+
+![各ステージに関するメモと全体のタイムラインを添えたバリューストリームの各ステージ](./work-visibility-in-value-stream-stages-with-notes-and-timeline.svg)
+
+出典：
+[*Lean Enterprise*](https://www.oreilly.com/library/view/lean-enterprise/9781491946527/)
+(O'Reilly) Jez Humble, Joanne Molesky, Barry O'Reilly 著, O'Reilly, 2014.
+
+品質の低い成果物を生み出し、その結果として後続工程で多大な手戻り（後続工程のブロックにおける低い %C/A に反映される）を必要とするプロセスブロックや、プロセス時間に対してリードタイムが長いプロセスがないか確認する。
+
+ステークホルダーと協力して、将来のある時点（例えば6か月後〜2年後）におけるバリューストリームの最適な状態を反映した「将来状態のバリューストリームマップ」を作成することが重要である。また、ステークホルダーは、現状の確認と進捗のレビューを行うため、定期的なスケジュール（例えば6か月ごと）でこの演習を再実施することに合意すべきである。
+
+VSMに関する詳細な解説は本ドキュメントの範囲外である。詳細については、Karen Martin および Mike Osterling 著の
+[*Value Stream Mapping: How to Visualize Work and Align Leadership for Organizational Transformation*](https://www.oreilly.com/library/view/value-stream-mapping/9780071828918/)
+を推奨する。
+
+### 作業の現状を可視化する
+
+VSMは、アイデアから顧客に至るまで、製品開発のバリューストリームを通じて作業がどのように流れるかを描写できる。しかし、この作業フローを継続的に可視化するには、より動的な視点が必要となる。ソフトウェア開発においては、カードウォールやストーリーボード、あるいは以下の図に示すようなカンバンボードを利用できる。
+
+![カンバンボード](./work-visibility-in-value-stream-kanban-board.svg)
+
+出典：ボードゲーム「Kanban for Ops」、Dominica DeGrandis、2013年。
+
+このような視覚的な表示手法の活用や、フローを管理するためのWIP制限の設定については、
+[WIP制限](/capabilities/wip-limits)
+および
+[ビジュアルマネジメント](/capabilities/visual-management)
+に関する記事で詳しく解説している。
+
+最後に、マッピングには各チームの責任範囲に関する情報に加え、リードタイム、デプロイ頻度、%C/Aといった主要メトリクスの統計データも含めるべきである。
+
+## ワークの可視化におけるよくある落とし穴
+
+ワークの可視化を実現する上での一般的な障壁には、以下のようなものがあります。
+
+-   **組織的なナレッジの状態を過大評価すること**。どのような組織においても、バリューストリーム全体を俯瞰できている人は存在しない。企業がバリューストリームマッピングに取り組む際は、バリューストリーム全体から関係者を集めて実施することが重要である。組織の他の部署で*実際に*何が起きているかを知り、驚くことは少なくない。
+
+-   **バリューストリーム全体をマッピングできていないこと**。アイデア（事業部門、プロダクトマーケティング部門、あるいは社内顧客など）から、IT運用、およびマッピング対象のプロダクトやサービスをサポートする担当者に至るまで、バリューストリーム全体をマッピングすることが重要である。その結果得られる可視性の向上とアライメント、そして共通認識は極めて価値がある。バリューストリーム全体をマッピングできないと、部分最適化に陥り、組織全体に影響を与える重要領域におけるプロセス改善の機会を逃すことになる。
+
+-   **改善すべき領域を誤ること**。ボトルネックになっていない領域の効率を改善しても、全体のリードタイムに大きな影響は与えず、かえって状況を悪化させることもある。もちろん企業はあらゆる領域で改善を図るべきだが、組織レベルの成果につながらない取り組みに多大な労力を投じても意味はない。
+
+-   **変更を行う権限を付与していないこと**。取り組みに関わる人々は、将来の状態を実現するために変更を加える権限を持っていなければならない。もしこれらの人々が組織内の他者を説得しなければならない状況であれば、その取り組みが成功する可能性は低い。
+
+さらに、[WIP制限](/capabilities/wip-limits)
+および
+[ビジュアルマネジメント](/capabilities/visual-management)
+に関する記事にある一般的な障壁についても確認してほしい。
+その多くはこの文脈においても当てはまる。
+
+## 作業の可視化を向上させる方法
+
+-   **ワークフローを可視化・記録するためのツールを提供する**。まずは
+    チームが、
+    [ビジュアルマネジメント](/capabilities/visual-management)
+    の掲示物を備え、プロセスの上流および下流の両方を含む、
+    自分たちに最も近いバリューストリームの区間における作業とその流れを
+    確認できるようにすることから始める。作業がプロセスを通過するのに
+    どれくらいの時間がかかるか、また、一度で正しく完了できず手戻りが
+    発生した頻度を記録する。これにより、チームレベルで改善を図るための
+    早期かつ最適な機会が見えてくる。
+
+-   **バリューストリームマップを作成する**。他のチームと協力して
+    バリューストリームマッピングを実施し、アイデアから顧客の成果に至るまで
+    作業がどのように流れるかを明らかにし、各プロセスブロックのVSM指標
+    （リードタイム、プロセスタイム、%C/A）を報告する。チームに将来状態の
+    バリューストリームマップを作成させ、その実現に向けて取り組む。
+
+-   **成果物を共有する**。これらの取り組みで得られた成果物が
+    組織内の全員が閲覧可能であり、少なくとも年に一度は更新されるように
+    する。
+
+## 作業の可視化を測定する方法
+
+バリューストリームにおける作業に対するチームの可視化の有効性を
+判断するには、以下の質問を投げかけてみる。
+
+-   組織内の誰でも閲覧できる、最新または直近のバリューストリームマップが
+    あるか？
+-   組織内の全員が、自分が取り組んでいる内容と作業状況を示す
+    ビジュアルディスプレイを確認できるか？
+-   リードタイムや%C/Aなどの指標に関する統計データがチームで利用できるか？
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)をご覧ください。
+-   カレン・マーティンとマイク・オスターリング著の書籍
+    [*Value Stream Mapping: How to Visualize Work and Align Leadership for Organizational Transformation*](https://www.oreilly.com/library/view/value-stream-mapping/9780071828918/)を
+    お読みください。
+-   デビッド・アンダーソン著の書籍
+    [*Kanban: Successful Evolutionary Change for Your Technology Business*](https://books.google.com/books/about/Kanban.html?id=RJ0VUkfUWZkC)を
+    お読みください。
+-   当社の DevOps
+    [リサーチプログラム](/)をご覧ください。
+-   [DORA クイックチェック](/quickcheck/)を
+    受けて、業界全体と比較して自社がどのような状況にあるかを把握してください。

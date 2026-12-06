@@ -3,51 +3,107 @@ title: "Monitoring systems to inform business decisions"
 date: 2023-03-25T16:35:37Z
 category: fast feedback
 draft: false
-headline: "Infrastructure platforms、middleware、およびapplication tier全体でmonitoringをimproveし、developersにfast feedbackをprovideできるようにする。"
-summary: "Infrastructure platforms、middleware、およびapplication tier全体でmonitoringをimproveし、developersにfast feedbackをprovideできるようにする。"
+headline: "インフラストラクチャプラットフォーム、ミドルウェア、およびアプリケーション層にわたるモニタリングを改善し、開発者に迅速なフィードバックを提供できるようにする。"
+summary: "インフラストラクチャプラットフォーム、ミドルウェア、およびアプリケーション層にわたるモニタリングを改善し、開発者に迅速なフィードバックを提供できるようにする。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/monitoring-systems/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/monitoring-systems/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/monitoring-systems/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/monitoring-systems/index.md` です（CC-BY-4.0）。
 
-Monitoringは、business decisionsをguideするためにapplicationsとinfrastructureをtrackするためにinformationをcollecting、analyzing、およびusingするprocessです。Monitoringはkey capabilityです。なぜならそれはsystemsとworkへのinsightをgivesするからです。Properlyにimplementedされた場合、monitoringはまたrapid feedbackをgivesするので、software development lifecycleのearlyにproblemsをquicklyにfindおよびfixできます。
+モニタリングとは、ビジネス上の意思決定の指針とするために、アプリケーションやインフラストラクチャを追跡し、情報を収集・分析・活用するプロセスのことである。
+モニタリングは、システムや業務に関するインサイトを得られるため、極めて重要な機能である。適切に実装すれば、迅速なフィードバックが得られるため、ソフトウェア開発ライフサイクルの早い段階で問題を迅速に特定し、修正することができる。
 
-Monitoringはまた、software developmentとdelivery pipelineの他のareasの人々、およびbusinessの他のpartsにsystemsについてのinformationをcommunicateするのを助けます。Operationsでdownstreamにacquiredされたknowledgeは、developmentやproduct managementなどのupstream teamsにintegratedされるかもしれません。例えば、data storeとしてNoSQL databaseを使用するhighly scalable applicationをoperatingすることからgainedされたknowledgeは、similar applicationをbuildするときにdevelopersのためのvaluable informationになり得ます。
+また、モニタリングは、ソフトウェア開発およびデリバリーパイプラインの他の領域の担当者や、ビジネスの他の部門に対して、システムに関する情報を伝える際にも役立つ。運用の下流工程で得られた知見は、開発やプロダクトマネジメントなどの上流チームに統合されることもある。例えば、データストアとしてNoSQLデータベースを使用する、高度にスケーラブルなアプリケーションの運用から得られた知見は、同様のアプリケーションを構築する開発者にとって貴重な情報となり得る。
 
-このknowledge transferは、production issue、deployment error、またはcustomer usage patternsからstemするかどうかにかかわらず、teamsがlearningsをquicklyにidentifyすることをallowsします。その後、これらのlearningsをorganization全体でshareして、人々とsystemsがimproveするのを助けることができます。
+このような知見の共有により、チームは本番環境での問題、デプロイ時のエラー、あるいは顧客の利用パターンなど、どのような要因によるものであっても、学びを迅速に特定できる。そして、これらの学びを組織全体で共有することで、人とシステムの双方の改善につなげることができる。
 
-## How to implement monitoring
+## モニタリングの実装方法
 
-以下のelementsはeffective monitoringのkeyです：
+効果的なモニタリングを実現するには、以下の要素が重要となる。
 
-- Value chain全体のkey areasからのdataのcollecting、application performanceとinfrastructureを含む。
-- Business decisionsをmakeするためにcollected dataをusingすること。
+-   アプリケーションのパフォーマンスやインフラストラクチャを含む、バリューチェーン全体の主要な領域からデータを収集すること。
+-   収集したデータを活用してビジネス上の意思決定を行うこと。
 
-### Collecting data
+### データの収集
 
-Dataをよりeffectivelyにcollectするために、development work、testing、QA、およびIT operationsへのvisibilityをgiveするmonitoring solutionsをimplementすべきです。Homegrown servicesまたはmanaged servicesのいずれかとして。Functionとbusinessにappropriateなmetricsをchooseすることをsureにしてください。
+より効果的にデータを収集するには、開発作業、テスト、QA、およびIT運用の可視性を確保できるモニタリングソリューションを、自社開発サービスまたはマネージドサービスとして導入すべきである。その際、機能およびビジネスに適したメトリクスを選択するようにすること。
 
-### Using data to make business decisions
+### データを活用したビジネス上の意思決定
 
-Collected dataをtransformおよびvisualizeするとき、それをdifferent audiencesにaccessibleにし、彼らがdecisionsをmakeするのを助けます。例えば、operations dataをupstreamにshareしたいかもしれません。また、このdataをreportsとbriefingsにappropriateにintegrateし、informed business decisionsをmakeするためにmeetingsでそれをuseできます。この場合、*appropriate*はrelevant、timely、accurate、およびeasy to understandを意味します。
+収集したデータを変換・可視化することで、さまざまな関係者がデータを利用しやすくなり、意思決定を支援することができる。例えば、運用データを上流に共有したい場合があるだろう。また、必要に応じてこのデータをレポートやブリーフィングに組み込み、会議で活用することで、根拠に基づいたビジネス上の意思決定を行うことができる。ここでの「適切」とは、関連性があり、タイムリーで、正確であり、かつ理解しやすいことを意味する。
 
-これらのmeetingsで、dataにfamiliarでない人々がそれがdiscussionにどのようにpertainsし、makeされるdecisionsをどのようにinformできるかをunderstandするのを助けるために、contextもprovideすることをsureにしてください。例えば、以下のquestionsにanswerする方法を知りたいかもしれません：
+こうした会議では、データに馴染みのない人々が、それが議論にどのように関連し、どのような意思決定の根拠となるかを理解できるよう、必ず背景情報も提供すること。例えば、以下のような質問にどう答えるべきかを考えておくとよい。
 
-- これらのvaluesはrelativelyにhighまたはlowですか？
-- それらはexpectedですか？
-- Changesをanticipateしますか？
-- このdataはhistorical reportsとどのようにdifferentですか？
-- Technologyまたはinfrastructureがinterestingまたはnon-obviousな方法でnumbersにimpactしましたか？
+-   これらの数値は相対的に高いのか、それとも低いのか？
+-   これらは想定通りか？
+-   変化が予想されるか？
+-   このデータは過去のレポートとどう異なるのか？
+-   テクノロジーやインフラストラクチャが、数値に興味深い、あるいは一見して分かりにくい形で影響を与えてはいないか？
 
-## Common pitfalls in monitoring
+## モニタリングにおけるよくある落とし穴
 
-以下のpitfallsはmonitoring systemsのときにcommonです：
+システムをモニタリングする際、以下のような落とし穴がよく見られます。
 
--   **Monitoring reactively**。例えば、systemがdownしたときにのみalertedされるが、systemがcritical thresholdsにapproachesするときにalertするのを助けるためにmonitoring dataをusingしないこと。
+-   **事後対応的なモニタリング**。例えば、システムがダウンした時にのみ
+    アラートを受け取るだけで、システムがクリティカルな閾値に近づいた際に
+    アラートを出すためにモニタリングデータを活用していないケース。
 
--   **Monitoring too small a scope**。例えば、full software developmentとdelivery pipelineではなく1つまたは2つのareasをmonitoringすること。このpitfallはmetricsをhighlightsし、measuredされるareasのみにfocusingし、それはmonitorするoptimal areasではないかもしれません。
+-   **監視範囲が狭すぎること**。例えば、ソフトウェア開発およびデリバリー
+    パイプライン全体ではなく、1つか2つの領域のみをモニタリングするケース。
+    この落とし穴は、測定対象となった領域にのみメトリクスが集中し、
+    それが必ずしも最適な監視対象とは限らないことを浮き彫りにします。
 
--   **Focusing on local optimizations**。例えば、broader infrastructureがsame improvementからbenefitできるかどうかをevaluatingすることなく、1つのserviceのstorage needsのためのresponse timeをreducingすることにfocusingすること。
+-   **局所的な最適化に注力すること**。例えば、より広範なインフラストラクチャでも
+    同様の改善によるメリットが得られるかを検討せずに、特定のサービスの
+    ストレージ要件に対するレスポンス時間の短縮にのみ注力するケース。
 
--   **Monitoring everything**。Systemのeverythingについてdataをcollectingおよびreportingすることによって、over-alertingまたはdataにdrowningするriskをrunします。Monitoringへのthoughtful approachはkey areasにattentionをdrawするのを助けることができます。
+-   **あらゆるものをモニタリングすること**。システムのあらゆるデータを収集し
+    レポートすると、過剰なアラートが発生したり、データに埋もれたりする
+    リスクがあります。モニタリングに対して思慮深いアプローチを取ることで、
+    重要な領域に焦点を絞ることができます。
+
+## モニタリングを改善する方法
+
+モニタリングの効果を高めるには、主に以下の2つの領域に重点を置いて
+取り組むことをおすすめします。
+
+1.  **バリューチェーン全体の主要領域からデータを収集する。**
+
+    収集したデータを分析し、ギャップ分析を行うことで、
+    組織にとって適切なデータを収集できているかを確認できます。
+
+1.  **収集したデータを活用してビジネス上の意思決定を行う。**
+
+    収集するデータは組織全体に価値をもたらすものであるべきであり、
+    選定するメトリクスは組織にとって有意義なものである必要があります。
+    有意義なデータは、DevOpsから財務まで、多くのチームで活用できます。
+
+    また、モニタリング情報を表示するための適切な媒体を
+    見つけることも重要です。情報の用途に応じて、提示方法の
+    選択も異なります。リアルタイムダッシュボードはDevOpsチームにとって
+    最も有用かもしれませんが、長期間にわたって測定されるメトリクスには、
+    定期的に作成されるビジネスレポートが役立つでしょう。
+
+    最も重要なのは、データが利用可能であり、共有され、
+    意思決定の指針として活用されるようにすることです。まずは共有スプレッドシートから始めるのが精一杯であれば、それを利用してください。その後、高度なダッシュボードへと移行すればよいのです。「完璧」を求めて「十分に良い」状態を妨げないようにしましょう。
+
+## モニタリングの測定方法
+
+効果的なモニタリングは、ソフトウェアの開発およびデリバリーにおけるパフォーマンス向上を後押しする。しかし、モニタリングの有効性を測定するための仕組みをシステムに実装するのは困難な場合がある。システムからどの程度のデータが収集されているか、またそのデータの種類を自動的に測定することはできても、そのデータが実際に活用されているか、あるいはどこで活用されているかを把握するのはより難しい。
+
+組織におけるモニタリングの有効性を評価するために、以下の記述に対して人々がどこまで同意または反対するかを検討してほしい。
+
+-   アプリケーションパフォーマンスモニタリングツールのデータが、ビジネス上の意思決定に活用されている。
+-   インフラストラクチャモニタリングツールのデータが、ビジネス上の意思決定に活用されている。
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)を参照してほしい。
+- 
+    [Site Reliability Engineering (SRE) の書籍](https://landing.google.com/sre/books/)を読んでほしい。
+-   DORAの
+    [研究プログラム](/)について詳しく見てほしい。
+- 
+    [DORA クイックチェック](/quickcheck/)
+    を受けて、業界全体と比較して自社がどのような状況にあるかを把握してほしい。

@@ -5,45 +5,126 @@ slug: test-data-management
 core: true
 category: fast feedback
 draft: false
-headline: "Testingのためのfast、secure data accessをprovideするapproachesとともにtest dataをeffectivelyにmanagingするためのright strategiesをunderstandする。"
-summary: "Test dataのmanagementはautomated testingのincreasingly importantな部分です。Effective practicesには、test suiteをrunするためのadequate dataを持っていること、必要なdataをon demandにacquireする能力、およびdataがrunできるtestsのnumberをlimitingしないことが含まれます。Teamsがpossibleな限り、automated testsをrunするために必要なtest dataのamountをminimizeすべきであることをcautionします。"
+headline: "テストデータを効果的に管理するための適切な戦略と、テスト向けに高速かつ安全なデータアクセスを実現する手法を理解する。"
+summary: "テストデータの管理は、自動テストにおいてますます重要性を増している。効果的なプラクティスとしては、テストスイートを実行するための十分なデータを確保すること、必要なデータをオンデマンドで取得できること、そしてデータが実行可能なテスト数の制約にならないことなどが挙げられる。自動テストの実行に必要なテストデータの量は、可能な限り最小限に抑えるよう留意されたい。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/test-data-management/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/test-data-management/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/test-data-management/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/test-data-management/index.md` です（CC-BY-4.0）。
 
-[Automated testing](/capabilities/test-automation)はmodern software delivery practicesのkey componentです。Comprehensive setのunit、integration、およびsystem testsをexecuteする能力は、appまたはserviceがexpectedされるようにbehavesし、productionにsafelyにdeployできることをverifyするためにessentialです。Testsがrealistic scenariosをvalidatingしていることをensureするために、testsにrealistic dataをsupplyすることがcriticalです。
+[自動テスト](/capabilities/test-automation)
+は、現代のソフトウェアデリバリープラクティスにおける重要な要素である。ユニットテスト、統合テスト、システムテストを網羅的に実行できる能力は、
+アプリやサービスが期待通りに動作し、本番環境へ安全にデプロイできることを
+検証する上で不可欠である。テストで現実的なシナリオを検証するためには、
+テストに現実的なデータを提供することが極めて重要である。
 
-Test dataは重要です。なぜならそれはmanualとautomated testsを含むtest suite全体のすべてのkindsのtestsによってrequiredされるからです。Good test dataはcommonまたはhigh value user journeysをvalidateし、edge casesをtestし、defectsをreproduceし、errorsをsimulateすることをletsします。
+テストデータが重要なのは、手動テストや自動テストを含む、
+テストスイート全体のあらゆる種類のテストで必要となるためである。優れたテストデータがあれば、
+一般的または価値の高いユーザージャーニーの検証、エッジケースのテスト、不具合の再現、
+およびエラーのシミュレーションが可能になる。
 
-しかし、test dataをeffectivelyにuseおよびmanageすることはhardです。Test scopeの外でdefinedされたdataへのover-relianceはtestsをbrittleにし、maintenance costsをincreaseできます。External data sourcesへのdependenciesはdelaysをintroduceし、test performanceにimpactできます。Production dataをcopyingすることはsensitive informationをcontainするかもしれないためにriskをintroducesします。これらのchallengesにaddressするために、test dataをcarefullyかつstrategicallyにmanageする必要があります。
+しかし、テストデータを効果的に活用・管理することは困難である。テストスコープ外で定義されたデータに過度に依存すると、
+テストが脆弱になり、メンテナンスコストが増大する可能性がある。外部データソースへの依存は、
+遅延を招き、テストパフォーマンスに影響を及ぼすことがある。本番データのコピーは、
+機密情報が含まれている可能性があるため、リスクを伴う。これらの課題に対処するには、
+テストデータを慎重かつ戦略的に管理する必要がある。
 
-## How to implement test data management
+## テストデータ管理の実装方法
 
-[DORA](https://dora.dev)によってdoneされたanalysisは、successful teamsが以下のcore principlesでtest data managementにapproachすることを示しています：
+[DORA](https://dora.dev)
+による分析では、成功しているチームは以下のような
+基本原則に基づいてテストデータ管理に取り組んでいることが示されている。
 
-- Adequate test dataはfull automated test suitesをrunするためにavailableです。
-- Automated test suitesのためのtest dataはon demandにacquiredできます。
-- Test dataはteamsがrunできるautomated testsをlimitまたはconstrainしません。
+-   完全な自動テストスイートを実行するための十分なテストデータが利用可能である。
+-   自動テストスイート用のテストデータをオンデマンドで取得できる。
+-   テストデータが、チームが実行できる自動テストを制限したり制約したりすることがない。
 
-Test data management processesをimproveするために、すべてのdevelopment teamsでこれらのconditionsの各々をmeetするようにstriveします。これらのpracticesはまたoverall [test automation](/capabilities/test-automation)と[continuous integration](/capabilities/continuous-integration) capabilitiesにpositivelyにcontributeできます。
+テストデータ管理プロセスを改善するために、すべての開発チームにおいて
+これらの条件をそれぞれ満たすよう努めてほしい。これらのプラクティスは、
+全体的な
+[テスト自動化](/capabilities/test-automation)
+および
+[継続的インテグレーション](/capabilities/continuous-integration)
+の能力向上にも寄与する。
 
-## Common pitfalls in test data management
+## テストデータ管理におけるよくある落とし穴
 
-Test dataをmanagingすることはhardです。以下のpitfallsはtest data managementでcommonです：
+テストデータの管理は困難な場合がある。テストデータ管理において
+よく見られる落とし穴は以下の通りである。
 
-- Testingでのdataへのover-reliance。特に、unit testsはtestのexternalなdataまたはstateにdependすべきではありません。
-- Relevantまたはimportant portionsをidentifyingするのではなく、production databaseのfull copyをusingすること。
-- Sensitive dataをmaskingまたはhashingしないこと。
-- Out of dateまたはもはやrelevantでないdataにrelyingすること。
+-   テストにおけるデータへの過度な依存。特に、ユニットテストは
+    テスト外部のデータや状態に依存すべきではない。
+-   関連部分や重要な部分を特定せず、本番データベースの完全なコピーを使用すること。
+-   機密データのマスキングやハッシュ化を行わないこと。
+-   古くなった、あるいは関連性のないデータに依存すること。
 
-## Ways to improve test data management
+## テストデータ管理を改善する方法
 
-以下のpracticesはtest dataをよりeffectivelyかつefficientlyにuseするのをhelpできます：
+以下のプラクティスを実践することで、テストデータをより効果的かつ
+効率的に活用できるようになる。
 
-1.  **Favor unit tests**。Unit testsは互いとtestedされているcodeを除くsystemの任意の他のpartからindependentであるべきです。Unit testsはexternal dataにdependすべきではありません。[Test automation pyramid](https://martinfowler.com/articles/practical-test-pyramid.html#TheTestPyramid)によってdefinedされるように、unit testsはtestsのmajorityをmake upすべきです。Well-designed codebaseに対してrunするwell-written unit testsはhigher-level testsよりもtriageするのがmuch easierでmaintainするのがcheaperです。Unit testsのcoverageをincreasingすることはexternal dataをconsumeするhigher-level testsへのrelianceをminimizeするのをhelpできます。
+1.  **ユニットテストを優先する**。ユニットテストは互いに、また
+    テスト対象のコード以外のシステムのいかなる部分からも独立している必要がある。ユニットテストは
+    外部データに依存してはならない。[テスト自動化ピラミッド](https://martinfowler.com/articles/practical-test-pyramid.html#TheTestPyramid)
+    で定義されている通り、ユニットテストがテストの大部分を占めるべきである。適切に設計された
+    コードベースに対して実行される質の高いユニットテストは、上位レベルのテストよりもトリアージが
+    はるかに容易で、メンテナンスコストも低い。ユニットテストのカバレッジを高めることで、
+    外部データを利用する上位レベルのテストへの依存を最小限に抑えることができる。
 
-    ![Test automation pyramid.](test-automation-pyramid.svg)
+    ![テスト自動化ピラミッド.](test-automation-pyramid.svg)
 
-1.  **Minimize reliance on test data**。Test dataはcarefulで...
+1.  **テストデータへの依存を最小限に抑える**。テストデータには、細心の注意を払った
+    継続的なメンテナンスが必要である。APIやインターフェースが進化するにつれ、関連する
+    テストデータの更新や再作成が必要になる。このプロセスはコストとなり、チームの
+    開発速度に悪影響を及ぼす可能性がある。したがって、自動テストの実行に必要な
+    テストデータの量を最小限に抑えることが推奨される。
+1.  **テストデータを分離する**。制御された入力と、実際の出力と比較可能な期待出力が
+    定義された、明確に規定された環境でテストを実行する。特定のテストで使用される
+    データがそのテストに明示的に関連付けられており、他のテストやプロセスによって
+    変更されないようにする。可能な限り、テストはセットアップの一環として、
+    アプリケーションのAPIを使用して必要な状態を自ら作成すべきである。テストデータの
+    分離は、テストを並列実行するための前提条件でもある。
+1.  **データベースに保存されたテストデータへの依存を最小限に抑える**。データベースに
+    保存されたテストデータのメンテナンスは、特に以下の理由から困難な場合がある。
+    1.  **テストの分離不足**。データベースはデータを永続的に保存するため、明示的に
+        リセットしない限り、データへの変更はテストをまたいで保持される。テスト入力の
+        信頼性が低下するとテストの分離がより困難になり、並列化を妨げる要因となる。
+    1.  **パフォーマンスへの影響**。実行速度は自動テストにおける重要な要件である。
+        データベースとのやり取りは、通常、ローカルに保存されたデータとのやり取りよりも
+        低速で煩雑である。適宜、インメモリデータベースの利用を検討すること。
+1.  **テストデータを容易に利用できるようにする**。本番環境のデータベース全体のコピー
+    に対してテストを実行することはリスクを伴う。データのリフレッシュには手間と時間が
+    かかる場合があり、その結果、データが古くなる可能性がある。また、本番データには
+    機密情報が含まれていることもある。代わりに、テストに必要な関連データセクションを
+    特定し、これらのセクションを定期的にエクスポートして、テストから容易に利用できるように
+    する。
+
+## テストデータ管理の測定方法
+
+テストデータ管理のアプローチを進化させるにあたっては、前述の基本原則に照らして
+進捗を測定することが重要です。
+
+1.  **完全な自動テストスイートを実行するための十分なテストデータが利用可能である**。
+    これは、開発者やテスターがテストスイートで使用するデータの管理や操作に
+    どれだけの時間を費やしているかを追跡することで測定できます。また、
+    知覚的な指標（つまりアンケート）を用いて、チームが業務に十分なデータを
+    保有しているか、あるいはそれが制約になっていると感じているかを確認することでも把握できます。
+1.  **自動テストスイート用のテストデータをオンデマンドで取得できる**。これは、
+    利用可能な主要データセットの割合、それらのデータセットへのアクセス頻度、
+    および更新頻度によって測定できます。
+1.  **テストデータが、チームが実行できる自動テストを制限したり制約したりしない**。これは、
+    追加のテストデータを取得する必要なく実行できる自動テストの数で測定できます。また、
+    知覚的な指標（つまりアンケート）を用いて、テストデータが自動テスト活動を
+    制限していると感じているかをチームに確認することでも把握できます。
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)をご覧ください。
+-   テストと CI/CD がどのように
+    [本番環境へのバグ混入を防ぐ](https://cloud.google.com/blog/products/application-development/release-with-confidence-how-testing-and-cicd-can-keep-bugs-out-of-production)のに役立つかをご確認ください。
+-   DORAの
+    [研究プログラム](/)をご覧ください。
+- 
+    [DORA クイックチェック](/quickcheck/)
+    を受けて、業界全体と比較して自社がどのような状況にあるかを把握してください。

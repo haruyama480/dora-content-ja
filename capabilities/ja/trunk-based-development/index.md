@@ -5,72 +5,148 @@ slug: trunk-based-development
 core: false
 category: fast flow
 draft: false
-headline: "Trunk-based development practicesでmerge-conflictの煩わしさを防ぐ。"
-summary: |
-    Code repository内のactive branchesの数を最小化すること；branchesとforksの寿命が非常に短い（例：1日未満）後に`main`にmergeされること；application teamsがmerging conflicts、code freezes、stabilization phasesのために誰もcodeをcheck inできずpull requestsを行えない"code lock" periodsをほとんどまたは全く持たないこと。
+headline: "トランクベース開発の手法で、マージコンフリクトの手間を防ごう。"
+summary: "コードリポジトリにおけるアクティブなブランチ数を最小限に抑えること、ブランチやフォークの寿命が`main`にマージされるまで極めて短い（例：1日未満）こと、そしてマージコンフリクトやコードフリーズ、安定化フェーズにより、誰もコードをチェックインしたりプルリクエストを行ったりできない「コードロック」期間がアプリケーションチームにほとんど、あるいは全くないことが特徴である。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/trunk-based-development/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/trunk-based-development/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/trunk-based-development/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/trunk-based-development/index.md` です（CC-BY-4.0）。
 
-Developer teamsがversion controlを使って一緒に作業する主なパターンは2つあります。1つは*feature branches*を使用することです。ここでは、developerまたはdevelopersのグループが通常trunk（*main*または*mainline*とも呼ばれる）からbranchを作成し、buildingしているfeatureが完了するまでそのbranchで孤立して作業します。Teamがfeatureをready to goとみなしたとき、feature branchをtrunkにmergeします。
+開発チームがバージョン管理を用いて連携する際の主なパターンは2つある。1つは*フィーチャーブランチ*を用いる方法で、開発者または開発者グループが通常トランク（*main* または *mainline* とも呼ばれる）からブランチを作成し、開発中の機能が完成するまでそのブランチで独立して作業を行う。チームがその機能の準備が整ったと判断した時点で、フィーチャーブランチをトランクにマージする。
 
-2つ目のパターンは*trunk-based development*として知られており、各developerが自分の[workをsmall batchesに分割](/capabilities/working-in-small-batches)し、そのworkを少なくとも1日に1回（潜在的に数回）trunkにmergeします。これらのアプローチの主な違いはscopeです。Feature branchesは通常複数のdevelopersを巻き込み、数日または数週間の作業を要します。対照的に、trunk-based developmentのbranchesは通常数時間を超えることはなく、多くのdevelopersが頻繁に個々のchangesをtrunkにmergeします。
+2つ目のパターンは*トランクベース開発*と呼ばれ、各開発者が自身の[作業を小さなバッチに分割し](/capabilities/working-in-small-batches)、その作業を1日に少なくとも1回（場合によっては数回）トランクにマージする。これらのアプローチの主な違いはスコープにある。フィーチャーブランチは通常、複数の開発者が関わり、数日あるいは数週間の作業を要する。対照的に、トランクベース開発におけるブランチは通常数時間以内に収まり、多くの開発者が個々の変更を頻繁にトランクにマージする。
 
-以下の図は、典型的なtrunk-based developmentのtimelineを示しています：
+以下の図は、典型的なトランクベース開発のタイムラインを示している。
 
-![Timelines for versions 1.0 and 1.1, showing a bug fix merged from version 1.0 into the trunk for version 1.1.](trunk-based-development-typical-trunk-timeline.svg)
+![バージョン1.0と1.1のタイムライン。バージョン1.0からバージョン1.1のトランクへバグ修正がマージされている様子を示している。](trunk-based-development-typical-trunk-timeline.svg)
 
-Trunk-based developmentでは、developersはcodeを直接trunkにpushします。Release branches—codeがrelease readyになったときのsnapshots—で行われたchangesは、通常可能な限り早くtrunkにmergeされます（下向きの矢印で示されています）。このアプローチでは、bug fixesをcherry pickしてreleasesにmergeしなければならない場合（上向きの矢印で示されています）がありますが、これらの場合はtrunkでの新しいfeaturesのdevelopmentほど頻繁ではありません。1日に複数回releasesが行われる場合、release branchesは全く必要ありません。なぜならchangesを直接trunkにpushしてそこからdeployできるからです。Trunk-basedアプローチの主なbenefitの1つは、merging eventsのcomplexityを減らし、より少ないdevelopment linesとsmallかつfrequentなmergesによってcodeをcurrentに保つことです。
+トランクベース開発では、開発者はコードを直接トランクにプッシュする。リリースブランチ（リリース準備が整った時点のコードのスナップショット）で行われた変更は、通常、可能な限り速やかにトランクにマージされる（下向きの矢印で表示）。このアプローチでは、バグ修正をチェリーピックしてリリースにマージしなければならないケース（上向きの矢印で表示）もあるが、こうしたケースはトランクでの新機能開発ほど頻繁ではない。1日に複数回のリリースが行われる場合は、変更を直接トランクにプッシュしてそこからデプロイできるため、リリースブランチは一切不要となる。トランクベースアプローチの主な利点は、開発ラインを減らし、小規模かつ頻繁なマージを行うことで、マージ作業の複雑さを軽減し、コードを最新の状態に保てる点にある。
 
-対照的に、以下の図は典型的なnon-trunk-based development styleを示しています：
+対照的に、以下の図は典型的な非トランクベースの開発スタイルを示している。
 
-![Timelines for multiple long-lived branches, showing complex merge paths and many points at which merge conflicts can slow product release.](trunk-based-development-typical-non-trunk-timeline.svg)
+![長期間維持される複数のブランチのタイムライン。複雑なマージパスと、マージコンフリクトによって製品リリースが遅れる可能性のある箇所が多数示されている。](trunk-based-development-typical-non-trunk-timeline.svg)
 
-このアプローチでは、developersはlong-lived branchesにchangesを行います。これらのchangesは、trunk-based developmentと比較してより大きくより複雑なmerge eventsを必要とします。このアプローチはまた、追加のstabilizing effortsと、softwareがworking stateを保つための"code lock"または"code freeze" periodsを必要とします。なぜならlarge mergesは頻繁にbugsやregressionsを導入するからです。その結果、post-merge codeを徹底的にtestし、しばしばbug fixesを行わなければなりません。
+このアプローチでは、開発者は長期間維持されるブランチに変更を加える。これらの変更は、トランクベース開発と比較して、より大規模で複雑なマージ作業を必要とする。また、大規模なマージは頻繁にバグやリグレッションを引き起こすため、ソフトウェアが動作可能な状態を維持するための追加的な安定化作業や、「コードロック」または「コードフリーズ」期間が必要となる。その結果、マージ後のコードを徹底的にテストしなければならず、しばしばバグ修正を行う必要が生じる。
 
-## How to implement trunk-based development
+## トランクベース開発の実装方法
 
-Trunk-based developmentは[continuous integration](/capabilities/continuous-integration)のためのrequired practiceです。Continuous integration (CI)は、trunk-based developmentの実践と、trunkへの各commit後に実行されるfast automated testsのsuiteの維持の組み合わせです。
+トランクベース開発は、[継続的インテグレーション](/capabilities/continuous-integration)において必須のプラクティスである。
+継続的インテグレーション（CI）とは、トランクベース開発を実践することと、トランクへのコミットごとに実行される高速な自動テストスイートを維持し、システムが常に正常に動作していることを確認することを組み合わせたものである。
 
-Continuous integrationを使用するポイントは、small batches of codeを頻繁にintegrateすることで、長いintegrationとstabilization phasesを排除することです。このようにして、developersは自分が何をしているかをcommunicateしていることを保証し、integrationは他のdevelopersやtestersのためにsubstantial workを作成する可能性のあるbig mergesを排除します。
+継続的インテグレーションを導入する目的は、小規模なコードバッチを頻繁に統合することで、長期にわたる統合・安定化フェーズを排除することにある。これにより、開発者は自身の作業内容を確実に共有でき、また、他の開発者やテスターに多大な負担を強いる可能性のある大規模なマージを回避できる。
 
-CI paradigmでは、developersはbuild processを*green*—つまりup and running—に保つ責任があります。これは、CI processが失敗した場合、developersは何をしているかを止めて問題をすぐに修正するか、数分で修正できない場合はchangeをrevertしなければならないことを意味します。
+CIのパラダイムでは、開発者はビルドプロセスを*グリーン*な状態（すなわち、正常に稼働している状態）に保つ責任を負う。つまり、CIプロセスが失敗した場合、開発者は直ちに作業を停止し、問題を修正するか、あるいは数分以内に修正できない場合は変更をリバートしなければならない。
 
-Trunk-based developmentを実践するには、developersがどのように[workをsmall batchesに分割する](/capabilities/working-in-small-batches)かを理解する必要があります。これはこの方法で作業することに慣れていないdevelopersにとってsignificant changeです。
+トランクベース開発を実践するには、開発者が[作業を小規模なバッチに分割する方法](/capabilities/working-in-small-batches)を理解している必要がある。これは、このような手法に慣れていない開発者にとって大きな転換となる。
 
-[2016](/research/2016/2016-state-of-devops-report.pdf#page=31) (PDF) および [2017](/research/2017/2017-state-of-devops-report.pdf#page=40) (PDF) のDORAデータの分析は、teamsが以下のpracticesに従う場合、より高いレベルのsoftware delivery and operational performance (delivery speed, stability, and availability)を達成することを示しています：
+[2016年](/research/2016/2016-state-of-devops-report.pdf#page=31)
+(PDF) および
+[2017年](/research/2017/2017-state-of-devops-report.pdf#page=40)
+(PDF) のDORAデータの分析によると、以下のプラクティスに従うチームは、ソフトウェアデリバリーおよび運用パフォーマンス（デリバリー速度、安定性、可用性）においてより高い水準を達成していることが示されている。
 
-- Applicationのcode repositoryに3つ以下のactive branchesを持つ。
-- Branchesを少なくとも1日に1回trunkにmergeする。
-- Code freezesを持たず、integration phasesを持たない。
+-   アプリケーションのコードリポジトリにおいて、アクティブなブランチを3つ以下に抑える。
+-   少なくとも1日に1回、ブランチをトランクにマージする。
+-   コードフリーズや統合フェーズを設けない。
 
-## Common pitfalls
+## よくある落とし穴
 
-Trunk-based developmentのfull adoptionへの一般的なobstaclesには以下が含まれます：
+トランクベース開発を完全に導入する上での一般的な障壁には、
+以下のようなものがあります。
 
-- **An overly heavy code-review process**。多くのorganizationsは、changesがtrunkにmergeされる前に複数のapprovalsを必要とするheavyweight code review processを持っています。Code reviewがlaboriousで数時間または数日かかる場合、developersはsmall batchesで作業することを避け、代わりに多くのchangesをbatch upします。これは、reviewersがcomplexityのためにlarge code reviewsをprocrastinateするdownward spiralにつながります。
+-   **過度に煩雑なコードレビュープロセス**。多くの組織では、
+    変更をトランクにマージする前に複数の承認を必要とする、
+    煩雑なコードレビュープロセスを採用している。コードレビューに多大な労力がかかり、
+    数時間から数日を要する場合、開発者は小規模なバッチでの作業を避け、
+    代わりに多くの変更をまとめて行うようになる。これが結果として、レビュー担当者が
+    複雑さゆえに大規模なコードレビューを先延ばしにするという悪循環を招く。
 
-    その結果、merge requestsはしばしばlanguishします。なぜならdevelopersがそれらを避けるからです。Inspectionを通じてlarge changesのsystemへのimpactをreason aboutすることは難しいため、defectsはreviewersの注意を逃れる可能性が高く、trunk-based developmentのbenefitsは減少します。
+    その結果、開発者がマージリクエストを避けるため、リクエストが
+    放置されることがよくある。検査によって大規模な変更がシステムに与える影響を
+    把握することは困難であるため、欠陥がレビュー担当者の目をすり抜けやすく、
+    トランクベース開発のメリットが損なわれる。
 
-- **Performing code reviews asynchronously**。Teamがpair programmingを実践している場合、codeはすでに2人目によってreviewされています。さらなるreviewsが必要な場合、それらはsynchronouslyに行われるべきです：developerがcodeをcommitする準備ができたとき、彼らはその場でteamの他の誰かにcodeをreviewするように頼むべきです。Asynchronous reviewを頼むべきではありません—例えば、toolにrequestをsubmitしてからreviewを待ちながら新しいtaskを始めること。Mergeが遅延するほど、merge conflictsとassociated issuesを作成する可能性が高くなります。Synchronous reviewsを実装するには、他のworkよりも互いのcodeのreviewを優先することについてteamのagreementが必要です。
+-   **非同期でのコードレビューの実施**。チームでペアプログラミングを
+    実践している場合、コードはすでに別の担当者によってレビュー済みである。さらに
+    レビューが必要な場合は、同期的に行うべきである。つまり、開発者が
+    コードをコミットする準備が整った時点で、チームの他のメンバーにその場で
+    レビューを依頼するべきである。ツールにリクエストを送信し、レビューを
+    待つ間に新しいタスクに着手するといった、非同期のレビュー依頼は
+    避けるべきである。マージが遅延すればするほど、マージコンフリクトや
+    それに伴う問題が発生しやすくなる。同期的なレビューを導入するには、
+    他の作業よりも互いのコードレビューを優先するというチームの合意が必要である。
+-   **コードコミット前の自動テストの未実施**。トランクを動作可能な状態に
+    維持するためには、コミット前にコード変更に対してテストを実行することが
+    不可欠である。これは開発者のワークステーション上で行うことができるほか、
+    多くのツールでは、ローカルの変更に対してリモートでテストを実行し、
+    パスした際に自動的にコミットする機能も提供されている。開発者が、
+    煩雑な手続きなしにコードをトランクに反映できると分かっていれば、
+    結果として、理解・レビュー・テストが容易で、本番環境へより迅速に
+    移行できる小規模なコード変更が実現する。
 
-- **Not running automated tests before committing code**。Trunkをworking stateに保つために、commit前にcode changesに対してtestsを実行することがessentialです。これはdeveloper workstationsで行うことができ、多くのtoolsはlocal changesに対してtestsをremotelyに実行し、passしたときにautomatically commitするfacilityも提供します。Developersがgreat deal of ceremonyなしにcodeをtrunkに入れることができると知っているとき、結果は理解しやすく、reviewしやすく、testしやすく、productionに早く移動できるsmall code changesになります。
+## トランクベース開発を改善する方法
 
-## Ways to improve trunk-based development
+前述の議論を踏まえ、トランクベース開発を改善するために
+導入できるプラクティスをいくつか紹介します。
 
-以前の議論に基づいて、trunk-based developmentを改善するために実装できるpracticesは以下の通りです：
+-   **スモールバッチで開発する**。トランクベース開発を実現する上で最も重要な要素の一つは、チームが[スモールバッチでの開発](/capabilities/working-in-small-batches)の方法を習得することである。これには、開発チームに対するトレーニングと組織的なサポートが必要となる。
+-   **同期的なコードレビューを実施する**。前述の通り、同期的なコードレビューに移行するか、あるいは少なくとも開発者がコードレビューを優先するようにすることで、変更内容がトランクにマージされるまで数時間、あるいは数日も待たされることがないようにできる。
+-   **包括的な自動テストを実装する**。包括的かつ有意義な[自動ユニットテスト](/capabilities/test-automation)スイートを用意し、すべてのコミット前にこれらが実行されるようにする。例えば、GitHubを使用している場合は、[ブランチを保護](https://help.github.com/en/articles/about-protected-branches)して、すべてのテストがパスした場合にのみプルリクエストのマージを許可することができる。[Running builds with GitHub Checks](https://cloud.google.com/build/docs/run-builds-with-github-checks)チュートリアルでは、[GitHub Checks](https://developer.github.com/v3/checks/)を[Cloud Build](https://cloud.google.com/build/)と統合する方法が解説されている。
+-   **ビルドを高速にする**。ビルドとテストのプロセスは[数分](https://www.infoq.com/presentations/Crazy-Fast-Build-Times-or-When-10-Seconds-Starts-to-Make-You-Nervous/)で完了するようにすべきである。これが実現困難に思える場合は、システムの[アーキテクチャ](/capabilities/loosely-coupled-teams)に改善の余地がある可能性が高い。
+-   **推進役とメンターとなるコアグループを編成する**。トランクベース開発は多くの開発者にとって大幅な変更となるため、ある程度の抵抗が予想される。多くの開発者は、このようなやり方で作業することを単純に想像できないものである。有効な手法は、このようなやり方で開発した経験のある開発者を見つけ、他の開発者をコーチングしてもらうことである。また、一部のチームをトランクベースのスタイルに移行させることも重要である。その一つの方法は、トランクベース開発に精通した開発者を一定数集めて、少なくとも1つのチームがトランクベース開発のプラクティスに従うようにすることである。その後、このプラクティスに従っているチームが期待通りに機能していると確信できた段階で、他のチームをこのスタイルに移行させればよい。
 
-- **Develop in small batches**。Trunk-based developmentの最も重要なenablersの1つは、teamsがどのように[develop in small batches](/capabilities/working-in-small-batches)するかを学ぶことです。これにはdevelopment teamのためのtrainingとorganizational supportが必要です。
-- **Perform synchronous code review**。以前議論したように、synchronous code reviewに移行するか、少なくともdevelopersがcode reviewを優先することを保証することは、changesがtrunkにmergeされるのに数時間または数日待つ必要がないことを保証するのに役立ちます。
-- **Implement comprehensive automated testing**。包括的で意味のある[automated unit tests](/capabilities/test-automation)のsuiteを持っていることを確認し、これらがすべてのcommit前に実行されるようにします。例えば、GitHubを使用している場合、すべてのtestsがpassしたときにのみpull request mergesを許可するように[branchesをprotect](https://help.github.com/en/articles/about-protected-branches)できます。[Running builds with GitHub Checks](https://cloud.google.com/build/docs/run-builds-with-github-checks) tutorialは、[GitHub Checks](https://developer.github.com/v3/checks/)を[Cloud Build](https://cloud.google.com/build/)と統合する方法を示しています。
-- **Have a fast build**。Buildとtest processは[数分](https://www.infoq.com/presentations/Crazy-Fast-Build-Times-or-When-10-Seconds-Starts-to-Make-You-Nervous/)で実行されるべきです。これを達成するのが難しいように見える場合、それはシステムの[architecture](/capabilities/loosely-coupled-teams)におけるimprovementの機会を示している可能性があります。
-- **Create a core group of advocates and mentors**。Trunk-based developmentは多くのdevelopersにとってsubstantial changeであり、いくつかのresistanceを期待すべきです。多くのdevelopersはこの方法で作業することを想像できません。良いpracticeは、この方法で作業したことのあるdevelopersを見つけ、他のdevelopersをcoachさせることです。また、いくつかのteamsをtrunk-based styleで作業するようにshiftすることも重要です。これを行う1つの方法は、trunk-based developmentに経験のあるdevelopersのcritical massを集めて、少なくとも1つのteamがtrunk-based developmentに従うようにすることです。
+## トランクベース開発の測定方法
 
-## What's next
+トランクベース開発の有効性は、以下の方法で測定できます。
 
-- 他のarticlesとresourcesへのlinksについては、[Google Cloud DevOps page](https://dora.dev)を参照してください。
-- Continuous integrationについてさらに学ぶには、Martin Fowlerの[Software delivery guide](https://martinfowler.com/delivery.html)を参照してください。
-- 私たちのDevOps [research program](/)を探索してください。
-- [DORA quick check](/quickcheck/)を受けて、industryの他の部分と比較してどこに立っているかを理解してください。
+<table>
+  <colgroup>
+    <col width="30%">
+    <col width="35%">
+    <col width="35%">
+  </colgroup>
+<thead>
+<tr>
+<th>検証項目</th>
+<th>測定内容</th>
+<th>目標</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>アプリケーションのコードリポジトリにおけるアクティブなブランチ。</td>
+<td>アプリケーションリポジトリのバージョン管理システムでアクティブなブランチがいくつあるかを測定し、この数値をすべてのチームが確認できるようにする。その上で、目標状態に向けた漸進的な進捗を追跡する。</td>
+<td>アクティブなブランチを3本以下にする。</td>
+</tr>
+<tr>
+<td>コードフリーズ期間。</td>
+<td>チームでコードフリーズが何回発生し、それぞれどのくらいの期間続いたかを測定する。これらの測定により、マージコンフリクトの解消、コードフリーズ、安定化などに費やされた時間を分類することもできる。</td>
+<td>コードを提出できる者がいない状況でのコードフリーズをなくす。</td>
+</tr>
+<tr>
+<td>ブランチやフォークをトランクにマージする頻度。</td>
+<td>マージされた各ブランチについて二値（はい/いいえ）で測定するか、または1日あたりにマージされるブランチおよびフォークの割合を測定する。</td>
+<td>少なくとも1日1回はマージを行う。</td>
+</tr>
+<tr>
+<td>コード変更の承認にかかる時間。</td>
+<td>コードレビューを非同期で行う場合は、変更リクエストの承認にかかる平均時間を測定し、特に平均よりも大幅に時間がかかっているリクエストに注意を払う。</td>
+<td>コードレビューを開発の一環として行われる同期的な活動にするための方法を検討する。</td>
+</tr>
+</tbody>
+</table>
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)を参照してください。
+-   [Cloud Build](https://github.com/marketplace/google-cloud-build)を使用して
+    Google Cloud を GitHub に接続する方法については、
+    [GitHub Checks でビルドを実行する](https://cloud.google.com/build/docs/run-builds-with-github-checks)を参照してください。
+-   [フィーチャーブランチング](https://martinfowler.com/bliki/FeatureBranch.html)に関する Martin Fowler 氏の記事を参照してください。
+
+-   [DVCS とフィーチャーブランチ](https://continuousdelivery.com/2011/07/on-dvcs-continuous-integration-and-feature-branches/)に関する Jez Humble 氏の投稿を参照してください。
+-   Paul Hammant 氏の[トランクベース開発専用ポータル](https://trunkbaseddevelopment.com/)を参照してください。
+-   当社の DevOps
+    [リサーチプログラム](/)をご覧ください。
+-   [DORA クイックチェック](/quickcheck/)を受けて、
+    業界全体と比較してご自身の立ち位置を把握してください。

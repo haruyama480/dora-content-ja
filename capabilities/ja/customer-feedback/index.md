@@ -3,43 +3,150 @@ title: "Customer feedback"
 date: 2023-03-24T12:54:18Z
 category: fast feedback
 draft: false
-headline: "Customer feedbackをgatheringし、productとfeature designにそれをincorporatingすることによってより良いorganizational outcomesをdriveする。"
-summary: "このcapabilityをdescribesするsummary（150-250 words）。"
+headline: "顧客フィードバックを収集し、それをプロダクトや機能の設計に反映させることで、より優れた組織成果を実現する。"
+summary: "この機能について説明する要約（150〜250語）。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/customer-feedback/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/customer-feedback/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/customer-feedback/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/customer-feedback/index.md` です（CC-BY-4.0）。
 
-Software projectsでは、developersはしばしばmonthsまたはyearsの間productsにworkし、sometimes multiple releasesのために、buildingしているfeaturesがactuallyにusersがproblemsをsolveするのをhelpingしているか、またはfeaturesがat allにusedされているかをvalidatingすることなく。
+ソフトウェアプロジェクトにおいて、開発者は数ヶ月から数年にわたってプロダクトに取り組むことが多く、
+時には複数のリリースを重ねても、構築している機能が実際にユーザーの課題解決に役立っているか、
+あるいはその機能がそもそも利用されているかを検証しないまま進めることがある。
 
-Customer feedbackは、[visibility of work in the value stream](/capabilities/visual-management)、[working in small batches](/capabilities/working-in-small-batches)、および[team experimentation](/capabilities/team-experimentation)を含むwider groupのcapabilitiesの一部であり、一緒に[lean approach to product management](https://books.google.com/books/about/Escaping_the_Build_Trap.html?id=PQ8dMQAACAAJ)をrepresentします。
+顧客フィードバックは、
+[バリューストリームにおける作業の可視化](/capabilities/visual-management)、
+[スモールバッチでの開発](/capabilities/working-in-small-batches)、
+および
+[チームによる実験](/capabilities/team-experimentation)
+を含むより広範なケイパビリティ群の一部であり、
+これらが一体となって
+[プロダクトマネジメントへのリーンアプローチ](https://books.google.com/books/about/Escaping_the_Build_Trap.html?id=PQ8dMQAACAAJ)を構成している。
 
-これらのcapabilitiesが一緒にappliedされるとき、それらは以下をpredictするのを助けます：
+これらのケイパビリティを組み合わせて適用することで、以下の予測が可能になる。
 
-- Delivery speed、stability、およびavailabilityのtermsでmeasuredされるsoftware delivery performance。
-- Profitability、market share、およびproductivityのtermsでmeasuredされるorganizational performance。
+-   ソフトウェアデリバリーのパフォーマンス（デリバリー速度、安定性、可用性の観点から測定される）。
+-   組織のパフォーマンス（収益性、市場シェア、生産性の観点から測定される）。
 
-DORA researchは[shows](/research/2016/2016-state-of-devops-report.pdf#page=35) (PDF) します。Teamsはそれらのcapabilitiesをutilizeし、また以下をdoするorganizationsでworkするときにhigher performanceをachieveします：
+DORAの調査
+[では](/research/2016/2016-state-of-devops-report.pdf#page=35)
+(PDF)、これらのケイパビリティを活用し、さらに以下の取り組みを行っている組織において、
+チームがより高いパフォーマンスを達成することが示されている。
 
-- Customer satisfaction metricsをregularlyにcollectする。
-- Productとfeature qualityに関するcustomer feedbackをseek outおよびattendする。
-- Productsとfeaturesをdesignするのを助けるためにこのfeedbackをuseする。
+-   顧客満足度指標を定期的に収集する。
+-   プロダクトや機能の品質に関する顧客フィードバックを積極的に求め、対応する。
+-   このフィードバックをプロダクトや機能の設計に活用する。
 
-## How to implement customer feedback
+## 顧客フィードバックの活用方法
 
-Productをdevelopingしているとき、そのsuccessをgaugeするためのkey metricsをestablishすることが重要です。これらのmetricsは、real problemをsolvingしているか、solutionがsufficiently quicklyにadoptedされているか、およびusersがそれをcontinueしてuseしothersにrecommendするかをunderstandするのを助けます。これらのmetricsはcustomersがproductとinteractする方法からexplicitlyにderivedされなければなりません。これらのmetricsをusingすることは、customer feedbackをcarefullyにgatherおよびanalyzeすることをrequiresします。
+プロダクトを開発する際は、その成功を測るための主要な指標を定めることが重要だ。これらの指標は、実際に存在する課題を解決できているか、ソリューションが十分に迅速に普及しているか、そしてユーザーが継続的に利用し、他者に推奨しているかを把握するのに役立つ。これらの指標は、顧客がプロダクトをどのように利用するかという点から明確に導き出される必要がある。これらの指標を活用するには、顧客フィードバックを慎重に収集し、分析しなければならない。
 
-Consumer-facing SaaS productsでpopularなmetricsの1つのsetはAARRRです：acquisition、activation、retention、referral、およびrevenue。（Orderはthemをpresentingしている人にdependingしてsometimes differentです。）これらはsometimes *pirate metrics*としてknownです。なぜならacronymはpiratesがtalkする方法とstereotypicallyにassociatedされたwordをspells outするからです。
+コンシューマー向けSaaSプロダクトで広く採用されている指標セットに、AARRR（アクイジション、アクティベーション、リテンション、リファラル、レベニュー）がある。（提示者によって、順序が異なる場合がある。）この略称が、海賊の話し方のステレオタイプを連想させる単語になるため、これらは時に「パイレーツ指標」とも呼ばれる。
 
-Ideaは5つのkey metricsをlookし、themをimproveするためにcustomer experienceをiterateすることです：
+その考え方は、5つの主要指標に着目し、それらを改善するためにカスタマーエクスペリエンスを反復的に改善していくというものである。
 
--   **Acquisition**: Siteにcomeするusersのpercentageでaccountをcreateするもの。
--   **Activation**: Acquired usersのpercentageでaccountをactivateしserviceをuseするもの。
--   **Retention**: Activated usersのpercentageでserviceにreturnするもの。
--   **Referral**: Retained usersのpercentageで他のusersをserviceにreferするもの。
--   **Revenue**: Referring usersのpercentageでactuallyにserviceのためにmoneyをpayするもの。
+-   **アクイジション**: サイトを訪れたユーザーのうち、アカウントを作成したユーザーの割合。
+-   **アクティベーション**: 獲得したユーザーのうち、アカウントを有効化してサービスを利用したユーザーの割合。
+-   **リテンション**: アクティベーションしたユーザーのうち、サービスに戻ってきたユーザーの割合。
+-   **リファラル**: リテンションしたユーザーのうち、他のユーザーをサービスに紹介したユーザーの割合。
+-   **レベニュー**: リファラルしたユーザーのうち、実際にサービスに料金を支払ったユーザーの割合。
 
-これらのmetricsがbusinessまたはproductにsuitableでない場合、suitableなものをdiscoverし、それらのmetricsをregularlyにmonitorし、product strategyのkey driverとしてthemをuseすることがessentialです。
+もしこれらの指標が自社のビジネスやプロダクトに適していない場合は、適切な指標を見つけ出し、それらを定期的にモニタリングし、プロダクト戦略の主要な推進力として活用することが不可欠である。
 
-このarticleでdescribedされたapproachはexternal-facing productsのためだけではありません。それはorganizationの他のusersのためにbuiltされたinternal productsとservicesにequallyにappliesします。Internal toolsをbuildingすることはexactly same approachをrequiresします：buildingしているものがactuallyにtheir problemをsolvesすることをensureするためにreal usersとのearlyでfrequentなengagement。そうでなければ、誰もuseしないtoolsをbuildingおよびusingすることにend upするかもしれません。これはtoolsにworkする人々にとってdiscouragingであり、likeしないtoolsをuseしなければならない人々にとってfrustratingです。また、usersのためのpoor technology matchをbuildingすることにおけるcompanyのためのsignificant costsをrepresentsします。
+本記事で説明するアプローチは、外部向けプロダクトだけに限定されるものではない。組織内の他のユーザー向けに構築される社内プロダクトやサービスにも同様に適用される。社内ツールの開発においても、まさに同じアプローチが求められる。すなわち、構築しているものが実際にユーザーの課題を解決しているかを確認するため、早い段階で、かつ頻繁に実際のユーザーと関わりを持つことだ。さもなければ、結局誰も使わないツールを構築し、利用することになりかねない。これはツールの開発に携わる者にとって意欲を削ぐものであり、気に入らないツールを使わざるを得ない者にとってもストレスとなる。また、ユーザーにとって不適切なテクノロジーを構築することになり、会社にとっても多大なコストとなる。
+
+チームが顧客の課題をうまく解決できる可能性を最大化するには、以下のパターンを採用すべきである。
+
+1.  潜在的な機能を定義する前に、まず顧客からのフィードバックを収集する。
+1.  実際の課題を解決しているかを検証する。
+1.  その課題を実際に解決する（それ以上のことはしない）ソリューションを反復的に改善する。
+1.  そのソリューションが事業として成立することを確認する（例：コストが想定収益を下回る）。
+1.  成功を測るための主要指標を追跡する（例：AARRR）。
+1.  上記のプロセスを繰り返し、指標を改善する。
+
+成功には、単にソフトウェアを迅速にデプロイ・リリースするだけでなく、顧客のニーズにより良く、よりスマートに、そしてより速く対応することが求められる。これは、競合他社よりも徹底的に実験を行うことで実現できる。小売業は、[この手法で特に大きな成果を上げている](/research/2019/dora-report/2019-dora-accelerate-state-of-devops-report.pdf)業界の一つである。
+(PDF)。
+[仮説駆動開発](https://www.thoughtworks.com/insights/blog/how-implement-hypothesis-driven-development)、顧客獲得ファネルの定義と測定、A/Bテストなどの手法を用いることで、ユーザー実験を実施できる。これにより、創造性が育まれ、イノベーションが加速し、組織的な学習が促進される。
+
+顧客エンゲージメントの向上とプロダクトマネジメント
+プロセスへの参画は、組織の
+[目標と価値観](/research/2019/dora-report/2019-dora-accelerate-state-of-devops-report.pdf#page=37)
+(PDF)への帰属意識を高めることにつながる。これにより、組織のパフォーマンス向上に寄与する。
+
+## よくある落とし穴
+
+顧客フィードバックを効果的に活用する上でのよくある落とし穴には、
+以下のようなものがあります。
+
+-   **フィードバックの収集不足**。ソフトウェア開発
+    企業において、顧客からのフィードバックを全く収集しないことはよくある。
+-   **フィードバック収集のタイミングが遅すぎる**。ソフトウェアデリバリーのライフサイクルにおいて、
+    顧客フィードバックの収集があまりに遅いため、それに基づいて対応できないケースがある。
+-   **問題の理解不足**（または顧客フィードバックの誤解釈）。企業が顧客に対して非現実的な期待を抱いたり、
+    顧客が製品に何を求めているかを理解していなかったりすることがある。チームは、
+    不都合ではあるが正確な顧客フィードバックを、明示的に無視することさえある。
+    このような状況は、開発チームが目の前のソリューションを提供することに伴うリスクを
+    適切に評価・管理していない場合や、単に解決すべき問題を理解していない場合に起こり得る。
+    開発チームは、作業範囲を問題解決に必要な最小限に抑えたいと考える。
+    場合によっては、問題の規模がチームの設計範囲を超えていると、
+    チームがその追加作業を「スコープクリープ」として誤って切り捨てることがある。
+    その結果、顧客の視点からは不完全なソリューションとなり、
+    最終的には製品の失敗につながる。
+-   **チームがフィードバックに基づいて行動することを許さない**。[チームによる実験](/capabilities/team-experimentation)
+    に関するドキュメントで述べられている通り、デリバリーチームはフィードバックに応じて
+    システムの設計や仕様を変更できる権限を与えられなければならない。
+-   **誤った指標で成功を測定する**。場合によっては、
+    十分な顧客検証を経ていないソリューションが、確定した要件として
+    開発・デリバリーチームに提供されることがある。そのような場合、
+    デリバリーチームの成功は、チームが実際に問題を解決したか、あるいは顧客にとっての成果を
+    達成したかではなく、仕様通りに機能を提供できたかどうかで測定される。
+-   **顧客の問題を解決できていない**。
+    A/Bテストによる[業界データ](http://ai.stanford.edu/~ronnyk/ExPThinkWeek2009Public.pdf)
+    (PDF) によれば、成功した製品において、提案された機能のうち実際に提供した際に
+    ビジネス成果を向上させたのは、わずか約3分の1に過ぎない。残りの3分の2の機能は、
+    ビジネスに対して成果ゼロ、あるいは*マイナス*の結果をもたらしている。したがって、
+    ユーザーリサーチを行っていない場合、チームが行っている作業の少なくとも3分の2は、
+    望む成果を上げていないか、あるいは積極的に状況を悪化させている可能性が高い。
+    チームがライフサイクルの初期段階にある製品、特に革新的な製品に取り組んでいる場合、
+    望む成果を達成できる確率は著しく低くなる。
+-   **顧客フィードバックへの対応に必要な時間と労力を過小評価する**。チームは、
+    提案したソリューションが間違っていることを想定し、少なくともその3分の2を
+    破棄する覚悟を持つべきである。残りの3分の1のソリューションについても、
+    顧客フィードバックに応じて大幅に進化させる準備を整えておくべきである。
+
+## カスタマーフィードバックを改善する方法
+
+ユーザーエクスペリエンス（UX）デザインの分野は、改善を理解するためのフレームワークを提供している。多くの組織は、UXを単にプロダクトのUIの見栄えを良くすることだと捉えている。しかし、UXの本質は、ユーザーが抱える真の課題を解決できているかどうかにある。より広義に言えば、UXとはユーザーが組織とやり取りする際に得るあらゆる体験のことである。成功するプロダクトやサービスを構築する上で、優れたUXがいかに重要であるかは、いくら強調してもしすぎることはない。
+
+デリバリープロセスにカスタマーフィードバックの収集を組み込むことが不可欠である。構築するあらゆる重要な機能は、まず解決すべき課題を検討することから始めるべきである。これには、考えられる解決策を特定し、候補を選定するためのユーザーリサーチの実施が含まれる。コードを一行も書く前に、ユーザーリサーチの結果を分析しておく必要がある。
+
+ライフサイクルの初期段階にあるプロダクトの場合、チームは[リーンスタートアップ・ムーブメント](https://wikipedia.org/wiki/Lean_startup)で提唱されている考え方を取り入れ、コードを書く前にプロダクトの基盤となるビジネスモデルを検証すべきである。まずは真の課題を解決しているかを検証し、その上で、実現可能なビジネスモデルを提供しつつ課題を解決するソリューションを反復的に改善していくべきである。
+
+既知のビジネス課題に対して新しいソリューションを導入する既存のプロダクトにおいても、同様のパターンに従うべきである。ソリューションの設計が検証されたら、さらなるリサーチとテストを行うためにプロトタイプを作成すべきである。テストによって、その機能が目標を達成していることが検証されて初めて、本番環境向けの機能を完成させるべきである。
+
+多くの組織はこうした作業をすべて省略し、失敗に終わる。しかし、たとえこれらのステップを厳格に踏んだとしても、成功が保証されるわけではない。こうした取り組みの目的は、失敗のリスクを最小限に抑えるために可能な限りの手を尽くすことにある。
+
+## カスタマーフィードバックの測定方法
+
+カスタマーフィードバックが収集され、可視化され、それに基づいた対応が行われているかを確認するのに、高度なデータ収集手法は必要ない。以下の質問は、プロダクトデザインにおいてカスタマーフィードバックをどの程度活用できているかを判断するのに役立つ。
+
+-   顧客満足度を測定する指標はあるか？それらは定期的に更新され、チームに共有されているか？また、それらに基づいて対応を行っているか？
+-   すべての機能を実装前に検証し、デリバリーの一環としてプロトタイプを用いたユーザーリサーチを実施しているか？
+-   このユーザーリサーチの結果に基づいて、機能の変更を行っているか？
+-   ユーザーから積極的かつ定期的にフィードバックを収集し、それに基づいて対応を行っているか？
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)を参照。
+-   Ronny Kohavi 著の記事 [Online Experimentation at Microsoft](http://ai.stanford.edu/~ronnyk/ExPThinkWeek2009Public.pdf)
+    (PDF) を読む。
+-   Barry O'Reilly 著の記事 [Hypothesis-driven development](https://www.thoughtworks.com/insights/blog/how-implement-hypothesis-driven-development) を読む。
+-   Jeff Gothelf と Josh Seiden 著の書籍 [*Lean UX: Designing Great Products with Agile Teams*](http://shop.oreilly.com/product/0636920049166.do) を読む。
+-   Alistair Croll と Benjamin Yoskovitz 著の書籍
+    [*Lean Analytics: Use Data to Build a Better Startup Faster*](http://leananalyticsbook.com/) を読む。
+-   Jez Humble、Joanne Molesky、Barry O'Reilly 著の書籍 [*Lean Enterprise: How High Performance Organizations Innovate at Scale*](https://www.oreilly.com/library/view/lean-enterprise/9781491946527/) を読む。
+-   当社の DevOps
+    [リサーチプログラム](https://www.devops-research.com/research.html)を確認する。
+-   [DORA クイックチェック](/quickcheck/)
+    を受けて、業界全体と比較して自社がどのような状況にあるかを把握する。

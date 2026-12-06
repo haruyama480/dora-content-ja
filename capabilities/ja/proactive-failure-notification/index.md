@@ -3,26 +3,77 @@ title: "Proactive failure notification"
 date: 2023-03-25T16:35:37Z
 category: fast feedback
 draft: false
-headline: "Critical issuesをidentifyし、problemsが生じる前にactするためにproactive failure notificationsをsetする。"
-summary: "Critical issuesをidentifyし、problemsが生じる前にactするためにproactive failure notificationsをsetする。"
+headline: "プロアクティブな障害通知を設定し、重大な問題を特定して、問題が発生する前に対処する。"
+summary: "プロアクティブな障害通知を設定し、重大な問題を特定して、問題が発生する前に対処する。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/proactive-failure-notification/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/proactive-failure-notification/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/proactive-failure-notification/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/proactive-failure-notification/index.md` です（CC-BY-4.0）。
 
-Proactive failure notificationは、monitored valuesがknown failure thresholdsにapproachするときにnotificationsをgeneratingするpracticeであり、systemがすでにfailedしたことをalertするのを待たない—またはworse、customersからapplicationまたはserviceがdownであることをfind outすることです。このapproachを使用して、issuesがseriousになるかusersにimpactをstartする前にidentifyおよびpotentially resolveできます。[2014 DORA](/research/2014/2014-state-of-devops-report.pdf) (PDF) researchは、proactive monitoringがsoftware delivery performanceのsignificant predictorであることを示しました。DORA researchによると、proactive notificationを使用するteamsはproblemsをquicklyにdiagnoseおよびsolveできます。Failuresが代わりにoperations teamのexternalなsourceによってprimarilyにreportedされる場合、network operations center (NOC)によって—またはworse、customersによって—internal monitoringではなく、performanceはsuffersします。
+プロアクティブな障害通知とは、監視対象の値が既知の障害しきい値に近づいた際に通知を生成し、システムがすでに障害を起こしたことを通知されるのを待ったり、あるいはさらに悪いことに、アプリケーションやサービスがダウンしていることを顧客から知らされたりしないようにする手法である。
+このアプローチを採用することで、問題が深刻化したりユーザーに影響が出たりする前に、問題を特定し、場合によっては解決することができる。
+[2014 DORA](/research/2014/2014-state-of-devops-report.pdf)
+(PDF) の調査では、プロアクティブなモニタリングがソフトウェアデリバリーパフォーマンスの重要な予測因子であることが示された。
+DORAの調査によると、プロアクティブな通知を活用しているチームは、問題を迅速に診断し解決できる。一方で、障害が内部モニタリングではなく、ネットワークオペレーションセンター（NOC）などの運用チーム外部のソース、あるいはさらに悪いことに顧客によって主に報告される場合、パフォーマンスは低下する。
 
-## How to implement proactive failure notification
+## プロアクティブな障害通知の実装方法
 
-**Use alerting rules.** Specific *alerting rules*を使用してfailure notificationsをgenerateすべきです。Alerting rulesはalertがgeneratedされるconditionsと、そのalertのためのnotification channelをdefineします。Alertsをgeneratingすることについてさらに読むには[Monitoring and observability](/capabilities/monitoring-and-observability)を参照してください。
+**アラートルールを活用する。** 特定の*アラートルール*を用いて障害通知を生成する。アラートルールでは、アラートが生成される条件と、そのアラートの通知チャネルを定義する。アラートの生成に関する詳細は、[モニタリングとオブザーバビリティ](/capabilities/monitoring-and-observability)を参照してください。
 
-**Use thresholds.** Alerting rulesは、real troubleをindicateするmonitorするmetricsのためのthresholdsを使用すべきです。Monitoring thresholdsはalerting rulesをtriggerし、metric levelsがthreshold valuesをcrossするときにnotificationsをgenerateします。
+**閾値を活用する。** アラートルールでは、実際に問題が発生していることを示す、監視対象メトリクスの閾値を使用する。モニタリングの閾値がアラートルールをトリガーし、メトリクスの値が閾値を超えたときに通知が生成される。
 
-**Choose thresholds carefully.** Thresholdがactuallyにissueをpredictするときにのみalertsをgenerateするようにthresholdsをchooseします。つまり、arbitrarilyにvalueをselectしないでください。Generally、users-facing impactをcauseし始めるvalue levelsをidentifyし、そのvalueがcrossedされる前のあるpercentageでalert notificationをtriggerすべきです。
+**閾値を慎重に設定する。** 閾値が実際に問題を予測できる場合にのみアラートが生成されるよう設定する。つまり、恣意的に値を選択しないこと。一般的には、ユーザーに影響が出始める値を特定し、その値に達する前の一定の割合でアラート通知をトリガーするようにする。
 
-例えば、pagesのaverage response timeが、usersがfrustratedになりsupportをcallingし始めることを知っているthresholdの20%以内にあるときにalert notificationをtriggerすることをchooseするかもしれません。
+例えば、ページの平均レスポンスタイムが、ユーザーが不満を感じてサポートに問い合わせ始めることが分かっている閾値の20%以内になったときに、アラート通知をトリガーするといった方法が考えられる。
 
-**Hold incident post-mortems.** Incidentsに続いてpost-mortemsをholdするとき、incidentをpredictedできたindicatorsをdetermineし、将来それらをmonitorします。
+**インシデントのポストモーテムを実施する。** インシデント発生後にポストモーテムを実施し、どの指標がインシデントを予測できたかを特定して、今後はそれらを監視対象とする。
 
-**Plan a notification strategy.** Notificationがno actionをrequireするか、毎回same actionである場合、responseをautomateすべきです。また、eventsのためのnotificationsのvolumeをconsiderすべきです。Event中のnotificationsのdelugeはusefulではなくdistractingかもしれません。人々がlarge numberのalarmsにexposedされるとき、彼らはそれらにdesensitizedになる可能性があり（"alert fatigue"として知られるproblem）、longer response timesまたはmissed alarmsにつながります。Regularlyにnotificationsをreviewし、acted uponできないものをdeleteします。
+**通知戦略を策定する。** 通知に対してアクションが不要である場合や、毎回同じアクションが必要な場合は、その対応を自動化する。また、イベント発生時の通知量についても検討する。イベント中に通知が殺到すると、有用であるどころかかえって気が散る原因となる可能性がある。大量のアラームにさらされると、人々がそれらに鈍感になり（「アラート疲れ」として知られる問題）、対応時間の長期化やアラームの見落としにつながる恐れがある。定期的に通知内容を見直し、対応不可能なものは削除する。
+
+## 障害通知を改善する方法
+
+システムで問題が発生した際、ネットワークオペレーションセンター（NOC）や顧客に
+伝わるずっと前の早い段階で、主要なチームに通知されるようアラートを設定する。
+具体的な手法は以下の通りである。
+
+-   ロギングおよびモニタリングシステムのアラートを適切なレベルに
+    設定する。
+-   問題を解決できる担当者やチームに確実に通知されるよう、アラートを
+    設定する。
+-   システム障害が発生する前に、しきい値警告に基づいてシステムの健全性を
+    プロアクティブに監視する。
+-   変化率警告に基づいてシステムの健全性をプロアクティブに監視する。
+-   関連するアラートのみが発生し、チームに過剰なアラートが届いていないことを
+    確認する。どのアラートが無関係であるかを精査する。無関係なアラートを
+    無効にし、関連するモニタリングアラートを再度有効にする。
+    すべてのアラートを無効にすることは不適切な運用である。
+
+## 障害通知を測定する方法
+
+プロアクティブな監視の計測は簡単である。捕捉すべき要素は以下の通りである。
+
+1.  ロギングおよびモニタリングシステムからの障害アラートがどの程度
+    捕捉され、活用されているか。
+1.  しきい値警告を用いて、システムの健全性がどの程度プロアクティブに
+    監視されているか。
+1.  変化率警告を用いて、システムの健全性がどの程度プロアクティブに
+    監視されているか。
+
+システムのさまざまな側面を確実に捕捉するために、少なくとも2つの異なる方法で
+メトリクスを監視すべきである。例えば、ある時間枠内でメトリクスが値を上回った
+場合や下回った場合にアラートをトリガーするメトリクスしきい値と、メトリクス値の
+変化率が想定より高いか低い場合にアラートをトリガーする変化率を設定することが
+考えられる。
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)をご覧ください。
+-   アラートの生成について詳しくは、[モニタリングとオブザーバビリティ](/capabilities/monitoring-and-observability)をご覧ください。
+- 
+    [サイトリライアビリティエンジニアリング (SRE) の書籍](https://landing.google.com/sre/books/)をお読みください。
+-   DORAの
+    [研究プログラム](/)をご覧ください。
+- 
+    [DORA クイックチェック](/quickcheck/)
+    を受けて、業界全体と比較してご自身の立ち位置を把握しましょう。

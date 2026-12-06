@@ -7,48 +7,132 @@ aliases:
     - /capabilities/cloud-infrastructure/
 core: true
 updated: 2026-06-18
-headline: "より高いレベルのagility、availability、およびcost visibilityを達成できるように、cloud infrastructureを効果的にmanageする方法を知る。"
-summary: |
-    Infrastructure flexibilityは、organizationsがcloud computingをadoptするmotivationであることがよくあります。しかし、cloud providerの使用だけでは、desired agilityを達成するのに十分でない場合があります。DORAのresearchは、US National Institute of Standards and Technology (NIST)からの[a definition](https://csrc.nist.gov/pubs/sp/800/145/final)を使用して、cloud computingがorganizationにそのfull potential benefitを提供することを可能にする5つのessential characteristicsを確立します：
+headline: "クラウドインフラを効果的に管理し、より高いレベルの俊敏性、可用性、およびコストの可視化を実現する方法をご紹介します。"
+summary: |-
+    インフラストラクチャの柔軟性は、組織がクラウドコンピューティングを採用する動機となることが多い。しかし、クラウドプロバイダーを利用するだけでは、望ましい俊敏性を実現するには不十分な場合がある。DORAの調査では、米国国立標準技術研究所（NIST）の[定義](https://csrc.nist.gov/pubs/sp/800/145/final)を用いて、クラウドコンピューティングが組織にその潜在的なメリットを最大限にもたらすために不可欠な5つの特性を定めている。
 
-    - On-demand self-service
-    - Broad network access
-    - Resource pooling
-    - Rapid elasticity
-    - Measured service
+    - オンデマンドセルフサービス
+    - 広範なネットワークアクセス
+    - リソースプーリング
+    - 迅速な弾力性
+    - 計測可能なサービス
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/flexible-infrastructure/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/flexible-infrastructure/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/flexible-infrastructure/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/flexible-infrastructure/index.md` です（CC-BY-4.0）。
 
-Flexible infrastructureは、teamsがhardware procurementやmanual provisioningによってbottleneckされることなく、changing business needsにrapidlyかつreliablyにadaptすることを可能にします。DORA researchは、flexible infrastructure（通常cloud computingを通じて達成される）を利用することが、continuous delivery、software delivery performance、およびoverall organizational successのkey driverであることを示しています。
+柔軟なインフラストラクチャにより、チームはハードウェアの調達や手動のプロビジョニングにボトルネックとなることなく、変化するビジネスニーズに迅速かつ確実に適応できる。DORAの調査では、通常クラウドコンピューティングを通じて実現される柔軟なインフラストラクチャの活用が、継続的デリバリー、ソフトウェアデリバリーのパフォーマンス、および組織全体の成功の主要な原動力であることが示されている。
 
-Teamsが自分のenvironmentsをdynamicallyにprovisionおよびmanageできる場合、lead timesを減らし、failuresからより速くrecoverします。
+チームが自らの環境を動的にプロビジョニングおよび管理できれば、リードタイムを短縮し、障害からの復旧を迅速化できる。
 
-## The business and technological impact
+## ビジネスおよび技術的な影響
 
-Infrastructure flexibilityは、top-line business outcomesのproven driverです。DORA findingsは、flexible cloud infrastructureをleveragingすることがoverall organizational performanceを直接増加させることを示しています。
+インフラストラクチャの柔軟性は、トップラインのビジネス成果をもたらす実証済みの原動力である。DORAの調査結果は、柔軟なクラウドインフラストラクチャの活用が、組織全体のパフォーマンスを直接的に向上させることを示している。
 
-> Flexible infrastructures lead to 30% higher organizational performance. ([Accelerate State of DevOps 2023](/research/2023/dora-report/))
+> 柔軟なインフラストラクチャは、組織パフォーマンスを30%向上させる。([Accelerate State of DevOps 2023](/research/2023/dora-report/))
 
-AIがcode creationのpaceを加速させるにつれて、flexible infrastructureはcritical safety netになっています。AI toolsはindividual productivityとflowをsignificantlyに増加させますが、結果として生じるcode volumeのsurgeはdeployment pipelinesをseverelyにstrainし、software delivery stabilityとthroughputにnegativelyにimpactする可能性があります。Flexible、elastic infrastructureは、teamsがこのincreased volumeをabsorbし、AI-generated regressionsがproductionに達する前にcatchするためにautomated、on-demand test environmentsをspin upすることを可能にします。
+AIがコード作成のペースを加速させる中、柔軟なインフラストラクチャは不可欠なセーフティネットとなっている。AIツールは個人の生産性とフローを大幅に向上させる一方で、その結果生じるコード量の急増はデプロイメントパイプラインに深刻な負荷をかけ、ソフトウェアデリバリーの安定性とスループットに悪影響を及ぼす可能性がある。柔軟でエラスティックなインフラストラクチャにより、チームは自動化されたオンデマンドのテスト環境を迅速に立ち上げて、この増加したコード量を吸収し、AIが生成したリグレッションが本番環境に到達する前に検知することができる。
 
-## Flexible infrastructure defined
+## 柔軟なインフラストラクチャの定義
 
-多くのorganizationsは、しばしばcloud computingの形でflexible technical infrastructureをseekします。しかし、それはcloud providerからinfrastructureを買う以上のものです。US National Institute of Standards and Technologies (NIST)は、cloud computing（public、private、またはhybridかにかかわらず）の5つのessential characteristicsを[定義します](https://csrc.nist.gov/pubs/sp/800/145/final)：
+多くの組織が、多くの場合クラウドコンピューティングという形で、柔軟な技術インフラストラクチャを求めている。しかし、単にクラウドプロバイダーからインフラストラクチャを購入すればよいというわけではない。米国国立標準技術研究所（NIST）は、クラウドコンピューティング（パブリック、プライベート、またはハイブリッドを問わず）の5つの不可欠な特性を[定義している](https://csrc.nist.gov/pubs/sp/800/145/final)。
 
--   **On-demand self-service:** Consumersは、providerからのhuman interactionなしに、必要に応じてcomputing resourcesをprovisionできます。
--   **Broad network access:** Capabilitiesは、mobile phones、tablets、laptops、workstationsなどのdiverse platformsを通じてaccessできます。
--   **Resource pooling:** Provider resourcesはmulti-tenant modelでpooledされ、physicalおよびvirtual resourcesがon-demandでdynamicallyにassignedされます。Customerはcountry、state、またはdata centerなどのより高いレベルのabstractionでlocationをspecifyできます。
--   **Rapid elasticity:** Capabilitiesはelasticallyにprovisionおよびreleaseされ、on demandでrapidlyにoutwardまたはinwardにscaleでき、unlimitedに見え、いつでも任意のquantityでappropriatedできます。
--   **Measured service:** Cloud systemsは、storage、processing、bandwidth、active user accountsなどのserviceのtypeに基づいてresource useをautomaticallyにcontrol、optimize、およびreportします。
+-   **オンデマンド・セルフサービス：** 利用者は、プロバイダーによる人的介入を受けることなく、必要に応じてコンピューティングリソースをプロビジョニングできる。
+-   **広範なネットワークアクセス：** モバイル端末、タブレット、ノートPC、ワークステーションなど、多様なプラットフォームを通じて機能にアクセスできる。
+-   **リソースプーリング：** プロバイダーのリソースはマルチテナントモデルでプールされ、物理リソースおよび仮想リソースがオンデマンドで動的に割り当てられる。顧客は、国、州、データセンターなど、より抽象度の高いレベルで場所を指定できる。
+-   **迅速な弾力性：** 機能を弾力的にプロビジョニングおよび解放することで、オンデマンドで迅速にスケールアウトまたはスケールインでき、無制限であるかのように見え、いつでも任意の量を割り当てることが可能である。
+-   **計測可能なサービス：** クラウドシステムは、ストレージ、処理、帯域幅、アクティブユーザーアカウントなどのサービス種別に基づき、リソースの使用状況を自動的に制御、最適化し、報告する。
 
-[2019 State of DevOps Report](/research/2019/dora-report/2019-dora-accelerate-state-of-devops-report.pdf)は、cloud technologiesをadoptしたとclaimする人々の29%のみが、上記で定義された5つのcharacteristicsすべてを満たしたことにagreeまたはstrongly agreeしたことを発見しました。2018と2019の両方で、DORAのresearchは、elite performersがlow performersよりも5つのessential cloud characteristicsすべてを満たした可能性が23倍以上高いことを発見しました。これは、cloud computing technologiesをadoptしたとclaimするteamsとexecutivesが、expected resultsをreapしていないことにfrustrationを表現する理由を説明するかもしれません。
+[2019 State of DevOps Report](/research/2019/dora-report/2019-dora-accelerate-state-of-devops-report.pdf)によると、クラウド技術を導入したと回答した人のうち、上述の5つの特性をすべて満たしているという意見に「同意する」または「強く同意する」と答えたのはわずか29%であった。[2018年](/research/2018/)と[2019年](/research/2019/)の両方において、DORAの調査では、エリートパフォーマーはローパフォーマーに比べて、クラウドの5つの不可欠な特性をすべて満たしている確率が23倍以上高いことが分かった。このことは、クラウドコンピューティング技術を導入したと主張するチームや経営層が、期待した成果を得られていないことに不満を抱いている理由を説明しているのかもしれない。
 
-Organizationsがinfrastructureをmanageするためにtraditional data center practicesとprocessesをcontinueして使用する場合、expected benefitsを達成できません。DORAのresearchによると、これには以下が含まれます：
+組織がインフラ管理に従来のデータセンターの手法やプロセスを使い続けている場合、期待されるメリットを享受することはできない。DORAの調査によれば、これらのメリットには以下が含まれる。
 
-- Improved software delivery performance: faster throughputとhigher levels of stability
-- Better service availability
+-   ソフトウェアデリバリーパフォーマンスの向上：スループットの高速化と安定性の向上
+-   サービス可用性の向上
+-   コストの可視化の向上：[2019年](/research/2019/)の調査では、クラウドの必須特性をすべて満たしている回答者は、ソフトウェアの運用コストを正確に見積もることができる確率が2.6倍高いことが分かった。また、運用コストが最もかかるアプリケーションを容易に特定できる確率も2倍高かった。
 
-（注：残りのセクションも同様の方針で翻訳を継続中です。）
+> クラウドの必須特性をすべて満たしている回答者は、ソフトウェアの運用コストを正確に見積もることができる確率が2.6倍高い。
+
+例えば、クラウドインフラを導入している多くの組織では、開発者がオンデマンドで環境をセルフサービスでプロビジョニングすることを許可していない。代わりに、チケットの起票やメール送信を求め、環境のプロビジョニングや設定変更が完了するまで数日待たせている。このような場合、組織はクラウドサービスに料金を支払っていたとしても、NISTの定義における「クラウド」を実現しているとは言えない。
+
+クラウドへ移行する際、組織は従来のデータセンターを使用していた時代に導入したプロセスや手法の再設計に投資しなければならない。クラウドコンピューティングの俊敏性、安定性、可用性、およびコストの透明性を実現するためには、クラウドネイティブなパターンとプラクティスを採用する必要がある。基盤となる技術がクラウド上にあっても、実務者が得られる成果――テスト環境の確保、新規インフラのプロビジョニング、設定変更などに数日から数週間を要する状況――が変わらないのであれば、組織は望む成果を得ることはできない。
+
+## 柔軟なインフラストラクチャの実装方法
+
+NISTの5つの特性を実現するためにクラウドネイティブなプロセスとプラクティスを採用するには、ビジネスステークホルダー、開発者、運用チーム、情報セキュリティ、調達、財務など、複数の部門にわたる大幅な変革が必要となる。こうした変革では、相反する目的を特定し解決するために、これらの部門間で緊密な連携が求められる。
+
+例えば、多くの開発者はクラウドプラットフォームを利用する際、本番環境のインフラストラクチャを完全に制御できることを期待する。情報セキュリティの専門家はこの慣行に反対するが、それには正当な理由がある。規律ある[変更管理](/capabilities/streamlining-change-approval)がなければ、クラウドインフラストラクチャは、管理が困難で外部脅威に脆弱であり、かつ規制要件を満たさない、脆弱な「芸術作品」のような状態に陥りかねない。
+
+しかし、これらの要件を満たしつつ、開発者が必要なリソースをプロビジョニングできるよう権限を付与することは可能である。多くの組織が*インフラストラクチャ・アズ・コード*（IaC）パラダイムを採用している。インフラストラクチャの構成はバージョン管理下に置かれ、開発者は自動化されたメカニズムを通じて環境のプロビジョニング、構成変更、およびデプロイの実行を行うことができる。このメカニズムは、バージョン管理からコードを取り込み、人の介入なしにオンデマンドでクラウドのAPIを介して操作を実行する。[バージョン管理](/capabilities/version-control/)と自動化を活用することで、すべてのアクションとその出力がログに記録され、各環境におけるあらゆる変更の完全な追跡可能性と監査可能性が確保される。
+
+Infrastructure as Code を活用することで、変更を効果的に管理し、情報セキュリティ管理策を適用できる。例えば、[バージョン管理](/capabilities/version-control/)で指定された構成へのすべての変更を[指定のグループによる承認](/capabilities/streamlining-change-approval)対象とすることで、職務分掌を実現できる。ただし、Infrastructure as Code への移行には、情報セキュリティ管理策の実装に関するポリシーの変更を含め、多大なエンジニアリング工数とプロセスの変更が必要となる。この移行を具体的に進めるには、まずは小規模から始めるとよい。リスクの低い単一のアプリケーションや、意欲的なアーリーアダプターチームを対象に、これらの自動化プロセスをパイロット運用する。これにより、グローバルなポリシー変更を展開する前に、新しいガードレールをテストし、セルフサービスの価値を実証し、部門横断的な信頼関係を構築することができる。
+
+別の例を考えてみよう。クラウドプロバイダーは通常、インフラストラクチャが使用されている間のみ課金する（NISTの第5の特性である「計測可能なサービス」に合致する）が、このような固定費型インフラから変動費型への移行は、調達と財務の両面に大きな影響を及ぼす可能性がある。[Accelerate State of DevOps 2019](/research/2019/dora-report/)では次のように述べられている。「財務部門の中には、クラウドは短期的にはコスト削減につながらなかったと主張する者もいるかもしれないが、クラウドがより高い情報の透明性を提供していることは分かっている。一体なぜだろうか。クラウドはシステム所有者にコストに関する透明な情報を提供する一方で、チャージバックモデルや同様の仕組みがない限り、ユーザーはこれらのコストを支払わない。これにより、チェックされないまま激しく変動するコストが生じ、クラウドコストの予測が困難になる。このような状況では、インフラ費用を負担するチームは、予測可能性が高いという理由でデータセンターを好む傾向がある。たとえデータセンターの可視性の低さが、システムユーザーによるより効率的なシステム構築の意欲を削ぐことになったとしてもである。我々は、組織がインセンティブをより適切に整合させ、チャージバックや同様の仕組みを用いることで、システム所有者がより効率的なシステムを構築するための可視性と、そうするためのインセンティブの両方を持てるようにすることを推奨する。」
+
+> インセンティブを整合させ、システム所有者がより効率的なシステムを構築するための可視性と、そうするためのインセンティブの両方を持てるようにする。
+
+構成レベルと財務レベルの両方でインフラストラクチャがどのように管理されるかを検討することに加え、クラウドが提供できる安定性、信頼性、および俊敏性の向上というメリットを享受するためには、アプリケーションの再アーキテクチャ化が必要になることが多い。システムをクラウドネイティブなパラダイムへと再アーキテクチャ化することについては、Google Cloudのホワイトペーパー [Re-architecting to cloud-native: an evolutionary approach to increasing developer productivity at scale](https://cloud.google.com/rearchitecting-to-cloud-native-whitepaper) で解説されている。
+
+最も重要な検討事項は、クラウド導入によって組織が実際に[より迅速で信頼性の高いリリース](/capabilities/continuous-delivery)や、より高いレベルの可用性、[ベロシティ、および信頼性](/quickcheck/)を実現できたかどうかである。
+
+### プラットフォームの基盤
+柔軟なインフラストラクチャは、成功する[プラットフォームエンジニアリング](/capabilities/platform-engineering/)を支える基盤となるエンジンである。
+
+柔軟なクラウドリソースを内部開発者プラットフォーム（IDP）として抽象化することで、プラットフォームチームは開発者に「舗装された道」を提供できる。目標は、セルフサービスと自律性を優先したマルチテナント環境を設計し、プラットフォームがインフラストラクチャのボトルネックを解消することで、開発者がアプリケーションコードの記述に集中できるようにすることである。
+
+> ...セルフサービスと自律性を優先し... 開発者がアプリケーションコードの記述に集中できるようにする。
+
+## 柔軟なインフラストラクチャ実装におけるよくある落とし穴
+
+* **「クラウド・ペナルティ」（リフト＆シフト）：** 最も危険な落とし穴は、クラウド固有の柔軟性を活用せずに移行することである。DORAの調査によると、クラウドを単なる別のデータセンターとして扱う「リフト＆シフト」アプローチは、パフォーマンスを積極的に低下させることが明らかになっている。ワークロードを移行しながらも、従来の手動プロビジョニングプロセスや中央集権的な変更承認委員会を維持している組織は、「クラウド・ペナルティ」を受けることになる。
+
+> アプリケーションやサービスを根本的に変革する意思がないのであれば、データセンターに留まる方が賢明な場合もある。([Accelerate State of DevOps 2024](/research/2024/dora-report/))
+
+* **ガードレールではなくゲートを構築すること：** IDPの活用は生産性を向上させる一方で、開発者の自律性を制限すると、変更の安定性やスループットを低下させる可能性がある。IDPが硬直的な一律のインフラ要件を強制したり、クラウドリソースへのアクセスに手動のチケット承認を必要としたりする場合、柔軟なインフラストラクチャのメリットが打ち消されてしまう。
+
+* **誤った指標にインセンティブを与えること：** 経営層は、純粋な移行量や速度（例：「第3四半期までにアプリの80%をクラウドに移行する」）にインセンティブを設けることが多い。これにより、チームはモダナイゼーションやアーキテクチャの更新を省略するようになり、結果として、弾力的なスケーリングやオンデマンドのプロビジョニングができない、肥大化したクラウドフットプリントを招くことになる。
+
+
+組織はこの道のりにおいて、以下を含むいくつかの障害を克服しなければならない：
+
+- 規制要件をクラウドネイティブな方法で満たすための、プロセス、アーキテクチャ、およびガバナンスの再設計
+- チームがセルフサービスでデプロイや構成変更を行えると同時に、環境間の論理的な分離を確保し、チャージバックを可能にし、クラウドの肥大化やオーファンインフラストラクチャを防止するマルチテナント型インフラストラクチャアーキテクチャの設計
+- クラウドインフラストラクチャプラットフォーム向けのプロダクト開発能力の構築
+- 調達を、資本投資ではなく従量課金型サービスとしてのインフラストラクチャへと移行させるための支援
+- トレーニングとスキルアップへの投資：組織はクラウドツールを導入しても、チームへのトレーニングを怠ることが多い。開発者や運用担当者には、クラウドネイティブなアプリケーションの構築と保守方法を理解するための専用の時間が必要である。
+- 手動のチケットベースの構成管理に代わり、Infrastructure as Codeを導入するなど、運用をモダンな[サイトリライアビリティエンジニアリング](https://landing.google.com/sre/)（SRE）および[プラットフォームエンジニアリング](/capabilities/platform-engineering/)のプラクティスへ移行させること
+- メインフレーム、パッケージソフトウェア、商用オフザシェルフ（COTS）ソリューションを含む、クラウドネイティブシステムと非クラウドベースシステムとの統合の計画および実行
+
+
+これらの障害を克服するには、[大規模な変革プログラム](/guides/how-to-transform/)が必要である。組織のあらゆるレベルの人々の間での継続的な投資と連携に加え、継続的な学習のための専用の予算と時間を割り当てるなど、人的要素を優先することが不可欠である。
+
+## 柔軟なインフラストラクチャの測定方法
+
+何を測定すべきかを判断するには、まずクラウドインフラストラクチャの導入によってどのようなメリットを得たいかを検討することから始めてください。極めて重要なのは、変更を加える前に、現在の従来のプロセスのベースラインを確立しておくことです。手動プロビジョニングのリードタイムや現在の運用コストなどの既存のメトリクスを記録し、後で経営陣に投資収益率（ROI）を証明するための明確な比較基準を確保してください。その上で、それらのメリットがどの程度実現されているかの測定を開始します。
+
+例えば、コストの可視化向上を目標とする場合、インフラストラクチャのコストが関連する事業部門、チーム、製品、または環境に正しく請求されているかを追跡することが考えられます。
+
+> クラウドサーバーでホストされているワークロードの割合に基づいて成功を測定することは避けてください。
+
+また、以下のようなNISTの特性に照らして直接測定することも可能です。
+
+* **プロビジョニングまでの時間：** 開発者が新しい環境やリソースをリクエストしてから利用可能になるまで、どのくらいの時間がかかるか。
+* **セルフサービス導入率：** インフラストラクチャのリクエストのうち、APIや社内開発者プラットフォームを通じて自動的に処理される割合は、手動でのITサポートチケットを必要とする割合に対してどの程度か。
+* **弾力性メトリクス：** システムは、人の介入なしに、トラフィックのピーク時に自動的にスケールアップし、オフピーク時にスケールダウンできるか。リソース利用率の変動と、自動スケーリングイベントの発生頻度を測定する。
+* **コストの透明性：** 個々の製品チームが、自社の特定のサービスに関連するインフラストラクチャコストを、日次または週次で確認し、予測できるか。
+
+## DORAのその他のリソース
+
+クラウドおよび柔軟なインフラストラクチャに関する詳細は、以下のレポートをご覧ください。
+
+* [State of AI-assisted Software Development 2025](/research/2025/dora-report/)
+* [Accelerate State of DevOps 2024](/research/2024/dora-report/)
+* [Accelerate State of DevOps 2023](/research/2023/dora-report/)
+* [2022 Accelerate State of DevOps Report](/research/2022/dora-report/)
+* [Accelerate State of DevOps 2021](/research/2021/dora-report/)
+* [Accelerate State of DevOps 2019](/research/2019/dora-report/)
+* [Accelerate: State of DevOps 2018](/research/2018/)
+
+## 次のステップ
+
+* [DORAクイックチェック](/quickcheck/)を受けて、チームのソフトウェアデリバリーパフォーマンスを把握しましょう。

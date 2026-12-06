@@ -3,30 +3,110 @@ title: "Team experimentation"
 date: 2023-03-24T12:54:18Z
 category: climate for learning
 draft: false
-headline: "Teamの外の人々からのapprovalなしに新しいideasをtry outできるempowered teamsをbuildingすることによってfasterにinnovateする。"
-summary: "Teamの外の人々からのapprovalなしに新しいideasをtry outできるempowered teamsをbuildingすることによってfasterにinnovateする。"
+headline: "チーム外の承認を得ることなく新しいアイデアを試せる、権限を与えられたチームを構築することで、より迅速にイノベーションを実現できる。"
+summary: "チーム外の承認を得ることなく新しいアイデアを試せる、権限を与えられたチームを構築することで、より迅速にイノベーションを実現できる。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/team-experimentation/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/team-experimentation/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/team-experimentation/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/team-experimentation/index.md` です（CC-BY-4.0）。
 
-多くのso-called agile teamsでさえ、developersは与えられたrequirementsまたはstoriesにのみworkできます。そしてdevelopersのspecialist knowledge、またはdevelopment processでdiscoverしたことにもかかわらず、彼らはそれらのrequirementsとstoriesをchangeできません。Truly agile teamsでは、story cardにwrittenされていることはcustomersとteamの間のconversationのreminderです。Storiesは達成しようとしているbusiness outcomeまたは解決しようとしているproblemからstartします。Teamsはその後何がdoneされる必要があるかをdecideし、それがoutcomeをachieveするかproblemをsolveするかをtestします。
+いわゆるアジャイルチームの多くにおいても、開発者は与えられた要件や
+ストーリーにしか取り組むことができない。また、開発者が持つ専門知識や
+開発プロセスで得られた知見があっても、それらの要件やストーリーを変更することはできない。
+真にアジャイルなチームでは、ストーリーカードに記載されている内容は、
+顧客とチームとの間で行われた対話の備忘録である。
+ストーリーは、達成しようとしているビジネス成果や、
+解決しようとしている課題から始まる。その後、チームは何を行うべきかを決定し、
+それが成果の達成や課題の解決につながるかを検証する。
 
-Organizationがmodern software development techniquesからfullyにbenefitするために、agreed-upon business outcomesをachieveするためにreal usersとexperimentすることをteamsにempowerしなければなりません。このparadigmでは、developersはusersとproblemについてより多くdiscoverするにつれてideasをquicklyにprototypeおよびtestでき、solutionsをdesignします。Teamsはその後learnedしたことをproductまたはserviceのdesignにincorporateします。Lean product management methodを使用して、これらのpracticesはteamsがorganizationにvalueをaddするfeaturesをshipし、それらのfeaturesをよりfrequentlyにshipするのを助けます。
+組織がモダンなソフトウェア開発手法のメリットを最大限に享受するには、
+合意されたビジネス成果を達成するために、実際のユーザーを対象に実験を行えるよう
+チームに権限を付与する必要がある。このパラダイムでは、開発者はユーザーや課題について
+理解を深めるにつれて、迅速にアイデアをプロトタイプ化してテストし、
+ソリューションを設計できる。その後、チームは得られた知見を製品やサービスの設計に
+反映させる。リーンプロダクトマネジメント手法を用いることで、こうした
+プラクティスは、組織に価値をもたらす機能をリリースし、
+それらの機能をより頻繁にリリースすることを可能にする。
 
-Team experimentationはlean product managementの一部です。このapproachはしばしば[visibility of work in the value stream](/capabilities/work-visibility-in-value-stream)、[working in small batches](/capabilities/working-in-small-batches)、および[visibility into customer feedback](/capabilities/customer-feedback)などのcapabilitiesとcombinationで使用されます。これらのcapabilitiesはsoftware delivery performanceとorganizational performanceを予測します。
+チームによる実験は、リーンプロダクトマネジメントの一環である。このアプローチは、
+多くの場合、以下のようなケイパビリティと組み合わせて活用される。
+[バリューストリームにおける作業の可視化](/capabilities/work-visibility-in-value-stream)、
+[スモールバッチでの作業](/capabilities/working-in-small-batches)、
+および [顧客フィードバックの可視化](/capabilities/customer-feedback)。
+これらのケイパビリティは、ソフトウェアデリバリーのパフォーマンスと組織の
+パフォーマンスを予測するものである。
 
-## How to implement team experimentation
+## チームによる実験の実践方法
 
-[DORA research](https://dora.dev)はsoftware delivery performanceを推進するteam experimentationの3つのkey componentsをidentifiesします：
+[DORAの研究](https://dora.dev)
+では、ソフトウェアデリバリーのパフォーマンスを向上させる、
+チームによる実験の3つの主要要素を挙げています。
 
-- Teamの外からのpermissionをgetすることなく、新しいideasにindependentlyにworkする能力。
-- Development中にspecificationsをwriteおよびchangeする能力。
-- Teamの外からのpermissionをgetすることなく、storiesとspecificationsにchangesをmakeする能力。
+-   チーム外部からの許可を得ることなく、
+    自律的に新しいアイデアに取り組める能力。
+-   開発過程で仕様を記述し、変更できる能力。
+-   チーム外部からの許可を得ることなく、
+    ストーリーや仕様を変更できる能力。
 
-これらのabilitiesに基づいて、以下のpracticesはteam experimentationをimproveするのに役立ちます：
+これらの能力に基づき、以下のプラクティスがチームによる実験の改善に役立ちます。
 
--   **Empower teams**。Important problemsをsolveするbusiness goalsのpursuitで新しいideasにworkすることをteamsにempowerおよびallowします。
--   **Provide information and context**。Teamsにinformationとcontextをprovidingすることは、teamsがright workをdoすることについてinformed decisionsをmakeすることをletsします。Organizational outcomesをmeasuringすることはbest decisionsをmakingするためにcriticalなinformationをprovidesするので、teamsはexpected outcomesをachieveしproblemsをsolveできます。
--   **Leave the details to those doing the work**。Appropriateだとdecideしたときにstories、specifications、およびtechnologiesをchangeすることをteamsにallowします。彼らがexpertsであることをunderstandおよびacknowledgeし、empowerします。
+-   **チームに権限を付与する**。チームに権限を与え、重要な課題を解決する
+    ビジネス目標の達成に向けて、新しいアイデアに取り組めるようにする。
+-   **情報とコンテキストを提供する**。チームに情報とコンテキストを提供することで、
+    取り組むべき適切な作業について、十分な情報に基づいた意思決定が可能になる。
+    組織的な成果を測定することは、最適な意思決定を行う上で不可欠な情報となり、
+    チームが期待される成果を上げ、課題を解決することにつながる。
+-   **詳細は実務担当者に任せる**。チームが適切だと判断した場合には、
+    ストーリー、仕様、および技術を変更できるようにする。
+    チームこそがエキスパートであることを理解・認識し、
+    作業を完遂するために必要な技術的判断を下せるよう権限を付与する。
+    最もパフォーマンスの高いチームや組織では、チームが
+    [使用するツールや技術について、十分な情報に基づいた意思決定を行うこと](/capabilities/teams-empowered-to-choose-tools)が認められている。
+
+## チームによる実験で陥りやすい落とし穴
+
+組織がチームによる実験を導入する際、以下のようなよくある落とし穴に
+直面することがよくあります。
+
+-   **実験の重要性を完全に軽視すること**。技術スタッフを単なる指示待ちの
+    要員として扱ってはいけない。チームに作業方法に関する具体的な指示が
+    与えられている場合はなおさらだ。技術スタッフこそが専門家であるため、
+    業務を遂行するために必要な技術的判断を下せるよう、権限を付与すること。
+-   **技術スタッフが迅速かつ容易に実験を設計し、実施できる機会や時間を
+    提供しないこと**。開発者がアイデアを素早くプロトタイプ化し、
+    テストできるよう権限を付与すること。
+
+## チームによる実験を改善する方法
+
+チームが最適な解決策を自由に見つけ出せるようにするため、以下の提案を試してみてください。
+
+-   **定期的にハッカソンを開催する**。ハッカソンは、チームが実験を行い、
+    アイデアを出し合い、共有する機会となる。また、チームが新しい技術や
+    ツールに触れることができるという付加的なメリットもある。
+-   **実験を促進するため、チームが解決策を反復的に改善し、継続的に
+    向上させるよう促す**。問題に対する最初の解決策が最善であるとは限らない。
+    あるサービスや機能の改善が、他の部分の改善につながることも多い。
+-   **開発者や運用担当者が顧客と対話し、観察できるようにする**。
+    こうしたやり取りによって、チームが問題解決や新しいアイデアの創出に
+    活用できるより多くのコンテキストや情報が得られる。
+
+## チームの実験性を測定する方法
+
+システム上で、例えばストーリーや仕様の変更に関する権限リクエストを追跡することで、チームの実験性の証拠をある程度把握できるかもしれない。しかし、実験性の測定にはアンケートの活用を推奨する。
+その核心となる考え方は、チームがこうした取り組みを自由に行い、問題解決のための最適な方法を見つけ出せると感じられることにある。
+
+DORAの研究によると、ハイパフォーマンスなチームは以下の指標によって推進されている。
+
+-   チームが新しいアイデアに取り組める。
+-   チームが許可を求めることなく作業を行える。
+-   チームが開発途中でストーリーや仕様の変更を行える。
+-   チームが許可を求めることなく変更を行える。
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)を参照。
+-   DORAの
+    [研究プログラム](/)を詳しく見る。
+-   [DORA クイックチェック](/quickcheck/)を
+    受けて、業界全体と比較して自社がどのような状況にあるかを把握しよう。

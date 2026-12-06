@@ -6,33 +6,236 @@ date: 2023-03-27T09:48:50+01:00
 updated: 2025-07-17
 category: fast feedback
 draft: false
-headline: "Reliable automated test suitesをbuildingし、software delivery lifecycle全体を通じてすべてのkindsのtestingをperformingすることによってsoftware qualityをimproveする。"
-summary: |
-    "Dev complete"後のseparate phaseとしてではなく、software delivery lifecycle全体を通じてtestする。Continuous testingでは、developersとtestersはside by sideでworkします。High performersはtest-driven developmentをpracticeし、testsからのfeedbackをten minutes未満でgetし、test suitesをcontinuouslyにreviewおよびimproveします（例：defectsをよりbetterにfindし、complexityをcontrol下にkeepするため）。
+headline: "信頼性の高い自動テストスイートを構築し、ソフトウェアデリバリーライフサイクル全体を通じてあらゆる種類のテストを実施することで、ソフトウェアの品質を向上させる。"
+summary: "「開発完了」後の独立したフェーズとしてではなく、ソフトウェアデリバリーライフサイクル全体を通じてテストを実施する。継続的テストでは、開発者とテスターが密接に連携して取り組む。高いパフォーマンスを発揮するチームは、テスト駆動開発を実践し、10分未満でテストからフィードバックを得て、テストスイートを継続的にレビュー・改善している（例えば、欠陥をより効果的に検出し、複雑性を抑制するため）。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/test-automation/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/test-automation/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/test-automation/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/test-automation/index.md` です（CC-BY-4.0）。
 
-Softwareにqualityをbuildingするkeyは、software delivery lifecycle全体を通じてchangesのimpactに関するfast feedbackをgettingすることです。Traditionally、teamsはsystemsのcorrectnessをverifyするためにmanual testingとcode inspectionにreliedしました。これらのinspectionsとtestsはtypicallyに"dev complete"後のseparate phaseでoccurredしました。このapproachは以下のdrawbacksを持っています：
+ソフトウェアに品質を組み込むための鍵は、ソフトウェアデリバリーライフサイクル全体を通じて、変更による影響について迅速なフィードバックを得ることにある。従来、チームはシステムの正当性を検証するために、手動テストやコードインスペクションに頼っていた。これらのインスペクションやテストは、通常、「開発完了」後の別フェーズで実施されていた。このアプローチには、以下のような欠点がある。
 
-* Manual regression testingはexecuteするのにtime-consumingでperformするのにexpensiveであり、processのbottleneckにします。Softwareはfrequentlyにreleasedできず、developersはquick feedbackをgetできません。
-* Manual testsとinspectionsはreliableではありません。なぜなら人々はmanual regression testsのようなrepetitive tasksでpoorであり、inspectionを通じてcomplex software systemへのchangesのimpactをpredictすることはhardだからです。
-* Softwareが"dev complete"になると、developersはchangesに関するfeedbackをgetするのにlong timeをwaitしなければなりません。これは通常defectsをtriageしthemをfixするためのsubstantial workにresultsします。Performance、security、およびreliability problemsはしばしばこのstageでdiscoveredされたときにeven more expensiveにaddressするdesign changesをrequireします。
-* Long feedback cyclesはまたdevelopersがquality codeをbuildする方法をlearnすることをharderにします。そしてschedule pressure下でdevelopment teamsはsometimes qualityを"somebody else's problem"としてtreatできます。
-* Developersがown codeをtestingすることにresponsibleでないとき、彼らがtestable codeをwriteする方法をlearnすることはhardです。
-* Time overにevolveするsystemsのために、test documentationをup to dateにkeepingすることはconsiderable effortをrequiresします。
+* 手動のリグレッションテストは実行に時間がかかり、コストも高いため、プロセスのボトルネックとなる。その結果、ソフトウェアを頻繁にリリースできず、開発者は迅速なフィードバックを得られない。
+* 手動テストやインスペクションは信頼性に欠ける。人間は手動リグレッションテストのような反復作業が苦手であり、また、インスペクションによって複雑なソフトウェアシステムへの変更の影響を予測することは困難だからである。
+* ソフトウェアが「開発完了」になると、開発者は変更に対するフィードバックを得るまで長い時間を待たなければならない。これは通常、欠陥のトリアージと修正に多大な労力を要する結果となる。パフォーマンス、セキュリティ、信頼性の問題は設計変更を必要とすることが多く、この段階で発見された場合、対応コストはさらに高くなる。
+* フィードバックサイクルが長いと、開発者が高品質なコードの書き方を習得することが難しくなる。また、スケジュールのプレッシャーがある状況では、開発チームが品質を「誰か他の人の問題」として扱うことがある。
+* 開発者が自身のコードのテストに責任を持たない場合、テスト可能なコードの書き方を習得することが困難になる。
+* 時間の経過とともに進化するシステムでは、テストドキュメントを最新の状態に保つために相当な労力が必要となる。
 
-代わりに、teamsは以下をすべきです：
+代わりに、チームは以下を行うべきである。
 
-* Software delivery lifecycle全体を通じてすべてのtypesのtestingをcontinuouslyにperformする。
-* Fast、reliable suitesのautomated testsをcreateおよびcurateし、それらは[continuous delivery pipelines](https://continuousdelivery.com/implementing/patterns/#the-deployment-pipeline)の一部としてrunされます。
+* ソフトウェアデリバリーライフサイクル全体を通じて、あらゆる種類のテストを継続的に実施する。
+* 迅速かつ信頼性の高い自動テストスイートを作成・整備し、
+    [継続的デリバリーパイプライン](https://continuousdelivery.com/implementing/patterns/#the-deployment-pipeline)の一環として実行する。
 
-これはteamsがhigh quality softwareをよりfasterにbuild（およびbuildする方法をlearn）するのをhelpするだけでなく、DORAのresearchはそれがimproved software stability、reduced team burnout、およびlower deployment painをdrivesすることも示しています。
+これにより、チームが高品質なソフトウェアをより迅速に開発（およびその手法を習得）できるようになるだけでなく、DORAの研究では、ソフトウェアの安定性向上、チームのバーンアウトの軽減、そしてデプロイ時の負担軽減にもつながることが示されている。
 
-## How to implement automated testing
+## 自動テストの実装方法
 
-Softwareにqualityをbuildするために、development underのsystemのfunctionalityとarchitectureをvalidateするためにdelivery process全体を通じてautomatedとmanual testsの両方をcontinuallyにrunしなければなりません。このdisciplineはorganizationalとtechnical componentの両方を持っています。Organizationally、DORAのresearchはteamsが以下のときにbetterをdoすることをfindsします：
+ソフトウェアに品質を組み込むには、開発中のシステムの機能とアーキテクチャを検証するため、デリバリープロセス全体を通じて自動テストと手動テストの両方を継続的に実行する必要がある。この取り組みには、組織的な側面と技術的な側面の双方がある。組織面では、DORAの研究により、チームが以下の取り組みを行うことで成果が向上することが分かっている。
 
-* Software developmentとdelivery process全体を通じてtestersがdevelopersとalongsideにworkすることをallowする。（Note that "tester" is a role, not...
+* ソフトウェアの開発およびデリバリープロセス全体を通じて、テスターが開発者と連携して作業できるようにする。（なお、「テスター」は役割であり、必ずしも専任の職務であるとは限らないが、以下で述べるようにこれは一般的なパターンである。）
+* デリバリープロセス全体を通じて、探索的テスト、ユーザビリティテスト、受入テストなどの手動テスト活動を実施する。
+* 欠陥をより効果的に検出し、複雑性とコストを抑制できるよう、テストスイートを継続的にレビューし改善する。
+* コードベースへのすべての変更において、本番コードを記述する前にユニットテストを記述するという、テスト駆動開発を開発者に実践させる。
+* テストスイートの高速性を維持する。開発者は、ローカルワークステーションおよび継続的インテグレーションシステムの両方において、自動テストから10分以内にフィードバックを得られる必要がある。
+
+技術的な重要活動は、以下を含む一連の自動テストスイートを構築し、維持することである。
+
+* **ユニットテスト**。通常、単一のメソッド、クラス、または関数を
+    単体でテストし、コードが設計通りに動作することを開発者に保証する。
+    コードのテスト可能性とテストの保守性を確保するため、
+    コードを書く前にユニットテストを記述する。この手法は
+    [テスト駆動開発](http://www.jamesshore.com/v2/books/aoad2)
+    (TDD) として知られている。
+* **受入テスト**：通常、稼働中のアプリやサービス（通常は
+    依存関係を
+    [テストダブル](https://testing.googleblog.com/2013/07/testing-on-toilet-know-your-test-doubles.html)に置き換えたもの）をテストし、
+    より上位レベルの機能が設計通りに動作していること、および
+    デグレが発生していないことを保証する。受入テストの例としては、
+    ユーザーストーリーのビジネス受入基準やAPIの正確性の検証などが挙げられる。
+    これらのテストは開発プロセスの一環として記述する。
+    自動受入テストがパスしない限り、誰も自身の作業を「開発完了」と
+    宣言してはならない。
+
+以下の図は、
+[もともとBrian Marickによって作成され](http://www.exampler.com/old-blog/2003/08/22/#agile-testing-project-2)、
+後に書籍
+[*Agile Testing: A Practical Guide for Testers and Agile Teams*](https://books.google.com/books/about/Agile_Testing.html?id=68_lhPvoKS8C)で引用されたもので、
+実行すべき自動テストと手動テストの種類を示している。
+
+![image](ta-image1.png)
+
+前述の図で示されている自動テストは、
+[継続的デリバリー](/capabilities/continuous-delivery)
+[デプロイメントパイプライン](https://continuousdelivery.com/implementing/patterns/#the-deployment-pipeline)に組み込まれている。
+こうしたパイプラインでは、あらゆる変更に対してビルドが実行され、ソフトウェアパッケージの作成、
+ユニットテストの実施、および場合によっては静的解析などのその他のチェックが行われる。
+これらのパッケージが最初のステージを通過すると、より包括的な
+自動受け入れテスト、そしておそらくパフォーマンステストや脆弱性スキャンなどの
+非機能テストが、自動的にデプロイされて稼働しているソフトウェアに対して実行される。
+受け入れステージを通過したビルドは、通常、手動での検証やユーザビリティテストに
+供される。最終的に、これらの手動ステップでエラーが見つからなければ、
+そのアプリはリリース可能とみなされる。
+
+パイプラインの一環としてテストを継続的に実行することは、開発者への迅速なフィードバック、
+チェックインからリリースまでのリードタイムの短縮、および本番環境における
+エラー率の低減に寄与する。開発者は、数日や数週間ではなくわずか数分で
+作業の大部分を検証できるため、可能な限り速やかにバグを修正できる。
+
+以下の図は、シンプルなリニア型デプロイメントパイプラインの例を示している。
+この例では、緑色は問題が見つからなかったことを、赤色は1つ以上の
+問題が発見されたことを意味する。
+
+![image](ta-image3.png)
+
+デプロイメントパイプラインパターンでは、あらゆる変更によってリリース候補が作成され、
+迅速なフィードバックループによって、プロセスの可能な限り早い段階で問題を
+検出できる。パッケージがパイプラインの終端に到達してもチームがまだ
+リリースに不安を感じる場合や、本番環境で欠陥が発見された場合は、
+テストの追加や更新などによってパイプラインを改善する必要がある。
+
+## よくある落とし穴
+
+* **開発者がテストに関与していないこと。** DORAの研究によると、
+    開発者が自動テストスイートの作成と保守を主に担当し、
+    かつ開発者が受入テストの失敗を簡単に修正できる場合、
+    パフォーマンスの向上につながることが示されている。テスト自動化を
+    他のグループが担当している場合、しばしば2つの問題が発生する：
+
+    * **テストスイートが頻繁に壊れた状態になること。** コードの変更に伴い、
+        テストの更新が必要になる場合がある。開発者がテスト自動化を
+        担当していない場合、担当チームがテストを修正するまで
+        ビルドパイプラインは壊れたままとなる。
+    * **開発者がテストしにくいコードを書くこと。** 開発者は、
+        どのようにテストされるかを考慮せず、与えられた問題を解決しようとする
+        傾向がある。これにより、設計の不十分なコードや、コストが高く
+        保守が困難なテストスイートにつながる可能性がある。
+
+    このようなワークフローにおいても、テスターやQAチームは引き続き重要な役割を
+    担う。テスターはユーザーがシステムとどのようにやり取りするかを理解しているため、
+    システムに対する独自の視点を持っている。テスターと開発者をペアにして
+    自動テストスイートを作成・進化させることは良いプラクティスであり、チームが
+    物理的に同じ場所にいない場合は画面共有ツールを活用するとよい。これにより、
+    互いに学び合い、リアルタイムで問題を解決できる。また、テスターは
+    探索的テストやユーザビリティテストの実施、およびテストスイートの
+    キュレーションを支援する上でも不可欠な役割を果たす。
+
+* **テストスイートのキュレーションを怠ること。** 欠陥をより確実に発見し、
+    複雑さとコストを抑制できるよう、テストスイートを継続的にレビューし、
+    改善すること。例えば：
+
+* 受入テストスイートは、単なる自動化された受入基準の集合ではなく、通常はシステムを通じた実際の
+        [エンドツーエンド](https://testing.googleblog.com/2016/09/testing-on-toilet-what-makes-good-end.html)
+        ユーザージャーニーを表現すべきである。プロダクトの進化に伴い、これらの
+        シナリオや、それを検証するテストスイートも変化していく。このプロセスに関する
+        詳細については、Angie Jones 氏による動画
+        [Setting a Foundation For Successful Test Automation](https://www.youtube.com/watch?v=qYfI2-bC6LA)
+        を参照されたい。
+    * コードを変更するたびに複数のユニットテストも変更しなければならない場合、おそらく
+        [モックへの過度な依存](https://martinfowler.com/articles/mocksArentStubs.html)
+        があるか、あるいはユニットテストスイートの整理が不十分である。
+    * テストスイートを適切に疎結合に保つこと。UI の変更ごとに複数の受入テストが
+        失敗する場合は、[ページオブジェクトパターン](https://martinfowler.com/bliki/PageObject.html)
+        を用いて、テストをテスト対象システムから分離すること。
+    * テストの保守コストが高い場合、それはソフトウェアの
+        [アーキテクチャ](/capabilities/loosely-coupled-teams)
+        に問題があることを示唆している可能性がある。チームの日常業務に
+        [リファクタリング](https://refactoring.com/)
+        を取り入れるなど、ソフトウェアをテストしやすい状態にするための投資を
+        継続すること。
+
+* **ユニットテストと受入テストの比率が不適切であること。** 自動化テストスイートの
+    具体的な設計目標は、エラーを可能な限り早期に発見することである。そのため、
+    実行速度の速いユニットテストを、実行速度の遅い受入テストよりも先に実行し、
+    さらにその両方を手動テストよりも先に実行する。
+
+最も高速なカテゴリのテストでエラーを検出すべきである。受け入れテストや
+    探索的テストでエラーが見つかった場合は、次回以降、より迅速に、より早期に、
+    そしてより低コストでこのエラーを検出できるよう、ユニットテストを追加すること。
+    Mike Cohnは、以下の図に示す理想的な
+    [テスト自動化ピラミッド](https://www.google.com/books/edition/Succeeding_with_Agile/IdT6AgAAQBAJ)
+    について説明しており、そこではほとんどのエラーがユニットテストによって
+    検出される。
+
+    ![image](ta-image2.png)
+
+* **信頼性の低いテストを許容すること。** テストは信頼できるものであるべきだ。つまり、
+    テストがパスしたときにはソフトウェアがリリース可能であると確信でき、テストの
+    失敗は実際の欠陥を示している必要がある。特に、フラキーなテストは
+    許容してはならない。
+    [Googleのフラキーなテストに対する緩和策について読む](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html)。
+
+## テスト自動化を改善する方法
+
+組織に開発者によるユニットテストの文化がまだ根付いていないとしても、心配はいらない。Googleにおいても、創業初期にユニットテストが広く実践されていたわけではなかった。現在の包括的なユニットテストの文化を牽引したのは、Google内の「Testing Grouplet」と呼ばれるボランティアグループである。
+[彼らがどのようにしてユニットテストの導入を推進したか](https://martinfowler.com/articles/testing-culture.html#google)
+を読んでほしい。彼らはGoogle全体にテストの知識を普及させ、開発者にユニットテストの価値を説くための実践コミュニティを構築した。
+
+テスト自動化が不十分な場合は、まずスケルトンのデプロイパイプラインを構築することから始めよう。例えば、単一のユニットテスト、単一の受入テスト、そして探索的テスト環境を立ち上げる自動デプロイスクリプトを作成し、それらを連携させる。その後、プロダクトやサービスの進化に合わせて、段階的にテストカバレッジを高め、デプロイパイプラインを拡張していく。
+
+すでに[ブラウンフィールドシステム](https://wikipedia.org/wiki/Brownfield_(software_development))に取り組んでいる場合は、本記事のガイダンスに従いつつも、包括的な自動テストスイートを後付けで導入することに固執してはいけない。代わりに、価値の高い機能に対して少数の受入テストを作成すること。その上で、新規機能や変更する機能については、開発者にユニットテストと受入テストの作成を必ず義務付けるようにする。メインコードとテストコード双方の品質と保守性を向上させるためにTDDの活用を検討し、最後に、受入テストが失敗した際は、将来的に欠陥をより迅速に発見できるようユニットテストを作成することを徹底してほしい。
+
+保守コストが高く信頼性に欠けるテストスイートがある場合は、思い切って削減することをためらわないでほしい。信頼性が高く、高速で信頼できる10個のテストからなるスイートは、保守が困難で誰も信頼していない数百個のテストからなるスイートよりもはるかに価値がある。
+
+## 自動テストの測定方法
+
+自社環境における自動テストの結果は、以下の方法で測定できます。
+
+<table>
+<thead>
+<tr>
+<th>テスト対象項目</th>
+<th>測定内容</th>
+<th>目標</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>受入テストおよびユニットテストの作成者</td>
+<td>開発者、テスター、および社内のその他のグループが作成したテストの割合</td>
+<td>受入テストの主要な作成者およびメンテナーが開発者であること。</td>
+</tr>
+<tr>
+<td>受入テスト、探索的テスト、および本番環境で発見されたバグの数</td>
+<td>バグ発見率の経時的な変化</td>
+<td>「コストの低い」テストフェーズでより多くのバグが発見されること。チームは探索的テストや本番環境で発見されたバグに対して自動テストを追加し、受入テストで発見されたバグを検出するためのユニットテストを追加すること。</td>
+</tr>
+<tr>
+<td>受入テストの失敗修正に要した時間</td>
+<td>テスト失敗の修正に要した時間の経時的な変化（減少すること）。</td>
+<td>開発者が受入テストの失敗を容易に修正できること。</td>
+</tr>
+<tr>
+<td>自動テストが有意義であること</td>
+<td>実際の欠陥を示す自動テストの失敗件数と、コーディング不備による失敗件数を追跡すること。</td>
+<td>テストの失敗が常に製品の実際の欠陥を示していること。</td>
+</tr>
+<tr>
+<td>デリバリーパイプラインで自動テストが実行されていること</td>
+<td>すべてのパイプライントリガーで全てのテストスイートが実行されているか（はい/いいえ）を確認すること。</td>
+<td>自動テストがメインのパイプラインおよびワークフローの一環として実行されていること。</td>
+</tr>
+</tbody>
+</table>
+
+## DORA のその他のリソース
+
+テスト自動化に関する詳細は、以下の資料をご覧ください。
+
+* [Capabilities: Test Data Management](/capabilities/test-data-management/)
+* [Accelerate State of DevOps Report 2019](/research/2019/dora-report/)
+* [Accelerate State of DevOps Report 2018](/research/2018/dora-report/)
+* [State of DevOps Report 2016](/research/2016/)
+* [State of DevOps Report 2014](/research/2014/)
+
+## 次のステップ
+
+* Google におけるテストの詳細については、
+    [Software Engineering at Google](https://books.google.com/books/about/Software_Engineering_at_Google.html?id=WXTTDwAAQBAJ) を参照してください。
+* [Google Cloud Build](https://cloud.google.com/build/) を使用して、
+    システムを継続的にビルド、テスト、デプロイする方法を学びましょう。
+* [Google Cloud のオブザーバビリティ スイート](https://cloud.google.com/products/observability) を使用して、
+    システムとテストをモニタリングする方法を学びましょう。
+* [DORA クイックチェック](/quickcheck/) を受けて、
+    業界全体と比較して自社がどのような状況にあるかを確認しましょう。

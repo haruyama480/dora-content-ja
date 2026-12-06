@@ -5,32 +5,128 @@ slug: teams-empowered-to-choose-tools
 core: true
 category: climate for learning
 draft: false
-headline: "Toolsとtechnologiesについてinformed decisionsをmakeすることをteamsにempowerする。これらのdecisionsがよりeffectiveなsoftware deliveryをdriveする方法を学ぶ。"
-summary: "使用するtoolsを選択できるteamsはcontinuous deliveryでより良い結果を出します。効果的になるために何が必要かをpractitioners以上に知っている人はいません。"
+headline: "チームがツールやテクノロジーについて十分な情報に基づいた意思決定を行えるよう支援しよう。こうした意思決定が、いかにしてより効果的なソフトウェアデリバリーにつながるかを学ぼう。"
+summary: "使用するツールを自由に選択できるチームは、継続的デリバリーにおいてより高い成果を上げる。効果的に業務を行うために何が必要かは、実務者こそが一番よく分かっている。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/teams-empowered-to-choose-tools/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/teams-empowered-to-choose-tools/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/teams-empowered-to-choose-tools/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/teams-empowered-to-choose-tools/index.md` です（CC-BY-4.0）。
 
-より高いsoftware delivery performanceをachieveし、technical staffの[job satisfaction](/capabilities/job-satisfaction)をincreaseしたい場合、workを行うために使用するtoolsとtechnologiesについてinformed choicesをmakeすることを彼らにempowerすべきです。DORA teamからの[Research](/research/2017/2017-state-of-devops-report.pdf) (PDF) は、これがより良いcontinuous deliveryとより高いsoftware delivery performanceに寄与することを示しています。自分のtoolsを選択できるteamsは、どのようにworkするかおよびperformする必要があるtasksに基づいてこれらのchoicesをmakeできます。効果的になるために何が必要かをpractitioners以上に知っている人はいないので、practitioner tool choiceがより良いoutcomesをdriveするのに役立つことは驚くことではありません。
+ソフトウェアデリバリーのパフォーマンスを向上させ、技術スタッフの
+[職務満足度](/capabilities/job-satisfaction)
+を高めたいのであれば、業務で使用するツールやテクノロジーについて、十分な情報に基づいた選択ができるよう権限を与えるべきである。
+DORAチームによる[調査](/research/2017/2017-state-of-devops-report.pdf)
+(PDF)では、これが継続的なデリバリーの改善とソフトウェアデリバリーパフォーマンスの向上に寄与することが示されている。自らツールを選択できるチームは、自身の働き方や遂行すべきタスクに基づいて選択を行うことができる。実務者が効果的に業務を遂行するために何が必要かを、実務者以上に熟知している者はいないため、実務者によるツール選択がより良い成果につながるのは当然のことと言える。
 
-Teamsがtoolsを選択することをallowすることは、各teamが任意のtoolをselectするfree reinを与えられることを意味しません。Constraintsなしにtechnologiesをintroducingすることはtechnical debtとfragilityをincreaseできます。しかし、tool choiceを他のcapabilities—例えば、systemのfull view、fast feedback、およびwriteするcodeにresponsibleであることをunderstandingすること—とcombineするとき、それはtechnologistsが使用しsupportする必要があるtoolsについてwise decisionsをmakeするのを助けます。このpatternはGoogleやNetflixなどのcompaniesでobservedされており、preferred technical stackがdefaultでsupportedされています。しかし、teamがdifferent toolまたはtechnologyが彼らのcaseにbestであるとstronglyにfeelする場合、彼らはそれをchooseすることをfreeです。Teamsはchoiceがこの新しいtechnical stackをsupportingするworkもdoしなければならないというunderstandingとcomesすることをunderstandします。
+チームにツール選択を認めることは、各チームが望むツールを自由に選択できるという意味ではない。制約なくテクノロジーを導入すると、技術的負債や脆弱性が増大する可能性がある。しかし、ツール選択を他のケイパビリティ――例えば、システムの全体像の把握、迅速なフィードバック、そして自身が記述したコードに責任を持つという認識――と組み合わせることで、技術者が使用するツールやサポートが必要なツールについて、賢明な判断を下す助けとなる。このパターンはGoogleやNetflixのような企業でも見られ、そこでは推奨されるテクニカルスタックがデフォルトでサポートされている。とはいえ、チームが異なるツールやテクノロジーこそが自らのケースに最適であると強く判断した場合は、自由にそれを選択できる。チームは、ツールの選択に伴い、その新しいテクニカルスタックをサポートする作業も自ら行わなければならないことを理解している。
 
-## How to empower teams to choose tools
+## チームにツール選定の権限を与える方法
 
-Organizationがtoolsをselectすることをteamsにempowersするとき、toolsをchooseするfreedomとそれらをacquireおよびsupportするcost、およびdifferent toolsを使用するteamsの間のcommunicatingのadded potential complexityをbalanceすることが重要です。以下は、teamsが自分のtoolsをchooseすることをempowerするかもしれないいくつかの方法です。
+組織がチームにツール選定の権限を与える際は、ツールを選択する自由と、
+その導入・サポートにかかるコスト、および異なるツールを使用するチーム間の
+コミュニケーションにおける複雑性が増す可能性とのバランスを取ることが重要である。
+以下に、チームに独自のツール選定の権限を与えるためのいくつかの方法を挙げる。
 
--   **Establish a cross-team baseline**。Different teamsとcross-functional areas（product managers、developers、testers、operators）からのrepresentativesで、approved toolingのbaselineをestablishします。Baseline set of toolsがorganizationのneedsのmajorityにaddressするのに十分にlargeでdiverseであることをrecommendします。Baselineにincludeするtoolsのexamplesはprogramming languagesとlibraries、testingとdeployment tools、monitoring infrastructure、およびdata backendsです。
+-   **チーム横断的なベースラインを策定する**。さまざまなチームや
+    クロスファンクショナルな領域（プロダクトマネージャー、開発者、
+    テスター、オペレーター）の代表者と共に、承認済みツールのベースラインを策定する。
+    ベースラインとなるツールセットは、組織のニーズの大部分をカバーできるよう、
+    十分に幅広く多様であることを推奨する。ベースラインに含めるツールの例としては、
+    プログラミング言語やライブラリ、テストおよびデプロイツール、
+    モニタリングインフラ、データバックエンドなどが挙げられる。
 
--   **Periodically review the tools**。Periodicallyまたはsprint retrospectivesの一部として、effectivenessをexamineするためにbaseline toolsetをcriticallyにevaluateします。これらのreviewsはまた、新しいtechnologiesをdiscussおよびdemonstrateするopportunitiesをprovideします。
+-   **定期的にツールを見直す**。定期的、あるいはスプリントの
+    レトロスペクティブの一環として、ベースラインのツールセットを批判的に評価し、
+    その有効性を検証する。これらのレビューは、新しい技術について議論し、
+    実演する機会にもなる。
 
--   **Define a process for exceptions**。Base toolsetからdeviatingするためのclearly defined processをcreateします。Projectのためにbaselineの外の新しいtechnologyが使用されるとき、新しいtoolが何であり、なぜそれが使用されたかをdocumentします。このdocumentationはtroubleshootingとprojectのmaintainingのときにcriticalです。Additionally、projectsにincludedされたdocumentationは後でtoolをbaselineにaddingすることをjustifyするために使用できます。
+-   **例外処理のプロセスを定義する**。ベースツールセットから
+    外れる場合のプロセスを明確に定義する。プロジェクトでベースライン外の
+    新技術を使用した際は、その新しいツールが何であるか、およびなぜ使用したかを
+    文書化する。この文書化は、プロジェクトのトラブルシューティングや
+    メンテナンスにおいて極めて重要となる。さらに、プロジェクトに含まれる
+    文書は、後にそのツールをベースラインに追加することを正当化する
+    根拠として活用できる。
 
-Alternative approachはteamsがtoolsをselectすることをletすることです。このstrategyで、各teamはbusiness requirements、development、operationsなど、software delivery processのas much as appropriateを、自分のtool chainを使用してaddressesします。しかし、shared resourcesがあるときにteamsとproduct areasの間のcommunicationへのimpactをconsiderすることをsureにしてください。
+別のアプローチとして、チームにツール選定を任せる方法がある。この戦略では、
+各チームが独自のツールチェーンを用いて、ソフトウェアデリバリープロセス
+（ビジネス要件、開発、運用）の適切な範囲を担う。ただし、共有リソースが
+存在する場合は、チーム間やプロダクト領域間のコミュニケーションへの影響を
+必ず考慮すること。
 
-## Common pitfalls
+## よくある落とし穴
 
-Teamsがtoolsをchooseすることをempowerするときの最もcommonなpitfallはextreme stanceをtakeすることです—例えば、engineersにmatterでzero choiceをgivingするか、engineersにtoo much choiceをgivingすることです。
+チームにツールの選択権限を与える際、最も陥りやすい落とし穴は、
+極端な姿勢を取ること――例えば、エンジニアに一切の選択権を与えないか、
+あるいは選択肢を与えすぎてしまうことである。
 
-Practitionersにtoolsとtechnologiesをforcingすることはstandardizationをimproveできます。しかし、some casesでworksすることは必ずしもevery caseでbest solutionではありません。このapproachはまたopportunitiesをlimitsします。
+実務者にツールや技術を強制すれば、標準化を推進できる。
+しかし、あるケースで有効だった手法が、必ずしもあらゆるケースにおいて
+最善の解決策になるとは限らない。また、このアプローチは、
+[実験と成長](/capabilities/team-experimentation)――
+新興技術を試行・検証できる機会――を制限することにもなる。多くの場合、
+新技術を試行し導入することで、大幅なパフォーマンス向上が実現する。例えば、
+コンテナ化やPaaSが新技術だった頃に、どのチームにも実験が許可されていなければ、
+組織はその結果得られるパフォーマンス向上を実現できなかっただろう。
+
+もう一方の極端な例として、プロジェクトやサービスごとに異なるツールや
+技術を選択すると、技術的負債が生じ、脆弱性が高まる可能性がある。
+ツールチェーンに何かが追加されるたびに、保守コストや運用コストが
+増加する。長期的には、こうしたコストが新技術によって得られた
+パフォーマンス向上分を相殺してしまうこともある。
+
+## チームにおけるツール選定を改善する方法
+
+ツール選定におけるパフォーマンスの鍵は、実際に作業を行うチームに
+その業務に最適なツールを選択させることにある。これを踏まえ、以下に
+いくつかの提案を挙げる。
+
+-   **テックスタックを定期的に評価する**。評価の際は、チームメンバーに
+    現在のツールが要件をどの程度満たしているかを批判的に検討するよう
+    促す。また、これらのレビューの中で、既存ツールの課題について議論し、
+    新たなツールの試行の可能性について検討・計画する。
+-   **新規プロジェクトに向けて積極的に新ツールを調査する**。チームメンバーに
+    新ツールについて検討・試行させ、それらのツールを導入する価値があるか
+    判断させる。新システムの主要部分を、既存技術と提案技術の両方を用いて
+    実装し、期待されるメリットが実現するかを確認する。技術を選定する際は、
+    その技術に伴うコストを十分に把握しておく。これにはライセンス料、
+    サポート費用、およびツールの運用に必要なインフラなどが含まれる。また、
+    技術の導入と保守を支援するために、人員を増員する必要がある場合もある。
+-   **新ツールを試行するための時間を確保する**。定期的に、チームが
+    新規プロジェクトや新技術を自由に試せるセッション（ハッカソンなど）を
+    開催する。これらの試行の結果、すべてのツールが採用されるわけではない。
+    重要なのは、こうした新技術を徐々にスタックに組み込んでいくか、
+    あるいは不適切であると判断することである。
+-   **新ツールを議論するための定期的なプレゼンテーションを実施する**。
+    新しい技術の紹介と議論を行う、組織的なミーティング（ランチミーティング
+    など）を主催する。これは、あるメンバーが取り組んでいる新技術を用いた
+    プロジェクトや、調査中の内容についてプレゼンテーションを行うような
+    カジュアルな形式でもよい。このようなカジュアルなミーティングは、グループで
+    新技術について話し合い、最新情報を把握するのに有効な手段である。
+    効果的なアプローチは、チームメンバーが交代でプレゼンを行うように
+    ローテーションを組むことである。あるいは、他チームのメンバーや社外の
+    人物を招いてプレゼンを行ってもらうこともできる。組織外の人を
+    含めることは特に有益である。なぜなら、ツールの使用経験がある人であれば、
+    長期的に使用して初めて明らかになる隠れたコストや複雑さについて
+    議論できるからである。
+
+目的は、対話の中にテクノロジーを取り入れる方法を模索し、
+チームが自分たちにとって適切なツールやテクノロジーの決定を
+自ら行えるようにすることである。こうした対話の結果、現状のツールを
+使い続けることになる場合もある。
+
+## チームがツールを自由に選択できる環境にあるかを測る方法
+
+チームがツールを自由に選択できる環境にあると感じているかを確認する最善の方法は、
+直接尋ねることだ。チームが使用しているツールの数や、ツールの変更頻度で
+これを測ろうとしてはいけない。チームが同じツールを使い続けていたり、
+あるいはツールを変更していたりするのは、そうするように指示されているからかもしれないからだ。
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)を参照してほしい。
+-   当社の DevOps
+    [リサーチプログラム](/)を詳しく見てほしい。
+-   [DORA クイックチェック](/quickcheck/)を
+    受けて、業界全体と比較して自社がどのような状況にあるかを把握してほしい。

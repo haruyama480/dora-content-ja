@@ -3,48 +3,110 @@ title: "Work in process limits"
 date: 2023-03-25T16:35:37Z
 category: fast flow
 draft: false
-headline: "Workをprioritizeし、人々がworkingしているthingsのamountをlimitし、small numberのhigh-priority tasksをdoneすることにfocusする。"
-summary: "Workをprioritizeし、人々がworkingしているthingsのamountをlimitし、small numberのhigh-priority tasksをdoneすることにfocusする。"
+headline: "作業の優先順位を付け、各自が取り組む案件数を制限し、優先度の高い少数のタスクを完遂させることに注力する。"
+summary: "作業の優先順位を付け、各自が取り組む案件数を制限し、優先度の高い少数のタスクを完遂させることに注力する。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/wip-limits/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/wip-limits/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/wip-limits/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/wip-limits/index.md` です（CC-BY-4.0）。
 
-Too much workとそれをdoするtoo few peopleにfacedしたとき、rookie managersはthroughputをincreasingするhopeでmultiple tasksにpeopleをassignします。Unfortunately、結果はtasksがdoneになるのにlongerをtakeし、processでteamがburns outすることです。
+業務量が多すぎる一方で人員が不足している状況において、新人マネージャーは
+スループットを向上させようと、複数のタスクに人員を割り当てる。
+しかし残念ながら、結果としてタスクの完了に時間がかかり、その過程でチームが
+燃え尽きてしまう。
 
-代わりに、以下をdoすべきです：
+代わりに、次のような対策を講じるべきである。
 
-- Workをprioritizeする
-- 人々がworkするhow muchをlimitする
-- Small numberのhigh-priority tasksをcompletingすることにfocusする
+-   業務の優先順位を付ける
+-   一人あたりの担当業務量を制限する
+-   優先度の高い少数のタスクの完了に集中する
 
-Manufacturing sectorはwork in process (WIP)のamountをlimitingするlong historyを持っています。Factoriesはlarge amountsのinventoryをholdしません。代わりに、customerがproductをordersするとき、partsはin-houseでon-demandにmadeされるか、neededにupstream suppliersからpulledされ、companyはその後just in timeにproductをassemblesします。このprocessをcorrectlyにimplementするとき、shorter lead times、higher quality、lower costs、およびless wasteでend upします。
+製造業には、仕掛品（WIP）の量を制限してきた長い歴史がある。工場は大量の在庫を抱えない。その代わりに、顧客から製品の注文が入ると、部品を社内でオンデマンドに製造するか、上流のサプライヤーから必要に応じて調達し、ジャストインタイムで製品を組み立てる。このプロセスを正しく導入すれば、リードタイムの短縮、品質の向上、コストの削減、そして無駄の低減が実現する。
 
-## How to implement work in process limits
+## 仕掛品制限の導入方法
 
-**Use a storyboard.** Technologyでは、inventoryはinvisibleです。Piles of workやworkのprogressionをseeできるassembly lineのあるshop floorはありません。Inventoryをseeするsimpleな方法は、teamがdoingしているすべてのworkをindex cardsにwriteし、boardにthemをstickすることです。Agile methodsでは、これは_storyboard_をcreatingすることと呼ばれます。
+**ストーリーボードを活用する。** テクノロジー分野において、在庫は目に見えない。作業が山積みになった作業場や、作業の進捗を確認できる組立ラインなどは存在しない。在庫を可視化する簡単な方法は、チームが行っているすべての作業をインデックスカードに書き出し、ボードに貼ることだ。アジャイル手法では、これを _ストーリーボード_ の作成と呼ぶ。
 
-以下のsample storyboardはmultiple functions（analysis、development、testing、operations）をspansし、single productのためのすべてのworkをshowsします。
+以下のサンプルストーリーボードは、複数の機能（分析、開発、テスト、運用）にわたり、単一製品のすべての作業を示している。
 
 ![image](wip-1.png)
 
-*(Source: "Kanban for Ops" board game, Dominica DeGrandis 2013")*
+*(出典：ボードゲーム「Kanban for Ops」、Dominica DeGrandis 2013)*
 
-Storyboardsのcommon practiceは、cardがworked onされたevery dayのためにcardにdotをinkすることです。Teamはどのworkがblockedされているか、またはshouldよりもlongerをtakingしているかをeasilyにseeできます。
+ストーリーボードで一般的に行われている手法は、カードに作業を行った日数分だけ点を記入することだ。これにより、チームはどの作業がブロックされているか、あるいは想定よりも時間がかかっているかを容易に把握できる。
 
-**Specify limits.** Board上の各columnのために、WIP limit、またはそのcolumnに一度にhow many cardsがいることができるかをspecifyします。WIP limitがreachedされた後、それ以上のcardsをcolumnにaddedできず、teamはprevious columnからhighest priority oneをpullingする前にcardがnext columnにmoveするのをwaitしなければなりません。
+**制限値を設定する。** ボードの各列について、WIP制限（その列に同時に置けるカードの枚数）を指定する。WIP制限に達すると、その列にカードを追加することはできなくなり、チームはカードが次の列に移動するのを待ってから、前の列にある最優先のカードをプルしなければならない。
 
-WIP limitsをimposingし、このpull-based processにfollowingすることによってのみ、actuallyにKanban boardをcreateします。
+WIP制限を設け、このプルベースのプロセスに従って初めて、真の意味でのカンバンボードが実現する。
 
-**Determine WIP limits by team capacity.** 例えば、4 pairsのdevelopersがいる場合、"in development" columnに4 cards以上をallowしないでください。
+**チームのキャパシティに基づいてWIP制限を決定する。** 例えば、開発者が4ペアいる場合、「開発中」の列には4枚を超えるカードを置かないようにする。
 
-**Stick to the limits.** WIP limitsはteamsがidleにsittingし、他のtasksがcompletedされるのをwaitingすることにresultできます。このpointでWIP limitsをincreaseしないでください。代わりに、これらのdelaysにcontributingするfactorsにaddressするためにprocessesをimproveするようにworkします。例えば、workをtestするためのenvironmentをwaitingしている場合、environmentsをpreparesするteamがprocessをimproveまたはstreamlineするのをhelpすることをofferするかもしれません。
+**制限を厳守する。** WIP制限により、他のタスクの完了を待ってチームが手待ち状態になることがある。このとき、WIP制限を引き上げてはいけない。代わりに、遅延の要因となっている要素に対処するため、プロセスの改善に取り組む。例えば、テスト環境の準備を待っている場合は、環境構築を担当するチームのプロセス改善や効率化を支援するといった方法が考えられる。
 
-## Common pitfalls with work in process limits
+## 仕掛品制限におけるよくある落とし穴
 
-WIP limitsをimplementingするorganizationsはしばしば以下のpitfallsにencounterします：
+WIP制限を導入する組織では、しばしば以下のような落とし穴に直面します。
 
--   **Not counting invisible work.** Teamがresponsibleであるworkのportionだけでなく、ideaからcustomerまでのwhole value streamをvisualizeすることが重要です。これをdoingすることなしでは、actual bottlenecksをseeすることはimpossibleであり、workのflowへのactually significant constraintsではないproblemsにaddressすることにend upします。（これはlocal optimumsとしても知られています。）
--   **Setting WIP limits that are much too big.** WIP limitsがtoo bigでないことをsureにしてください。Teamがmultiple tasksまたはprojectsの間でtimeをsplittingしている場合、それはWIP limitsがtoo highであるというgood signです。
--   **Relaxing WIP limits.** 人々がidleであるときにWIP limitsをrelaxしないでください。代わりに、それらの人々はvalue streamの他のpartsでhelpingすべきです。
+-   **目に見えない作業をカウントしないこと。** チームが担当している部分だけでなく、アイデアから顧客に至るまでのバリューストリーム全体を可視化することが重要である。これを怠ると、実際のボトルネックを把握できず、実際には作業フローの制約となっていない問題に対処することになってしまう（これは「局所最適」としても知られている）。
+-   **WIP制限を過剰に高く設定すること。** WIP制限が大きすぎないように注意すること。チームが複数のタスクやプロジェクトに時間を分散させている場合、それはWIP制限が高すぎるという兆候である。
+-   **WIP制限を緩和すること。** 人員がアイドル状態になったからといって、WIP制限を緩和してはならない。代わりに、そうした人員はバリューストリームの他の部分で支援を行い、他の箇所で制約となっている問題に対処すべきである。
+-   **現状に甘んじて改善を止めること。** WIP制限を容易に達成できている場合は、制限値を引き下げること。WIP制限の目的は、システム内の問題を顕在化させ、対処できるようにすることにある。また、可視化ディスプレイの列数が増えすぎていないかも確認すべきである。代わりに、デリバリープロセスを簡素化し、ハンドオフを減らす方法を模索すること。プロセス改善への取り組みこそが、フローを向上させる鍵となる。
+
+DevOps Research & Assessment
+の調査によると、WIP制限はソフトウェアデリバリーのパフォーマンス向上に寄与し、特に
+[可視化ディスプレイの活用](/capabilities/visual-management)
+や
+[モニタリングによるフィードバックループ](/capabilities/monitoring-systems)
+と組み合わせることでより高い効果を発揮することが示されている。
+
+## 仕掛品制限を改善するための方法
+
+-  **作業を可視化する。** その際、すべての作業を
+    洗い出し、複数のチームやステークホルダーが見えるようにする。（詳細は
+    [視覚的表示](/capabilities/visual-management)
+    を参照）。
+-  **チームの処理能力に見合ったWIP制限を設定する。**
+    -   本番サポート、会議時間、
+        技術的負債などの活動を考慮に入れる。
+    -   プロセスの各段階において、タスクに従事できる人数を
+        超えるWIPを許可しない。
+    -   複数のタスクに時間を分散させることを強いない。
+    -   特定の作業が完了したら、その作業を表すカードを
+        次の列に移動させ、キューで待機している最優先の
+        作業をプルする。
+-  **ステークホルダーが全作業の優先順位を決定するための
+    週次ミーティングを設ける。** ステークホルダーに対し、出席しなければ
+    その作業は完了しないことを伝える。
+-  **フローの向上に取り組む。** システムを通過する作業のリードタイムを
+    測定する。カードに作業開始日と作業終了日を記録する。この情報から、
+    作業がシステムを通過するまでにかかる日数を示す累積度数分布図を
+    作成できる。このデータにより、平均リードタイムとばらつきを
+    算出でき、ばらつきを小さくすることを目指す。ばらつきが大きい
+    ということは、プロジェクトのスコープ設定が不適切であるか、チーム
+    外に重大な制約があることを意味する。また、ばらつきが大きいと、
+    将来の作業に関する見積もりや予測の信頼性も低下する。
+-  **作業プロセスを改善する。** ハンドオフを減らし、タスクを簡素化・
+    自動化し、作業を完了させるためのより良い連携方法を検討する。いくつかの
+    障害を取り除き、状況が円滑になったところで、WIP制限をさらに
+    下げて次の障害を明らかにする。理想的なのはシングルピースフローであり、
+    これは待機時間や手戻りを最小限に抑え、アイデアから顧客まで作業が
+    流れることを意味する。この理想は達成できないかもしれないが、
+    継続的改善のプロセスにおいて指針となる「真北」として機能する。
+
+## 仕掛品制限を測定する方法
+
+WIP制限は測定するものではなく、設定するものである。しかし、改善策を模索し続けることは重要だ。定期的なレトロスペクティブでは、以下の質問を投げかけてみよう。
+
+-   バリューストリーム全体（アイデアから顧客まで）の平均リードタイムとばらつきを把握しているか？
+-   フローを増やし、それによって作業のリードタイムを短縮する方法を見つけられているか？
+-   WIP制限によって、フローの向上を妨げている障害が浮き彫りになっているか？
+-   それらの障害に対して対策を講じているか？
+
+## 次のステップ
+
+-   他の記事やリソースへのリンクについては、
+    [Google Cloud DevOps ページ](https://cloud.google.com/devops)を参照してほしい。
+-   DORAの
+    [研究プログラム](/)を探索してみよう。
+-   [DORA クイックチェック](/quickcheck/)を
+    受けて、業界全体と比較して自社がどのような状況にあるか把握しよう。

@@ -7,61 +7,102 @@ date: 2025-12-08
 updated: 2026-01-12
 category: AI
 draft: false
-headline: "Ambiguityはriskをcreateします。Clear policyはeffective experimentationのために必要なpsychological safetyをprovideします。"
-summary: "Clear and communicated AI stanceは、developersがAI toolsをどのように使用することがexpectedおよびpermittedされているかについてのorganizationのofficial、widely understood positionです。それはrestrictive policiesを超えてpractical guardrailsをprovideし、developersがどのtoolsがallowedであるか、どのdataがsafe to useであるか、およびorganizationが彼らのexperimentationをsupportすることを知っていることを保証します。"
+headline: "曖昧さはリスクを生む。明確な方針は、効果的な試行錯誤に必要な心理的安全性をもたらす。"
+summary: "明確かつ周知されたAIスタンスとは、開発者がAIツールをどのように利用することが期待され、また許可されているかに関する、組織の公式かつ広く共有された方針のことである。これは単なる制限的なポリシーにとどまらず、実用的なガードレールを提供することで、どのツールが許可され、どのデータの利用が安全であるか、そして組織が開発者の試行錯誤を支持していることを確実にするものである。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/clear-and-communicated-ai-stance/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/clear-and-communicated-ai-stance/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/clear-and-communicated-ai-stance/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/clear-and-communicated-ai-stance/index.md` です（CC-BY-4.0）。
 
-## The cost of ambiguity
+## 曖昧さがもたらす代償
 
-Ambiguityはinnovationとsafetyをstiflesします。Clear guidanceなしでは、organizationsは2つのequally detrimental extremesにfaceします：invisible lineをcrossすることをfearしてtoo conservativelyにactingするdevelopers、またはsignificant riskをintroduceするunvetted toolsを使用してtoo permissivelyにactingするdevelopers。
+曖昧さはイノベーションと安全性を阻害する。明確な指針がなければ、組織は等しく有害な2つの極端な状況に直面することになる。すなわち、開発者が目に見えない一線を越えることを恐れて過度に保守的に振る舞うか、あるいは過度に寛容に振る舞い、重大なリスクを招く未検証のツールを使用するかである。
 
-**Clear and communicated AI stance**はこのuncertaintyへのcorrectiveとしてactsします。それはwikiにburiedされた単なるlegal documentではありません。それはdevelopersに"Here is how we expect you to use AI, here are the tools you can use, and here is how we support you."と言うcomprehensible、widely socialized frameworkです。
+**明確で周知されたAI方針**は、こうした不確実性に対する是正策となる。それは単にWikiに埋もれた法的文書ではなく、開発者に対して「AIをどのように活用してほしいか、利用可能なツールは何か、そしてどのように支援するか」を伝える、理解しやすく広く浸透した枠組みである。
 
-DORA researchはこのcapabilityがpowerful amplifierであることを示しています。Organizationのstanceがclearでwell-communicatedである場合、それはAIのindividual effectiveness、organizational performance、およびsoftware delivery throughputへのpositive impactを増幅します。おそらく最も重要なことに、それはAIをanxietyのsourceからfrictionをreducingするtoolにturnsします。
+DORAの調査によると、この能力は強力な増幅要因となる。組織の姿勢が明確で適切に周知されていれば、個人の有効性、組織のパフォーマンス、そしてソフトウェアデリバリーのスループットに対するAIのポジティブな影響が増幅される。おそらく最も重要なのは、AIを不安の種から、摩擦を軽減するためのツールへと変える点である。
 
-> DORA researchはhigh degree of certaintyで、clear and communicated AI stanceがAIの<strong>individual effectiveness</strong>と<strong>organizational performance</strong>へのpositive influenceを増幅することを発見しました。さらに、それはAIがfrictionに対してしばしば持つneutral effectをbeneficial decrease in frictionにturnsします。
 
-## The AI Angle: Psychological safety as an enabler
+> DORAの調査により、明確かつ周知されたAIに対する姿勢が、<strong>個人のパフォーマンス</strong>と<strong>組織の業績</strong>に対するAIの好影響を増幅させることが高い確度で明らかになった。さらに、AIが摩擦に及ぼしがちな中立的な影響を、有益な摩擦の軽減へと転換させる。
 
-Ambiguityはadoptionをstiflesします。Developerがcoding assistantを使用することがfiredまたはsuedされるかどうかわからない場合、彼らはlikelyにusageをhide（shadow AI）するか、technologyをentirelyにavoidします。
+## AIの視点から：心理的安全性という促進要因
 
-Clear stanceはeffective experimentationのために必要なpsychological safetyをprovideします。それはcognitive loadを"Am I allowed to do this?"から"How can I use this to solve my problem?"にshiftします。Practical guardrails—どのdata classification levelsがどのtoolsにappropriateであるかなど—をdefiningすることによって、organizationsはsafe boundaries内でinnovateすることをteamsにempowerします。
+曖昧さは導入の妨げとなる。開発者が、コーディングアシスタントの利用によって解雇されたり訴訟を起こされたりするのではないかと不安を抱けば、その利用を隠す（シャドーAI）か、あるいはその技術自体を完全に避けることになるだろう。
 
-Researchはsuccessful stanceがdevelopersの間の4つのkey perceptionsによってdefinedされることを示しています：
+明確なスタンスは、効果的な実験に必要な心理的安全性をもたらす。これにより、認知負荷は「これをやってもいいのだろうか」から「これをどう活用して問題を解決できるか」へと転換される。どのデータ分類レベルがどのツールに適しているかといった実務的なガードレールを定義することで、組織はチームが安全な範囲内でイノベーションを起こせるよう後押しできる。
 
-1.  **Expectation:** AIを使用することがexpectedであるように感じますか？
-2.  **Support:** Organizationはexperimentationをsupportしますか？
-3.  **Permission:** どのtoolsがpermittedであるかがclearですか？
-4.  **Applicability:** Policyはspecificallyに私のroleにapplyしますか？
+研究によれば、成功するスタンスは、開発者が持つ4つの主要な認識によって定義される。
 
-## How to implement a clear AI stance
+1.  **期待:** AIの利用が期待されていると感じられるか？
+2.  **支援:** 組織は試行錯誤を支援しているか？
+3.  **許可:** どのツールが許可されているか明確か？
+4.  **適用性:** ポリシーは自分の役割に特に適用されるか？
 
-Clear stanceをbuildingすることは、executive visionからdaily workflowsへのjourneyです。それはrisk managementとdeveloper realityをbalanceするためのcross-functional effortを必要とします。
+## AIに対する明確なスタンスを確立する方法
 
-### Secure executive sponsorship
+明確なスタンスの構築は、経営層のビジョンから日々のワークフローへと至る道のりである。リスク管理と開発者の実態とのバランスを取るには、部門横断的な取り組みが求められる。
 
-Clarityはtopからstartsします。Leadershipはclear AI missionとadoption planをdefineおよびchampionしなければなりません。これはstrategic importanceをsignalし、organization全体でcomprehensive policyをenactするために必要なauthorityをprovideします。
+### 経営層の強力な支持を確保する
 
-### Form a cross-functional working group
+明確な方針はトップから始まる。リーダーシップ層は、明確なAIミッションと導入計画を策定し、それを強力に推進しなければならない。これにより、戦略的な重要性が示されるとともに、組織全体に包括的なポリシーを施行するために必要な権限が付与される。
 
-Legalまたはsecurity departmentによってsolelyに作成されたpolicyはrealityとのcontactをsurviveするunlikelyです。Engineering、legal、security、IT、およびproduct leadershipからのrepresentativesを含むworking groupを使用してstanceをauthorします。このgroupはriskとutilityをbalanceするためにuniquely positionedされています。
+### 部門横断的なワーキンググループを編成する
 
-### Adopt a "three-bucket" framework
+法務部門やセキュリティ部門のみで策定されたポリシーが、現実に即したものになる可能性は低い。エンジニアリング、法務、セキュリティ、IT、およびプロダクトリーダーの代表者を含むワーキンググループを構成し、方針を策定すること。このグループこそが、リスクと有用性のバランスを取るのに最適な立場にある。
 
-Binary "yes/no" policyをavoidします。代わりに、toolsとuse casesを3つのclear bucketsにcategorizeします：
+### 「3つのバケット」フレームワークを採用する
 
-* **Prohibited:** Never allowedなhigh-risk uses（例：public chatbotにcustomer PIIをpastingする）。
-* **Permitted with guardrails:** Specific controlsでのみallowed（例：enterprise-grade、approved toolでproprietary codeを使用する）。
-* **Allowed:** Actively encouragedされるlow-risk、high-value activities（例：proprietary dataなしでboilerplate codeをgeneratingするかideasをbrainstormingする）。
+「あり／なし」という二者択一の方針は避けること。代わりに、ツールとユースケースを3つの明確なバケットに分類する。
 
-### Publish as a "living document"
+* **禁止：** 一切認められない高リスクな利用（例：顧客の個人識別情報（PII）を公開チャットボットに貼り付けるなど）。
+* **ガードレール付きで許可：** 特定の管理策がある場合のみ許可される利用（例：企業グレードの承認済みツールを用いて独自コードを使用するなど）。
+* **許可：** 積極的に推奨される低リスクかつ価値の高い活動（例：独自データを用いない定型コードの生成やアイデア出しなど）。
 
-Policyをstatic PDFにlockしないでください。Central、searchable developer hubでliving documentとしてpublishします。このhubはapproved toolsのofficial list、policy自体、およびevolving FAQをhostすべきです。
+### 「リビングドキュメント」として公開する
 
-### Socialize and establish feedback loops
+ポリシーを静的なPDFで固定してはいけない。検索可能な一元管理型の開発者ハブに、リビングドキュメントとして公開しよう。このハブには、承認済みツールの公式リスト、ポリシー本体、そして随時更新されるFAQを掲載すべきである。
 
-Policyは誰もそれが存在することを知らない場合はuselessです。"Town halls"とteam meetingsを通じてそれをlaunchします。Crucially、developersがquestionsをaskするかnew toolsをsuggestできるfeedback loopをestablishします。これはpolicyがAI technologyのrapid paceとalongsideにevolveすることを可能にします。
+### 周知とフィードバックループの構築
+
+ポリシーは、存在が知られていなければ意味がない。「タウンホールミーティング」やチームミーティングを通じて周知しよう。重要なのは、開発者が質問したり新しいツールを提案したりできるフィードバックループを構築することだ。これにより、AI技術の急速な進化に合わせてポリシーを進化させることができる。
+
+## よくある落とし穴
+
+* **「一度きり」のポリシー：** スタンスを静的な文書として扱うこと。AI技術は月単位で進化するため、得られた知見に基づき、定期的にポリシーを見直し、更新する必要がある。
+* **「むち打ち」効果：** チームに適応する時間を与えず、頻繁にポリシーを変更すること。絶え間ない変更は、ポリシーが全くない状態よりも悪影響を及ぼしかねない。
+* **近視眼的な策定：** エンジニアリング側の意見を取り入れず、特定の部門（法務やセキュリティなど）に条件を一方的に決定させることは、ソフトウェア開発の実務的な実態を無視したスタンスを招く。
+
+## 投資に値する理由
+
+> 当社のチームがすでにAIを活用していることは分かっている。業界データによれば、開発者の90%が活用しているという。現状では、おそらく水面下で、あるいは躊躇しながら利用していることだろう。明確かつ周知されたAI方針を策定することは、単に「コンプライアンス上の形式的な要件を満たす」ことではない。摩擦を積極的に軽減し、チームがより迅速に働けるようにすることなのだ。DORAの研究では、方針を明確にすることで、個人の有効性と組織パフォーマンスの向上効果が増幅されることが証明されている。
+
+## 測定方法
+
+この能力を測定する最も直接的な方法は、チームにアンケートを実施し、明確性に対する認識を測ることである。単にドキュメントが存在するかどうかを測るのではなく、その*理解度*を測定しなければならない。
+
+### チームに尋ねる[アンケート項目](/ai/capabilities-model/questions/#clear-and-communicated-ai-stance)
+
+* **明確性：** 業務で使用してよいAIツールと使用禁止のツールが、どの程度明確になっているか？
+* **サポート：** 組織は、AIの試行をどの程度支援しているか？
+* **期待：** 業務でのAI利用が義務付けられていると、どの程度感じているか？
+* **適用範囲：** 組織のAIポリシーは、自身の業務にどの程度直接的に適用されているか？
+
+### 追跡すべきシステム指標
+
+* **ポリシーへの関与度：** 社内AIポリシー文書のページビュー数および滞在時間。
+* **問い合わせ件数：** ツールの承認やポリシーの解釈に関して、公開チャネルで寄せられた質問数。
+
+## DORAの関連情報
+
+健全なデータエコシステムに関する詳細は、以下の資料をご参照ください。
+
+* [DORA AI能力モデルレポート](/ai/capabilities-model/report/)
+* [2025年版 AI支援型ソフトウェア開発の現状レポート](/research/2025/dora-report/)
+* [生成AIに対する開発者の信頼醸成](/insights/trust-in-ai/)
+* [AI出力の正確性を超えた懸念事項](/insights/concerns-beyond-accuracy-of-ai-output/)
+* [開発者の生成AI導入支援：組織向けの4つの実践的戦略](/insights/adopt-gen-ai/)
+
+## 次のステップ
+
+* ブログ記事「[生成AI向けの利用許諾ポリシーの策定方法（スマートに見せるコツ付き）](https://cloud.google.com/transform/how-to-craft-an-acceptable-use-policy-for-gen-ai-and-look-smart-doing-it)」を読む。
+* [DORAクイックチェック](/quickcheck/)を受けて、チームのソフトウェアデリバリーパフォーマンスのベースラインを把握する。

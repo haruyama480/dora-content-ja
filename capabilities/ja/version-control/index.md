@@ -7,43 +7,168 @@ date: 2023-03-27
 updated: 2026-01-12
 category: fast flow
 draft: false
-headline: "Version controlはreproducibilityとtraceabilityを保証し、AIがchangeのvelocityを加速させる中で重要なsafety netとして機能する。"
-summary: "Application code、application configurations、system configurations、environmentsのbuildとconfigurationを自動化するためのscriptsを含む、すべてのproduction artifactsに対するversion control system（GitやSubversionなど）の使用。"
+headline: "バージョン管理は再現性と追跡可能性を確保し、AIによって変化の速度が加速する中で、極めて重要なセーフティネットとして機能する。"
+summary: "アプリケーションコード、アプリケーション設定、システム設定、および環境のビルド・構成を自動化するスクリプトを含むすべての本番用アーティファクトに対する、GitやSubversionなどのバージョン管理システムの利用。"
 ---
 
-> **出典**: この記事は [DORA](https://dora.dev/capabilities/version-control/) のコンテンツを基にしています。  
-> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/version-control/index.md` です（CC-BY-4.0）。  
-> 専門用語は意図的に英語のままにしています。
+> **出典**: この記事は [DORA](https://dora.dev/capabilities/version-control/) のコンテンツを基にしています。
+> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/version-control/index.md` です（CC-BY-4.0）。
 
-Git、Subversion、Mercurialなどのversion control systemsは、filesを整理し、teamsとorganizations全体でそれらのcreation、controlled access、updating、deletionを調整するためのlogicalな手段を提供します。Version controlはautomationと密接に関連しています。実際、automationと[continuous integration](/capabilities/continuous-integration)は、automation自体のsource code、自動化されるconfiguration、および配布されるdataのためにこれらのfilesに依存しています。
+Git、Subversion、Mercurialなどのバージョン管理システムは、チームや組織を横断してファイルを整理し、その作成、アクセス制御、更新、削除を調整するための論理的な手段を提供する。バージョン管理は自動化と密接に関連している。実際、自動化や[継続的インテグレーション](/capabilities/continuous-integration)は、自動化自体のソースコードだけでなく、自動化対象となる設定や配布されるデータについても、これらのファイルに依存している。
 
-> Researchは一貫して、version controlの包括的な使用がcontinuous deliveryを予測することを示しています。AIの時代では、このcapabilityはさらに強力です：強力なversion control practicesは、**AI adoptionのindividual effectivenessとteam performanceへのpositive impactを増幅します**。
+> 研究により、バージョン管理を包括的に活用することが継続的デリバリーの実現を予測する要因となることが一貫して示されている。AI時代において、この能力はさらに強力なものとなる。強固なバージョン管理プラクティスは、**AI導入が個人の生産性やチームのパフォーマンスに与える好影響を増幅させる**。
 
-Software deliveryを改善するために、teamsはsource code、testおよびdeployment scripts、infrastructureおよびapplication configuration information、および依存する多くのlibrariesとpackagesに対してversion controlを使用する必要があります。Version control systemでは、teamsはenvironmentsのcurrent（およびhistorical）stateをqueryできる必要があります。Version controlはまた、disaster recoveryやauditabilityなどの直接的なbenefitsを提供します。
+ソフトウェアデリバリーを向上させるためには、チームはソースコード、テストおよびデプロイ用スクリプト、インフラストラクチャおよびアプリケーションの設定情報、そして依存する数多くのライブラリやパッケージにバージョン管理を利用する必要がある。バージョン管理システムにおいて、チームは環境の現在（および履歴）の状態を照会できなければならない。また、バージョン管理は災害復旧や監査可能性といった直接的なメリットも提供する。
 
-特に、version controlは以下の重要なrequirementsを満たすのに役立ちます：
+特に、バージョン管理は以下の重要な要件を満たすのに役立つ。
 
-* **Reproducibility**。Teamsは任意のenvironmentを完全にautomatedな方法でprovisionでき、同じconfigurationから再現された新しいenvironmentがidenticalであることを知る必要があります。この目標を達成するためのprerequisiteは、environmentをprovisionするために必要なscriptsとconfiguration informationがsharedでaccessibleなsystemに格納されていることです。
+* **再現性**。チームはいかなる環境も完全に自動化された方法でプロビジョニングでき、同じ設定から再現された新しい環境が同一であることを確認できる必要がある。この目標を達成するための前提条件は、環境のプロビジョニングに必要なスクリプトと設定情報が、共有可能でアクセス可能なシステムに保存されていることである。
 
-* **Traceability**。Teamsは任意のenvironmentを選び、そのenvironmentを作成するために使用されたすべてのdependencyのversionsを迅速かつ正確に決定できるべきです。また、environmentの2つのversionsを比較し、それらの間で何がchangedしたかを見ることができるべきです。
+* **トレーサビリティ**。チームは任意の環境を選択し、その環境の構築に使用されたすべての依存関係のバージョンを迅速かつ正確に特定できる必要がある。また、2つの環境バージョンを比較して、その間で何が変更されたかを確認できる必要がある。
 
-これらのcapabilitiesはteamsにいくつかの重要なbenefitsを与えます：
+これらの機能により、チームはいくつかの重要なメリットを享受できます。
 
-* **Disaster recovery**。Environmentに何かがうまくいかない場合—例えば、hardware failureやsecurity breach—teamsはserviceをrestoreできるように、deterministicな時間でそのenvironmentをreproduceできる必要があります。
+* **災害復旧**。環境に問題が発生した場合（例えばハードウェア障害やセキュリティ侵害など）、チームはサービスを復旧させるために、確定的な時間内でその環境を再現できる必要があります。
 
-* **Auditability**。Delivery processのintegrityを実証するために、teamsはすべてのdeploymentからそれが由来するelements（それらのversionを含む）へのbackward pathを示すことができる必要があります。包括的なconfiguration managementとdeployment pipelinesの組み合わせを通じてこれを可能にします。
+* **監査可能性**。デリバリープロセスの整合性を証明するため、チームはすべてのデプロイメントから、それを構成する要素（およびそのバージョン）に至る遡及的な経路を提示できなければなりません。これは、包括的な構成管理とデプロイメントパイプラインを組み合わせることで実現できます。
 
-* **Higher quality**。Software delivery processは、development、testing、production environmentsが準備されるのを待つ長いdelaysの対象となることがよくあります。このpreparationがversion controlからautomaticallyに行われる場合、teamsはchangesのimpactに関するfeedbackをより迅速に得ることができ、teamsがsoftwareにqualityをbuildすることを可能にします。
+* **品質の向上**。ソフトウェアデリバリープロセスでは、開発、テスト、および本番環境の準備待ちによる長い遅延が発生することがよくあります。この準備をバージョン管理から自動的に行えるようにすれば、チームは変更による影響についてより迅速にフィードバックを得ることができ、ソフトウェアに品質を組み込むことが可能になります。
 
-* **Capacity management**。Teamsがenvironmentsにより多くのcapacityを追加したい場合、既存のserversのreproductionsを作成する能力がessentialです。このcapabilityは、現代のcloud-based distributed systemsのhorizontal scalingを可能にします。
+* **キャパシティ管理**。チームが環境にさらなるキャパシティを追加したい場合、既存サーバーの複製を作成できる能力が不可欠です。この機能により、モダンなクラウドベースの分散システムの水平スケーリングが可能になります。
 
-* **Response to defects**。Teamsがcritical defectやsystemの一部のcomponentのvulnerabilityを発見した場合、できるだけ早くsoftwareの新しいversionをreleaseする必要があります。すべてのartifactsをversion controlに格納することは、teamsが以前にverifiedされたworking stateに迅速かつ確実にroll backできることを意味します。
+* **欠陥への対応**。チームが重大な欠陥やシステムコンポーネントの脆弱性を発見した場合、可能な限り迅速にソフトウェアの新バージョンをリリースする必要があります。すべてのアーティファクトをバージョン管理下に置くことで、チームは以前に検証済みの正常な状態へ、迅速かつ確実にロールバックできます。
 
-Environmentsがより複雑でheterogeneousになるにつれて、これらの目標を達成することは次第に難しくなります。複雑なenterprise systemに対してperfectなreproducibilityとtraceabilityを達成することは不可能です（最低限、すべてのreal systemはstateを持っています）。したがって、configuration managementの重要な部分は、architecture、environments、processesを簡素化し、期待されるbenefitsを達成するために必要なinvestmentを減らすために作業することです。
+環境が複雑化・多様化するにつれ、こうした目標を達成することは次第に
+困難になっている。複雑なエンタープライズシステムにおいて、完全な
+再現性と追跡可能性を実現することは不可能である（少なくとも、あらゆる実システムには状態が存在する）。したがって、構成管理の重要な一環は、
+アーキテクチャ、環境、およびプロセスを簡素化し、
+期待されるメリットを得るために必要な工数を
+削減することにある。
 
-## What's next
+## AIという視点：スピードを支えるセーフティネット
 
-- 他のarticlesとresourcesへのlinksについては、[Google Cloud DevOps page](https://dora.dev)を参照してください。
-- Version controlについてさらに学ぶには、関連するcapabilitiesを参照してください。
-- 私たちのDevOps [research program](/)を探索してください。
-- [DORA quick check](/quickcheck/)を受けて、industryの他の部分と比較してどこに立っているかを理解してください。
+組織がAIを導入するにつれ、コード生成の量と速度が劇的に増加している。これによりスループットは向上する一方で、ソフトウェアデリバリーの不安定化を招くことも少なくない。強固なバージョン管理の実践は、チームがAI生成コードを自信を持って試行するための不可欠なセーフティネットとなる。
+
+AIは、「頻繁なコミット」という原則を、ベストプラクティスから極めて重要な安全策へと変貌させる。AIツールは開発者のワークフローに強力な非決定性をもたらす可能性があるため、「試行錯誤」のサイクルにおいては、従来の「準備が整った時点でコミットする」というモデルでは不十分となる。AIを効果的に活用するには、開発者は「アウターループ」の規律（クリーンでレビュー可能な変更）を「インナーループ」に持ち込み、クリーンな状態になるたびに小規模で頻繁なコミットを行う必要がある。
+
+さらに、バージョン管理は今やAIアーティファクトを保存する場となっている。チームは、知識を共有し監査証跡を作成するために**AIプロンプト**を、またAIアシスタントのチーム規範やガードレールを確立するために**エージェント設定ファイル**（`GEMINI.md` や `CLAUDE.md` など）をバージョン管理すべきである。
+
+## なぜ今これが重要なのか
+
+> 私たちはスピードを上げるためにワークフローにAIを取り入れているが、そのスピードにはリスクが伴う。バージョン管理こそが私たちのセーフティネットだ。これにより、AIが生成したミスを即座に元に戻せるようになり、監査可能な履歴を保持できる。AIプロンプトや設定を含むすべてをバージョン管理しなければ、それはブレーキのない状態で突き進むようなものだ。今これらのプラクティスに投資することこそが、将来的に大胆なイノベーションを実現することにつながる。
+
+
+## バージョン管理の実装方法
+
+バージョン管理を実装する際は、まず達成したい目標を
+測定可能な形で定義することを推奨する。これにより、自身やチームが
+目標に到達するための最適な道筋を決定できる。また、このアプローチを採用すれば、
+選択した道筋にコストがかかりすぎたり時間がかかりすぎたりした場合に、
+方向転換したり目標を再評価したりすることも可能になる。
+
+バージョン管理システムは、システム内に保存されたファイルの変更履歴を記録する。これらの
+ファイルには、ソースコードやアセット、あるいはソフトウェア開発プロジェクトの
+一部となり得るその他のドキュメントが含まれる。チームは「コミット」または
+「リビジョン」と呼ばれる単位で変更を行う。各リビジョンは、そのリビジョンに関連する
+メタデータ（誰がいつ変更を加えたかなど）とともにシステムに保存される。これにより、チームは
+コミット、比較、マージ、および以前のリビジョンへの復元を行うことができる。また、本番環境の
+オブジェクトを以前のバージョンに戻す手段を確立することで、リスクを
+最小限に抑えることができる。
+
+チームは、壊滅的な事象が発生した場合でも、本番サービスを繰り返し、かつ
+予測可能な形で（そして理想的には迅速に）復元できなければならない。そのため、
+以下のアセットを共有バージョン管理リポジトリにチェックインする必要がある：
+
+* すべてのアプリケーションコードおよび依存関係（例：ライブラリや
+    静的コンテンツ）
+* データベーススキーマ、アプリケーション参照データなどを
+    作成するために使用されるあらゆるスクリプト
+* 前のステップで説明したすべての環境作成ツールおよびアーティファクト
+    （例：VMwareイメージ構築スクリプトや
+    Terraformファイル）
+* コンテナの作成および構成に使用されるあらゆるファイル（例：Docker
+    ファイルやビルドパック）
+* すべてのサポート用自動テストおよびあらゆる手動テストスクリプト
+* コードのパッケージング、デプロイ、データベースマイグレーション、
+    および環境プロビジョニングをサポートするあらゆるスクリプト
+* プロジェクトのサポート用アーティファクト（例：要件定義書、
+    デプロイ手順書、リリースノート）
+* AIアーティファクト（例：プロンプトやエージェント設定ファイル）
+* コンテナオーケストレーション（例：Kubernetes設定、OpenShift
+    設定、Docker Swarm設定）
+* すべてのクラウド設定ファイル（例：
+    [Infrastructure Manager](https://docs.cloud.google.com/infrastructure-manager/docs)
+    設定、AWS CloudFormationテンプレート、Microsoft Azure Stack
+    DSCファイル、OpenStack HEAT、Pulumiスタック）
+* 複数のサービスをサポートするインフラストラクチャの構築に
+    必要なその他のあらゆるスクリプトまたは設定情報（例：エンタープライズ
+    サービスバス、データベース管理システム、DNSゾーンファイル、ファイアウォール
+    およびその他のネットワークデバイスの設定ルール）
+
+バージョン管理には、Gitのような従来のファイルベースのバージョン管理システム以外にも、さまざまな形態がある。チームは、バージョン管理、ラベル付け、タグ付けが行われるさまざまな種類のオブジェクトやサービスに対して、ソースコードと併せて複数のリポジトリを利用することがある。例えば、大容量の仮想マシンイメージ、ISOファイル、コンパイル済みバイナリなどを、[Google Cloud Artifact Registry](https://cloud.google.com/artifact-registry/)、Nexus、Artifactoryなどのアーティファクトリポジトリに保存する場合がある。あるいは、[Google Cloud Storage](https://cloud.google.com/storage)やAmazon S3などのブロブストアにオブジェクトを格納することもある。これらのアプローチは、再現性と追跡可能性の要件を満たし、同様のメリットをもたらす。
+
+本番環境の過去の状態を再現するだけでなく、チームはプリプロダクション環境やビルドプロセスも再現できなければならない。したがって、ビルドプロセスが依存するツールや環境を含め、ビルドプロセスが依拠するあらゆるものをバージョン管理下に置く必要がある。
+
+## バージョン管理におけるよくある落とし穴
+
+* **適用範囲の限定：** バージョン管理をソフトウェアアプリケーションのコードにのみ適用すること。ベストプラクティスでは、すべてのテスト環境および本番環境を再現できる必要がある。
+* **インナーループの軽視：** AIを活用することで、開発者はコードを迅速に生成できるが、機能が「完璧」になるまでコミットを後回しにすることがある。これにより、バージョン履歴による安全性が失われる。小規模かつ頻繁なコミットという規律を、ローカルの開発ワークフローに取り入れること。
+* **マージコンフリクト：** 頻繁または複雑なマージコンフリクトは、ブランチの長期化など、プロセス上の問題の兆候であることが多い。これは、AIが生成できるコード量の多さによってさらに悪化する。
+
+## バージョン管理を改善する方法
+
+バージョン管理を改善する方法は数多くある。以下に推奨する方法をいくつか挙げる。
+
+* バージョン管理へのすべてのコミットが、バージョン管理内の情報*のみ*を用いて、
+    あらゆる環境にデプロイ可能なパッケージを自動的に生成するようにする。
+* バージョン管理内のスクリプトと設定情報のみを用いて、本番環境に近いテスト環境を
+    オンデマンドで作成でき、かつ前述の手法で説明した自動プロセスを用いて
+    パッケージを作成できるようにする。
+* テストおよび本番環境のインフラをスクリプト化し、チームが
+    完全に自動化された形でキャパシティの追加や災害復旧を行えるようにする。
+
+バージョン管理システムを導入する際は、制約事項に焦点を当てること。例えば、
+バージョン管理から本番環境への変更の迅速なフローを妨げる最大の要因は何か。
+ビルドが遅すぎるか。デプロイ可能なパッケージの再作成が困難か。
+本番環境に近いテスト環境の構築が難しいか。こうした制約は目標の達成を困難にし、
+システムの
+[アーキテクチャ](/capabilities/loosely-coupled-teams)において取り組むべき課題を示している可能性がある。
+
+## バージョン管理の測定方法
+
+チームがシステムにおいてバージョン管理をどの程度効果的に活用しているかを測定するには、以下の推奨事項を試してみてください。
+
+* **コミット頻度：** 変更をどの程度の頻度でコミットしているか。頻度が高いほど、特にAIを活用する場合に、個人の有効性が高まる傾向にある。
+* **ロールバックへの依存度：** 変更を元に戻す機能にどの程度依存しているか。ロールバックを頻繁に利用することで、AIがチームのパフォーマンスに与える好影響が増幅される。
+* **アプリケーションコード**。アプリケーションコードにバージョン管理を利用しているか。
+    アプリケーションコードの何パーセントをバージョン管理に保存しているか。チームはバージョン管理システムからアプリケーションコードをどの程度簡単かつ迅速に復元できるか。
+
+* **システム構成**。システム構成にバージョン管理を利用しているか。
+    システム構成の何パーセントをバージョン管理に保存しているか。チームはバージョン管理からシステムをどの程度簡単かつ迅速に再構成できるか。
+
+* **アプリケーション構成**。アプリケーション構成にバージョン管理を利用しているか。
+    アプリケーション構成の何パーセントをバージョン管理に保存しているか。チームはバージョン管理システム内のコードから、アプリケーションをどの程度簡単かつ迅速に再構成できるか。
+
+* **ビルドおよび構成の自動化スクリプト**。ビルドおよび構成を自動化するためのスクリプトをバージョン管理に保存しているか。そのうち何パーセントをバージョン管理に保存しているか。バージョン管理のスクリプトを使用して、システムをどの程度迅速かつ簡単に再プロビジョニングできるか。
+
+これらの推奨事項はあくまで出発点に過ぎませんが、不可欠なものです。まずはこれらから始め、適切に実施する方法を習得することをお勧めします。その後、本記事を見直し、ソフトウェアの開発およびデリバリーで使用している追加のアーティファクトを特定し、同様の問いを立ててみてください。それらのアーティファクトの何パーセントがバージョン管理されているか。チームはバージョン管理のアセットを使用して、新しいシステムや構成をどの程度迅速かつ簡単にデプロイできるか。
+
+## DORA のその他のリソース
+
+バージョン管理に関する詳細は、以下の資料をご覧ください。
+
+* [DORA AI Capabilities Model レポート](/ai/capabilities-model/report/)
+* [2025 State of AI-assisted Software Development](/research/2025/dora-report)
+* [Accelerate State of DevOps Report 2022](https://dora.dev/research/2022/dora-report/)
+* [Accelerate State of DevOps Report 2019](https://dora.dev/research/2019/dora-report/)
+* [State of DevOps Report 2014](https://dora.dev/research/2014/)
+
+## 次のステップ
+
+* 本記事で言及されている Google Cloud 製品を確認する
+  * [Google Cloud Artifact Registry](https://cloud.google.com/artifact-registry/)
+  * [Google Cloud Storage](https://cloud.google.com/storage)
+  * [Google Cloud Infrastructure Manager](https://docs.cloud.google.com/infrastructure-manager/docs)
+* [DORA クイックチェック](/quickcheck/)
+    を受けて、業界全体と比較した自社の立ち位置を把握する。
+* [DORA AI Capabilities Model](/ai/#explore-the-model) を確認し、成功する AI 戦略においてバージョン管理がどのように位置づけられるかを把握する。
