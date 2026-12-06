@@ -1,0 +1,11 @@
+{{- if not .File -}}
+  {{- return dict -}}
+{{- end -}}
+{{- $dir := path.Dir .File.Path -}}
+{{- $jaRel := $dir -}}
+{{- $origRel := printf "original/%s" $dir -}}
+{{- if hasPrefix $dir "original/" -}}
+  {{- $jaRel = strings.TrimPrefix "original/" $dir -}}
+  {{- $origRel = $dir -}}
+{{- end -}}
+{{- return dict "ja" (site.GetPage (printf "/%s" $jaRel)) "orig" (site.GetPage (printf "/%s" $origRel)) -}}

@@ -1,0 +1,10 @@
+{{- $pages := .RegularPages -}}
+{{- range .Sections -}}
+  {{- if .File -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+  {{- range partial "descendant-articles.html" . -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

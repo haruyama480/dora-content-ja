@@ -24,21 +24,21 @@ func repoRoot(t *testing.T) string {
 
 func TestLoadAllOriginals(t *testing.T) {
 	root := repoRoot(t)
-	slugs, err := listSlugs(root)
+	refs, err := walkArticles(root)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(slugs) != 34 {
-		t.Fatalf("slugs = %d, want 34", len(slugs))
+	if len(refs) != 34 {
+		t.Fatalf("articles = %d, want 34", len(refs))
 	}
-	for _, slug := range slugs {
-		art, err := loadArticle(filepath.Join(root, "original", "capabilities"), slug)
+	for _, ref := range refs {
+		art, err := loadArticle(root, ref.rel)
 		if err != nil {
-			t.Errorf("%s: %v", slug, err)
+			t.Errorf("%s: %v", ref.rel, err)
 			continue
 		}
 		if artTitle(art.front) == "" {
-			t.Errorf("%s: title がない", slug)
+			t.Errorf("%s: title がない", ref.rel)
 		}
 		if strings.Contains(art.body, "\n---\n") {
 			continue
@@ -48,35 +48,35 @@ func TestLoadAllOriginals(t *testing.T) {
 
 func TestFrontMatterKeepsUntouchedFields(t *testing.T) {
 	root := repoRoot(t)
-	slugs, err := listSlugs(root)
+	refs, err := walkArticles(root)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, slug := range slugs {
-		art, err := loadArticle(filepath.Join(root, "original", "capabilities"), slug)
+	for _, ref := range refs {
+		art, err := loadArticle(root, ref.rel)
 		if err != nil {
 			t.Fatal(err)
 		}
 		headline := "訳した見出し: そのまま残すフィールドを壊さない"
 		summary := "訳した概要です。\n\n- 一つ目\n- 二つ目"
-		out, err := replaceTranslated(art.front, headline, summary)
+		out, err := replaceTranslated(art.front, map[string]string{"headline": headline, "summary": summary})
 		if err != nil {
-			t.Errorf("%s: %v", slug, err)
+			t.Errorf("%s: %v", ref.rel, err)
 			continue
 		}
 		if err := sameExceptTranslation(art.front, out); err != nil {
-			t.Errorf("%s: %v\n%s", slug, err, out)
+			t.Errorf("%s: %v\n%s", ref.rel, err, out)
 		}
 		var meta struct {
 			Headline string `yaml:"headline"`
 			Summary  string `yaml:"summary"`
 		}
 		if err := yaml.Unmarshal(out, &meta); err != nil {
-			t.Errorf("%s: %v", slug, err)
+			t.Errorf("%s: %v", ref.rel, err)
 			continue
 		}
 		if meta.Headline != headline || meta.Summary != summary {
-			t.Errorf("%s: headline/summary が書き戻っていない\nheadline=%q\nsummary=%q", slug, meta.Headline, meta.Summary)
+			t.Errorf("%s: headline/summary が書き戻っていない\nheadline=%q\nsummary=%q", ref.rel, meta.Headline, meta.Summary)
 		}
 	}
 }
@@ -93,7 +93,7 @@ func sameExceptTranslation(before, after []byte) error {
 		return fmt.Errorf("keys が変わった: %v -> %v", mapKeys(left), mapKeys(right))
 	}
 	for key, value := range left {
-		if key == "headline" || key == "summary" {
+		if key == "headline" || key == "summary" || key == "subhead" {
 			continue
 		}
 		if !reflect.DeepEqual(value, right[key]) {
@@ -130,7 +130,6 @@ func TestParseTranslation(t *testing.T) {
 
 func TestCheckTranslation(t *testing.T) {
 	src := article{
-		slug:     "version-control",
 		headline: "Version control ensures reproducibility.",
 		summary:  "Use [Git](https://git-scm.com) for `main`.",
 		body: strings.Join([]string{
@@ -157,19 +156,19 @@ func TestCheckTranslation(t *testing.T) {
 		"",
 		"<table><tr><td>一つ</td></tr></table>",
 	}, "\n")
-	problems := checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", goodBody)
+	problems := checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", "", goodBody)
 	if len(problems) > 0 {
 		t.Fatalf("正しい訳が落ちた: %s", strings.Join(problems, "; "))
 	}
 
 	translatedTitle := strings.Replace(goodBody, "[Continuous integration](/capabilities/continuous-integration)", "[継続的インテグレーション](/capabilities/continuous-integration)", 1)
-	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", translatedTitle)
+	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", "", translatedTitle)
 	if len(problems) > 0 {
 		t.Fatalf("リンク表示の翻訳を落とした: %s", strings.Join(problems, "; "))
 	}
 
 	badLink := strings.Replace(goodBody, "./continuous-delivery-2.png", "./missing.png", 1)
-	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", badLink)
+	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", "", badLink)
 	if !hasProblem(problems, "画像パス") {
 		t.Fatalf("画像パスの改変を見落とした: %v", problems)
 	}
@@ -185,13 +184,13 @@ func TestCheckTranslation(t *testing.T) {
 		"",
 		"<table><tr><td>一つ</td></tr></table>",
 	}, "\n")
-	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", reordered)
+	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", "", reordered)
 	if len(problems) > 0 {
 		t.Fatalf("リンクの並べ替えを落とした: %s", strings.Join(problems, "; "))
 	}
 
 	changed := strings.Replace(goodBody, "/capabilities/deployment-automation", "/capabilities/continuous-delivery", 1)
-	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", changed)
+	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", "", changed)
 	if !hasProblem(problems, "リンク先") {
 		t.Fatalf("リンク先の改変を見落とした: %v", problems)
 	}
@@ -199,7 +198,6 @@ func TestCheckTranslation(t *testing.T) {
 
 func TestBareListMarkerStillCounts(t *testing.T) {
 	src := article{
-		slug:     "job-satisfaction",
 		headline: "Know why the work matters.",
 		summary:  "People do their best work.",
 		body: strings.Join([]string{
@@ -230,7 +228,7 @@ func TestBareListMarkerStillCounts(t *testing.T) {
 	if len(listMarkers("---\n***\n")) != 0 {
 		t.Fatal("水平線をリスト記号にした")
 	}
-	problems := checkTranslation(src, "仕事の意味を知る。", "力を発揮します。", body)
+	problems := checkTranslation(src, "仕事の意味を知る。", "力を発揮します。", "", body)
 	if len(problems) > 0 {
 		t.Fatalf("記号だけの箇条書きを落とした: %s", strings.Join(problems, "; "))
 	}
@@ -238,13 +236,12 @@ func TestBareListMarkerStillCounts(t *testing.T) {
 
 func TestSwappedLinkTextIsAllowed(t *testing.T) {
 	src := article{
-		slug:     "version-control",
 		headline: "Version control ensures reproducibility.",
 		summary:  "See [Continuous integration](/capabilities/continuous-integration) and [Deployment automation](/capabilities/deployment-automation).",
 		body:     "Keep the history.",
 	}
 	swapped := "[Deployment automation](/capabilities/continuous-integration) と [Continuous integration](/capabilities/deployment-automation) を見ます。"
-	problems := checkTranslation(src, "見出しです", swapped, "履歴を残します。")
+	problems := checkTranslation(src, "見出しです", swapped, "", "履歴を残します。")
 	if len(problems) > 0 {
 		t.Fatalf("表示を入れ替えた訳を落とした: %v", problems)
 	}
@@ -270,7 +267,7 @@ func TestUnescapeModelNewlines(t *testing.T) {
 	if summary != "一行です。\n\n- 項目です" {
 		t.Fatalf("summary = %q", summary)
 	}
-	front, err := replaceTranslated([]byte("title: T\nheadline: old\nsummary: old\n"), "見出しです", summary)
+	front, err := replaceTranslated([]byte("title: T\nheadline: old\nsummary: old\n"), map[string]string{"headline": "見出しです", "summary": summary})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -290,12 +287,12 @@ func hasProblem(problems []string, part string) bool {
 
 func TestAssembleAttribution(t *testing.T) {
 	front := []byte("title: \"Version control\"\nslug: version-control\nheadline: \"old\"\nsummary: \"old\"\n")
-	out, err := replaceTranslated(front, "バージョン管理です", "概要です。")
+	out, err := replaceTranslated(front, map[string]string{"headline": "バージョン管理です", "summary": "概要です。"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	doc := assemble(out, "version-control", "本文です。")
-	want := attribution("version-control")
+	doc := assemble(out, "capabilities/version-control", "index.md", "本文です。")
+	want := attribution("capabilities/version-control", "index.md")
 	if !strings.Contains(doc, want) {
 		t.Fatalf("出典がない:\n%s", doc)
 	}
@@ -309,25 +306,24 @@ func TestAssembleAttribution(t *testing.T) {
 
 func TestSplitSourceBlocks(t *testing.T) {
 	root := repoRoot(t)
-	slugs, err := listSlugs(root)
+	refs, err := walkArticles(root)
 	if err != nil {
 		t.Fatal(err)
 	}
-	original := filepath.Join(root, "original", "capabilities")
-	for _, slug := range slugs {
-		art, err := loadArticle(original, slug)
+	for _, ref := range refs {
+		art, err := loadArticle(root, ref.rel)
 		if err != nil {
 			t.Fatal(err)
 		}
 		for _, field := range []string{art.summary, art.body} {
 			blocks := splitSourceBlocks(field)
 			if got := joinSourceBlocks(blocks, blockTexts(blocks)); got != field {
-				t.Fatalf("%s: blocks do not rebuild the source", slug)
+				t.Fatalf("%s: blocks do not rebuild the source", ref.rel)
 			}
 		}
 	}
 
-	art, err := loadArticle(original, "documentation-quality")
+	art, err := loadArticle(root, "capabilities/documentation-quality")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -411,14 +407,13 @@ func TestPackChaptersRespectsLimit(t *testing.T) {
 	}
 
 	root := repoRoot(t)
-	slugs, err := listSlugs(root)
+	refs, err := walkArticles(root)
 	if err != nil {
 		t.Fatal(err)
 	}
-	original := filepath.Join(root, "original", "capabilities")
 	for _, limit := range []int{0, 500, 2000, 10000} {
-		for _, slug := range slugs {
-			art, err := loadArticle(original, slug)
+		for _, ref := range refs {
+			art, err := loadArticle(root, ref.rel)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -426,7 +421,7 @@ func TestPackChaptersRespectsLimit(t *testing.T) {
 				split := splitSourceBlocks(field)
 				packed := packSourceBlocks(split, limit)
 				if got := joinSourceBlocks(packed, blockTexts(packed)); got != field {
-					t.Fatalf("%s limit %d: roundtrip failed", slug, limit)
+					t.Fatalf("%s limit %d: roundtrip failed", ref.rel, limit)
 				}
 				if limit <= 0 {
 					continue
@@ -437,7 +432,7 @@ func TestPackChaptersRespectsLimit(t *testing.T) {
 				}
 				for _, part := range packed {
 					if utf8.RuneCountInString(part.text) > limit && !single[part.text] {
-						t.Fatalf("%s limit %d: packed %d runes", slug, limit, utf8.RuneCountInString(part.text))
+						t.Fatalf("%s limit %d: packed %d runes", ref.rel, limit, utf8.RuneCountInString(part.text))
 					}
 				}
 			}
@@ -457,7 +452,7 @@ func TestSystemPromptIncludesPolicy(t *testing.T) {
 			t.Errorf("system prompt に %q がない", needle)
 		}
 	}
-	if !strings.Contains(userPrompt(article{slug: "well-being", headline: "H", summary: "S", body: "B"}, []string{"リンク先が欠けている"}), "リンク先が欠けている") {
+	if !strings.Contains(userPrompt(article{rel: "capabilities/well-being", headline: "H", summary: "S", body: "B"}, []string{"リンク先が欠けている"}), "リンク先が欠けている") {
 		t.Fatal("やり直し理由がプロンプトに入っていない")
 	}
 }

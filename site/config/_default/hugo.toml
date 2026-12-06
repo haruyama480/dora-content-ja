@@ -17,7 +17,9 @@ disableKinds = ["taxonomy", "term", "RSS"]
         useEmbedded = "never"
 
 [outputs]
+  home = ["html"]
   page = ["html", "compare"]
+  section = ["html", "compare"]
 
 [outputFormats.compare]
   mediaType = "text/html"
@@ -36,9 +38,11 @@ disableKinds = ["taxonomy", "term", "RSS"]
     kind = "section"
     path = "/original"
 [[cascade]]
+  outputs = ["html"]
   [cascade.build]
     list = "never"
-    render = "never"
+    render = "always"
+    publishResources = true
   [cascade.target]
     kind = "section"
     path = "/original/**"
@@ -59,8 +63,9 @@ disableKinds = ["taxonomy", "term", "RSS"]
     source = "content"
     target = "content"
   [[module.mounts]]
-    source = "../ja/capabilities"
-    target = "content/capabilities"
+    source = "../ja"
+    target = "content"
+    files = ["! GLOSSARY.md"]
   [[module.mounts]]
-    source = "../original/capabilities"
-    target = "content/original/capabilities"
+    source = "../original"
+    target = "content/original"

@@ -15,9 +15,11 @@ import (
 )
 
 type article struct {
-	slug     string
+	rel      string
+	file     string
 	headline string
 	summary  string
+	subhead  string
 	body     string
 	front    []byte
 }
@@ -44,33 +46,67 @@ func artTitle(front []byte) string {
 	return strings.TrimSpace(meta.Title)
 }
 
-func loadArticle(originalDir, slug string) (article, error) {
-	path := filepath.Join(originalDir, slug, "index.md")
-	raw, err := os.ReadFile(path)
+func loadArticle(root, rel string) (article, error) {
+	rel, err := cleanRel(rel)
+	if err != nil {
+		return article{}, err
+	}
+	dir := filepath.Join(root, "original", filepath.FromSlash(rel))
+	file, ok := articleFile(dir)
+	if !ok {
+		return article{}, fmt.Errorf("%s: 記事がない", rel)
+	}
+	raw, err := os.ReadFile(filepath.Join(dir, file))
 	if err != nil {
 		return article{}, err
 	}
 	front, body, err := splitDocument(string(raw))
 	if err != nil {
-		return article{}, fmt.Errorf("%s: %w", slug, err)
+		return article{}, fmt.Errorf("%s: %w", rel, err)
 	}
 	var meta struct {
 		Headline string `yaml:"headline"`
 		Summary  string `yaml:"summary"`
+		Subhead  string `yaml:"subhead"`
 	}
 	if err := yaml.Unmarshal(front, &meta); err != nil {
-		return article{}, fmt.Errorf("%s: front matter: %w", slug, err)
+		return article{}, fmt.Errorf("%s: front matter: %w", rel, err)
 	}
-	if strings.TrimSpace(meta.Headline) == "" || strings.TrimSpace(meta.Summary) == "" {
-		return article{}, fmt.Errorf("%s: headline または summary がない", slug)
+	keys, err := frontKeys(front)
+	if err != nil {
+		return article{}, fmt.Errorf("%s: front matter: %w", rel, err)
 	}
-	return article{
-		slug:     slug,
-		headline: strings.TrimSpace(meta.Headline),
-		summary:  strings.Trim(meta.Summary, "\n"),
-		body:     body,
-		front:    front,
-	}, nil
+	art := article{
+		rel:   rel,
+		file:  file,
+		body:  body,
+		front: front,
+	}
+	if keys["headline"] {
+		art.headline = strings.TrimSpace(meta.Headline)
+	}
+	if keys["summary"] {
+		art.summary = strings.Trim(meta.Summary, "\n")
+	}
+	if keys["subhead"] {
+		art.subhead = strings.Trim(meta.Subhead, "\n")
+	}
+	return art, nil
+}
+
+func frontKeys(front []byte) (map[string]bool, error) {
+	var doc yaml.Node
+	if err := yaml.Unmarshal(front, &doc); err != nil {
+		return nil, err
+	}
+	if doc.Kind != yaml.DocumentNode || len(doc.Content) != 1 || doc.Content[0].Kind != yaml.MappingNode {
+		return nil, fmt.Errorf("front matter がマッピングではない")
+	}
+	keys := map[string]bool{}
+	for i := 0; i+1 < len(doc.Content[0].Content); i += 2 {
+		keys[doc.Content[0].Content[i].Value] = true
+	}
+	return keys, nil
 }
 
 func splitDocument(raw string) (front []byte, body string, err error) {
@@ -338,21 +374,6 @@ func joinSourceBlocks(blocks []sourceBlock, parts []string) string {
 	return b.String()
 }
 
-func listSlugs(root string) ([]string, error) {
-	entries, err := os.ReadDir(filepath.Join(root, "original", "capabilities"))
-	if err != nil {
-		return nil, err
-	}
-	var slugs []string
-	for _, entry := range entries {
-		if entry.IsDir() {
-			slugs = append(slugs, entry.Name())
-		}
-	}
-	sort.Strings(slugs)
-	return slugs, nil
-}
-
 func findRoot(start string) (string, error) {
 	dir, err := filepath.Abs(start)
 	if err != nil {
@@ -360,7 +381,7 @@ func findRoot(start string) (string, error) {
 	}
 	for {
 		policy := filepath.Join(dir, "TRANSLATION_POLICY.md")
-		original := filepath.Join(dir, "original", "capabilities")
+		original := filepath.Join(dir, "original")
 		if exists(policy) && exists(original) {
 			return dir, nil
 		}
@@ -377,7 +398,7 @@ func exists(path string) bool {
 	return err == nil
 }
 
-func replaceTranslated(front []byte, headline, summary string) ([]byte, error) {
+func replaceTranslated(front []byte, fields map[string]string) ([]byte, error) {
 	var doc yaml.Node
 	if err := yaml.Unmarshal(front, &doc); err != nil {
 		return nil, err
@@ -386,11 +407,14 @@ func replaceTranslated(front []byte, headline, summary string) ([]byte, error) {
 		return nil, fmt.Errorf("front matter がマッピングではない")
 	}
 	mapping := doc.Content[0]
-	if err := setMapString(mapping, "headline", headline); err != nil {
-		return nil, err
-	}
-	if err := setMapString(mapping, "summary", summary); err != nil {
-		return nil, err
+	for _, key := range []string{"headline", "summary", "subhead"} {
+		value, ok := fields[key]
+		if !ok {
+			continue
+		}
+		if err := setMapString(mapping, key, value); err != nil {
+			return nil, err
+		}
 	}
 	out, err := yaml.Marshal(&doc)
 	if err != nil {
@@ -422,18 +446,18 @@ func setMapString(mapping *yaml.Node, key, value string) error {
 	return fmt.Errorf("front matter に %s がない", key)
 }
 
-func attribution(slug string) string {
-	return "> **出典**: この記事は [DORA](https://dora.dev/capabilities/" + slug + "/) のコンテンツを基にしています。\n" +
-		"> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/capabilities/" + slug + "/index.md` です（CC-BY-4.0）。"
+func attribution(rel, file string) string {
+	return "> **出典**: この記事は [DORA](https://dora.dev/" + rel + "/) のコンテンツを基にしています。\n" +
+		"> 原文は [dora-team/dora.dev](https://github.com/dora-team/dora.dev) の `hugo/content/" + rel + "/" + file + "` です（CC-BY-4.0）。"
 }
 
-func assemble(front []byte, slug, body string) string {
+func assemble(front []byte, rel, file, body string) string {
 	body = strings.TrimSpace(body)
 	var b strings.Builder
 	b.WriteString("---\n")
 	b.Write(bytes.TrimSpace(front))
 	b.WriteString("\n---\n\n")
-	b.WriteString(attribution(slug))
+	b.WriteString(attribution(rel, file))
 	b.WriteString("\n\n")
 	b.WriteString(body)
 	b.WriteByte('\n')
@@ -517,12 +541,27 @@ func stripLeadingFront(s string) string {
 	return s
 }
 
-func renderArticle(a article, headline, summary, body string) (string, error) {
-	front, err := replaceTranslated(a.front, headline, summary)
+func renderArticle(a article, headline, summary, subhead, body string) (string, error) {
+	fields := map[string]string{}
+	if a.headline != "" || frontHas(a.front, "headline") {
+		fields["headline"] = headline
+	}
+	if frontHas(a.front, "summary") {
+		fields["summary"] = summary
+	}
+	if frontHas(a.front, "subhead") {
+		fields["subhead"] = subhead
+	}
+	front, err := replaceTranslated(a.front, fields)
 	if err != nil {
 		return "", err
 	}
-	return assemble(front, a.slug, body), nil
+	return assemble(front, a.rel, a.file, body), nil
+}
+
+func frontHas(front []byte, key string) bool {
+	keys, err := frontKeys(front)
+	return err == nil && keys[key]
 }
 
 func writeAtomic(path, content string) error {
@@ -554,19 +593,40 @@ func translatable(summary, body string) string {
 	return strings.Trim(summary, "\n") + "\n\n" + strings.Trim(body, "\n")
 }
 
-func checkTranslation(src article, headline, summary, body string) []string {
+func joinLead(summary, subhead string) string {
+	summary = strings.Trim(summary, "\n")
+	subhead = strings.Trim(subhead, "\n")
+	if summary == "" {
+		return subhead
+	}
+	if subhead == "" {
+		return summary
+	}
+	return summary + "\n\n" + subhead
+}
+
+func checkTranslation(src article, headline, summary, subhead, body string) []string {
 	var problems []string
-	if !hasKana(headline) {
+	if strings.TrimSpace(headline) != "" && !hasKana(headline) {
 		problems = append(problems, "headline にひらがなまたはカタカナがない")
 	}
-	if !hasKana(summary) || !hasKana(body) {
-		problems = append(problems, "summary または本文にひらがなまたはカタカナがない")
+	if strings.TrimSpace(summary) != "" && !hasKana(summary) {
+		problems = append(problems, "summary にひらがなまたはカタカナがない")
+	}
+	if strings.TrimSpace(subhead) != "" && !hasKana(subhead) {
+		problems = append(problems, "subhead にひらがなまたはカタカナがない")
+	}
+	if !hasKana(body) {
+		problems = append(problems, "本文にひらがなまたはカタカナがない")
 	}
 	if heads := headingMarks(summary); len(heads) > 0 {
 		problems = append(problems, "summary に見出しがある")
 	}
-	srcText := stripFences(translatable(src.summary, src.body))
-	dstText := stripFences(translatable(summary, body))
+	if heads := headingMarks(subhead); len(heads) > 0 {
+		problems = append(problems, "subhead に見出しがある")
+	}
+	srcText := stripFences(translatable(joinLead(src.summary, src.subhead), src.body))
+	dstText := stripFences(translatable(joinLead(summary, subhead), body))
 	srcLinks, srcImages, srcCodes := scanMarkdown(srcText)
 	dstLinks, dstImages, dstCodes := scanMarkdown(dstText)
 	// 文の順が変わるとリンクの並びも変わる。宛先の多重集合が同じならよい。

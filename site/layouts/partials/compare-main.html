@@ -1,0 +1,37 @@
+{{- $pair := partial "pair.html" . -}}
+{{- $orig := $pair.orig -}}
+<article class="compare-article">
+  <p class="crumb"><a href="{{ site.Home.RelPermalink }}">一覧</a>{{ with .Params.category }} · {{ . }}{{ end }}{{ if .Params.core }} · core{{ end }}</p>
+  {{ partial "view-switch.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- if not $orig -}}
+    <p class="missing">この記事の英語原文がリポジトリにありません。</p>
+  {{- else -}}
+    {{- $rows := partial "compare-rows.html" (dict "page" . "orig" $orig) -}}
+    {{- $paired := 0 -}}
+    {{- $total := 0 -}}
+    {{- range $rows -}}
+      {{- $total = add $total 1 -}}
+      {{- if and .en .ja }}{{ $paired = add $paired 1 }}{{ end -}}
+    {{- end -}}
+    <p class="compare-note">左右は対応する節で揃います。スクロールは同期できます。訳がある節は {{ $paired }} / {{ $total }} です。</p>
+    <p class="sync-control"><label><input id="sync-scroll" type="checkbox" checked> 左右のスクロールを同期</label></p>
+    <div class="compare-panes">
+      <div class="pane" lang="en">
+        <p class="pane-label">原文</p>
+        <div class="pane-scroll" data-pane tabindex="0">
+          {{ partial "compare-pane.html" (dict "page" . "orig" $orig "rows" $rows "side" "en") }}
+        </div>
+      </div>
+      <div class="pane" lang="ja">
+        <p class="pane-label">日本語</p>
+        <div class="pane-scroll" data-pane tabindex="0">
+          {{ partial "compare-pane.html" (dict "page" . "orig" $orig "rows" $rows "side" "ja") }}
+        </div>
+      </div>
+    </div>
+  {{- end -}}
+</article>
+{{- if $orig -}}
+  <script src="{{ "compare.js" | relURL }}"></script>
+{{- end -}}

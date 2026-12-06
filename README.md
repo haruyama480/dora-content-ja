@@ -24,8 +24,7 @@ hugo server --source site
 
 ## 翻訳コマンド
 
-いま動くコマンドは次です。パス指定への変更は [LAYOUT.md](LAYOUT.md) です。
-
 ```
-go run ./translate -stats -batch 2000 -jobs 1 -throttle 0.5 -fail-out tmp/fail -slug documentation-quality
+go run ./tools list
+go run ./tools translate -stats -batch 2000 -jobs 1 -throttle 0.5 -fail-out tmp/fail capabilities/documentation-quality
 ```

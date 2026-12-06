@@ -77,13 +77,13 @@ go run ./tools translate research/2018/dora-report
 [[module.mounts]]
   source = "../ja"
   target = "content"
-  excludeFiles = ["GLOSSARY.md"]
+  files = ["! GLOSSARY.md"]
 [[module.mounts]]
   source = "../original"
   target = "content/original"
 ```
 
-`ja/GLOSSARY.md` はページにしない。
+`ja/GLOSSARY.md` はページにしない。Hugo 0.171 では `excludeFiles` が無いので、`files` の `! ` で除外する。
 
 日本語と原文の対応は、コンテンツパスの先頭に `original/` を足すか外すかだけである。
 

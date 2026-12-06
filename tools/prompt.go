@@ -65,7 +65,7 @@ func userPrompt(a article, problems []string) string {
 		}
 		b.WriteByte('\n')
 	}
-	fmt.Fprintf(&b, "対象 slug: %s\n\n", a.slug)
+	fmt.Fprintf(&b, "対象: %s\n\n", a.rel)
 	b.WriteString("--- headline ---\n")
 	b.WriteString(a.headline)
 	b.WriteString("\n\n--- summary ---\n")

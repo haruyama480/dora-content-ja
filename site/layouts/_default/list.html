@@ -1,5 +1,30 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-  {{ partial "catalog.html" . }}
+  {{- if .IsHome -}}
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{- $sections := slice -}}
+    {{- range site.Sections -}}
+      {{- if ne .Section "original" -}}
+        {{- $sections = $sections | append . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq (len $sections) 1 -}}
+      {{ partial "catalog.html" (index $sections 0) }}
+    {{- else -}}
+      {{- range $sections -}}
+        <h2 class="catalog-group">{{ .Section }}</h2>
+        {{ partial "catalog.html" . }}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- if .File -}}
+      {{ partial "article.html" . }}
+    {{- else if ne .Section "original" -}}
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+    {{- end -}}
+    {{- if and (ne .Section "original") (or .RegularPages .Sections) -}}
+      {{ partial "catalog.html" . }}
+    {{- end -}}
+  {{- end -}}
 {{ end }}

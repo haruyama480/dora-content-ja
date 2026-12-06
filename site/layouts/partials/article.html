@@ -1,0 +1,12 @@
+<article{{ if eq .Section "original" }} lang="en"{{ end }}>
+  <p class="crumb"><a href="{{ site.Home.RelPermalink }}">一覧</a>{{ with .Params.category }} · {{ . }}{{ end }}{{ if .Params.core }} · core{{ end }}</p>
+  {{ partial "view-switch.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.headline }}<p class="headline">{{ . | markdownify }}</p>{{ end }}
+  {{- $lead := .Params.summary -}}
+  {{- if not $lead }}{{ $lead = .Params.subhead }}{{ end -}}
+  {{ with $lead }}<div class="summary">{{ . | markdownify }}</div>{{ end }}
+  <div class="body">
+    {{ .Content }}
+  </div>
+</article>

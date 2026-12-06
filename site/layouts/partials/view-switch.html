@@ -1,6 +1,6 @@
-{{- $slug := path.Base (path.Dir .File.Path) -}}
-{{- $ja := site.GetPage (printf "/capabilities/%s" $slug) -}}
-{{- $orig := site.GetPage (printf "/original/capabilities/%s" $slug) -}}
+{{- $pair := partial "pair.html" . -}}
+{{- $ja := $pair.ja -}}
+{{- $orig := $pair.orig -}}
 {{- $jaURL := "" -}}
 {{- $compareURL := "" -}}
 {{- $origURL := "" -}}

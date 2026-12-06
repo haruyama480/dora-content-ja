@@ -37,8 +37,8 @@ func TestDefaultOutputFlags(t *testing.T) {
 	if !strings.Contains(help, `default "plamo-3-translate-31b"`) {
 		t.Fatalf("model default missing:\n%s", help)
 	}
-	if !strings.Contains(help, "-batch") || !strings.Contains(help, "-slug a,b") {
-		t.Fatalf("batch or comma slug help missing:\n%s", help)
+	if !strings.Contains(help, "-batch") || !strings.Contains(help, "パスは original/") {
+		t.Fatalf("batch or path help missing:\n%s", help)
 	}
 	if !strings.Contains(help, "-jobs") || !strings.Contains(help, "(default 1)") {
 		t.Fatalf("jobs default missing:\n%s", help)
@@ -53,16 +53,16 @@ func TestDefaultOutputFlags(t *testing.T) {
 
 func TestOutFlag(t *testing.T) {
 	ctx := context.Background()
-	err := run(ctx, []string{"-out", "x.md", "-dry-run", "-slug", "version-control"}, io.Discard, io.Discard)
+	err := run(ctx, []string{"-out", "x.md", "-dry-run", "capabilities/version-control"}, io.Discard, io.Discard)
 	if err == nil || !strings.Contains(err.Error(), "-out と -dry-run") {
 		t.Fatalf("dry-run conflict: %v", err)
 	}
-	err = run(ctx, []string{"-fail-out", "bad", "-dry-run", "-slug", "version-control"}, io.Discard, io.Discard)
+	err = run(ctx, []string{"-fail-out", "bad", "-dry-run", "capabilities/version-control"}, io.Discard, io.Discard)
 	if err == nil || !strings.Contains(err.Error(), "-fail-out と -dry-run") {
 		t.Fatalf("fail-out with dry-run: %v", err)
 	}
 	dir := t.TempDir()
-	err = run(ctx, []string{"-out", dir, "-fail-out", dir, "-slug", "version-control"}, io.Discard, io.Discard)
+	err = run(ctx, []string{"-out", dir, "-fail-out", dir, "capabilities/version-control"}, io.Discard, io.Discard)
 	if err == nil || !strings.Contains(err.Error(), "別のディレクトリ") {
 		t.Fatalf("same dir: %v", err)
 	}
@@ -70,23 +70,23 @@ func TestOutFlag(t *testing.T) {
 	if err := os.WriteFile(file, []byte("x"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	err = run(ctx, []string{"-out", file, "-slug", "version-control"}, io.Discard, io.Discard)
+	err = run(ctx, []string{"-out", file, "capabilities/version-control"}, io.Discard, io.Discard)
 	if err == nil || !strings.Contains(err.Error(), "-out はディレクトリ") {
 		t.Fatalf("out file: %v", err)
 	}
-	err = run(ctx, []string{"-fail-out", file, "-slug", "version-control"}, io.Discard, io.Discard)
+	err = run(ctx, []string{"-fail-out", file, "capabilities/version-control"}, io.Discard, io.Discard)
 	if err == nil || !strings.Contains(err.Error(), "-fail-out はディレクトリ") {
 		t.Fatalf("fail-out file: %v", err)
 	}
-	err = run(ctx, []string{"-batch", "-1", "-slug", "version-control"}, io.Discard, io.Discard)
+	err = run(ctx, []string{"-batch", "-1", "capabilities/version-control"}, io.Discard, io.Discard)
 	if err == nil || !strings.Contains(err.Error(), "-batch は 0 以上") {
 		t.Fatalf("negative batch: %v", err)
 	}
-	err = run(ctx, []string{"-jobs", "0", "-slug", "version-control"}, io.Discard, io.Discard)
+	err = run(ctx, []string{"-jobs", "0", "capabilities/version-control"}, io.Discard, io.Discard)
 	if err == nil || !strings.Contains(err.Error(), "-jobs は 1 以上") {
 		t.Fatalf("jobs: %v", err)
 	}
-	err = run(ctx, []string{"-throttle", "-0.1", "-slug", "version-control"}, io.Discard, io.Discard)
+	err = run(ctx, []string{"-throttle", "-0.1", "capabilities/version-control"}, io.Discard, io.Discard)
 	if err == nil || !strings.Contains(err.Error(), "-throttle は 0 以上") {
 		t.Fatalf("throttle: %v", err)
 	}
@@ -176,11 +176,11 @@ func TestSaveFailedSeveralSlugs(t *testing.T) {
 	raw := &fixedChatter{text: "これは訳ではない"}
 	for _, slug := range []string{"alpha", "beta"} {
 		writeFixture(t, root, slug)
-		err := translateOne(context.Background(), raw, root, slug, 0, 0, 0, false, false, false, out, fail, io.Discard, io.Discard)
+		err := translateOne(context.Background(), raw, root, "capabilities/"+slug, 0, 0, 0, false, false, false, out, fail, io.Discard, io.Discard)
 		if err == nil {
 			t.Fatalf("%s を成功にした", slug)
 		}
-		saved := filepath.Join(fail, slug+"-1.md")
+		saved := filepath.Join(fail, "capabilities-"+slug+"-1.md")
 		body, err := os.ReadFile(saved)
 		if err != nil {
 			t.Fatal(err)
@@ -192,17 +192,17 @@ func TestSaveFailedSeveralSlugs(t *testing.T) {
 			t.Fatalf("%s の index.md を書いた: %v", slug, err)
 		}
 	}
-	err := translateOne(context.Background(), raw, root, "alpha", 0, 0, 0, false, false, false, out, fail, io.Discard, io.Discard)
+	err := translateOne(context.Background(), raw, root, "capabilities/alpha", 0, 0, 0, false, false, false, out, fail, io.Discard, io.Discard)
 	if err == nil {
 		t.Fatal("再実行を成功にした")
 	}
-	if _, err := os.Stat(filepath.Join(fail, "alpha-2.md")); err != nil {
+	if _, err := os.Stat(filepath.Join(fail, "capabilities-alpha-2.md")); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := os.Stat(out); !os.IsNotExist(err) {
 		t.Fatalf("失敗が -out に書かれた: %v", err)
 	}
-	first, err := os.ReadFile(filepath.Join(fail, "alpha-1.md"))
+	first, err := os.ReadFile(filepath.Join(fail, "capabilities-alpha-1.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -210,17 +210,17 @@ func TestSaveFailedSeveralSlugs(t *testing.T) {
 		t.Fatal("最初の失敗ファイルを上書きした")
 	}
 	ok := &fixedChatter{text: "これは成功した訳です"}
-	if err := translateOne(context.Background(), ok, root, "alpha", 0, 0, 0, false, false, true, out, fail, io.Discard, io.Discard); err != nil {
+	if err := translateOne(context.Background(), ok, root, "capabilities/alpha", 0, 0, 0, false, false, true, out, fail, io.Discard, io.Discard); err != nil {
 		t.Fatal(err)
 	}
-	saved, err := os.ReadFile(filepath.Join(out, "alpha-1.md"))
+	saved, err := os.ReadFile(filepath.Join(out, "capabilities-alpha-1.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(string(saved), "これは成功した訳です") {
 		t.Fatalf("success = %q", saved)
 	}
-	if _, err := os.Stat(filepath.Join(fail, "alpha-3.md")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(fail, "capabilities-alpha-3.md")); !os.IsNotExist(err) {
 		t.Fatalf("成功が -fail-out に書かれた: %v", err)
 	}
 }
@@ -245,11 +245,11 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 	out := t.TempDir()
 	fail := t.TempDir()
 	raw := &fixedChatter{text: "これは訳ではない"}
-	err = translateOne(context.Background(), raw, root, "version-control", 2, 0, 0, false, false, false, out, fail, io.Discard, io.Discard)
+	err = translateOne(context.Background(), raw, root, "capabilities/version-control", 2, 0, 0, false, false, false, out, fail, io.Discard, io.Discard)
 	if err == nil {
 		t.Fatal("検査落ちを成功にした")
 	}
-	firstPath := filepath.Join(fail, "version-control-1.md")
+	firstPath := filepath.Join(fail, "capabilities-version-control-1.md")
 	first, err := os.ReadFile(firstPath)
 	if err != nil {
 		t.Fatal(err)
@@ -257,18 +257,18 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 	if !strings.Contains(string(first), "これは訳ではない") {
 		t.Fatalf("saved = %q", first)
 	}
-	art, err := loadArticle(filepath.Join(root, "original", "capabilities"), "version-control")
+	art, err := loadArticle(root, "capabilities/version-control")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if raw.calls != translationCalls(art) {
 		t.Fatalf("calls = %d, want %d", raw.calls, translationCalls(art))
 	}
-	err = translateOne(context.Background(), raw, root, "version-control", 0, 0, 0, false, false, false, out, fail, io.Discard, io.Discard)
+	err = translateOne(context.Background(), raw, root, "capabilities/version-control", 0, 0, 0, false, false, false, out, fail, io.Discard, io.Discard)
 	if err == nil {
 		t.Fatal("2回目を成功にした")
 	}
-	secondPath := filepath.Join(fail, "version-control-2.md")
+	secondPath := filepath.Join(fail, "capabilities-version-control-2.md")
 	second, err := os.ReadFile(secondPath)
 	if err != nil {
 		t.Fatal(err)
@@ -286,7 +286,7 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 
 	parsed := &fixedChatter{text: "見出しです。<|plamo:tag|>"}
 	var stdout strings.Builder
-	err = translateOne(context.Background(), parsed, root, "version-control", 2, 0, 0, true, false, true, "", "", &stdout, io.Discard)
+	err = translateOne(context.Background(), parsed, root, "capabilities/version-control", 2, 0, 0, true, false, true, "", "", &stdout, io.Discard)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -351,6 +351,7 @@ func translationCalls(a article) int {
 		n++
 	}
 	n += len(splitSourceBlocks(a.summary))
+	n += len(splitSourceBlocks(a.subhead))
 	n += len(splitSourceBlocks(a.body))
 	return n
 }
@@ -555,13 +556,13 @@ func TestTranslateOneRetriesTransportOnly(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	art, err := loadArticle(filepath.Join(root, "original", "capabilities"), "version-control")
+	art, err := loadArticle(root, "capabilities/version-control")
 	if err != nil {
 		t.Fatal(err)
 	}
 	ch := &failThenChatter{fails: 1, text: "見出しです。"}
 	var stdout strings.Builder
-	err = translateOne(context.Background(), ch, root, "version-control", 2, 0, 0, true, false, true, "", "", &stdout, io.Discard)
+	err = translateOne(context.Background(), ch, root, "capabilities/version-control", 2, 0, 0, true, false, true, "", "", &stdout, io.Discard)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -761,7 +762,7 @@ func TestTranslateOneDoesNotRetryAfterCancel(t *testing.T) {
 	ch := &cancelChatter{started: make(chan struct{})}
 	errCh := make(chan error, 1)
 	go func() {
-		errCh <- translateOne(ctx, ch, root, "version-control", 2, 0, 0, true, false, false, "", "", io.Discard, io.Discard)
+		errCh <- translateOne(ctx, ch, root, "capabilities/version-control", 2, 0, 0, true, false, false, "", "", io.Discard, io.Discard)
 	}()
 	select {
 	case <-ch.started:
