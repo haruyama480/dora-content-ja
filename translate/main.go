@@ -78,9 +78,9 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	reasoning := fs.String("reasoning", "", "chat_template_kwargs の reasoning_effort。空なら送らない")
 	retries := fs.Int("retries", 2, "通信に失敗したときのやり直し回数")
 	dryRun := fs.Bool("dry-run", false, "ファイルへ書かず標準出力へ出す")
-	outPath := fs.String("out", "", "訳文の保存先。記事が1件のときだけ。省略時は capabilities/ja/<slug>/index.md")
+	outPath := fs.String("out", "", "成功した訳の出力先ディレクトリ。ファイルは <slug>-<番号>.md。省略時は capabilities/ja/<slug>/index.md")
+	failOut := fs.String("fail-out", "", "検査に落ちた訳の出力先ディレクトリ。ファイルは <slug>-<番号>.md。省略時は書かない")
 	skipCheck := fs.Bool("skip-check", false, "検査をしない")
-	saveFailed := fs.Bool("save-failed", false, "失敗した訳も -out へ書く。同名があれば末尾に番号を付ける")
 	showStream := fs.Bool("stream", true, "記事ごとに1行で thinking と output を標準エラーへ出す。端末では古い文字を消して1行に保つ。止めるときは -stream=false")
 	showStats := fs.Bool("stats", false, "記事ごとに入力・生成トークン数と tok/s を出す")
 	ping := fs.Bool("ping", false, "短い英文を訳して接続を確認する")
@@ -142,8 +142,21 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	if *outPath != "" && *dryRun {
 		return fmt.Errorf("-out と -dry-run は同時に指定できない")
 	}
-	if *saveFailed && *outPath == "" {
-		return fmt.Errorf("-save-failed には -out が必要")
+	if *failOut != "" && *dryRun {
+		return fmt.Errorf("-fail-out と -dry-run は同時に指定できない")
+	}
+	if *outPath != "" && *failOut != "" && sameDir(*outPath, *failOut) {
+		return fmt.Errorf("-out と -fail-out は別のディレクトリにしてください")
+	}
+	if *outPath != "" {
+		if err := ensureOutDir("-out", *outPath); err != nil {
+			return err
+		}
+	}
+	if *failOut != "" {
+		if err := ensureOutDir("-fail-out", *failOut); err != nil {
+			return err
+		}
 	}
 	_, _, err := loadCorpus(root)
 	if err != nil {
@@ -154,9 +167,6 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		if err != nil {
 			return err
 		}
-	}
-	if *outPath != "" && len(slugs) != 1 {
-		return fmt.Errorf("-out は記事が1件のときだけ指定できる")
 	}
 	base := newAPIClient(*endpoint, *model, *maxOutput, *reasoning, *timeout, io.Discard)
 	base.stop = plamoStop
@@ -175,7 +185,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 			}
 		}
 		client := base.withLog(log)
-		err := translateOne(ctx, client, root, slug, *retries, *batch, *throttle, *dryRun, *showStats, *skipCheck, *saveFailed, *outPath, out, disp)
+		err := translateOne(ctx, client, root, slug, *retries, *batch, *throttle, *dryRun, *showStats, *skipCheck, *outPath, *failOut, out, disp)
 		if err != nil && !errors.Is(err, context.Canceled) {
 			fmt.Fprintf(disp, "%s: %v\n", slug, err)
 		}
@@ -318,7 +328,7 @@ func streamLog(enabled bool, w io.Writer) io.Writer {
 	return w
 }
 
-func translateOne(ctx context.Context, client chatter, root, slug string, retries, batch int, throttle float64, dryRun, showStats, skipCheck, saveFailed bool, outPath string, stdout, stderr io.Writer) error {
+func translateOne(ctx context.Context, client chatter, root, slug string, retries, batch int, throttle float64, dryRun, showStats, skipCheck bool, outPath, failOut string, stdout, stderr io.Writer) error {
 	original := filepath.Join(root, "capabilities", "original")
 	art, err := loadArticle(original, slug)
 	if err != nil {
@@ -352,8 +362,8 @@ func translateOne(ctx context.Context, client chatter, root, slug string, retrie
 		for _, problem := range problems {
 			fmt.Fprintf(stderr, "  %s\n", problem)
 		}
-		if saveFailed {
-			if err := writeNumbered(outPath, rendered, slug, stderr); err != nil {
+		if failOut != "" {
+			if err := writeOut("-fail-out", failOut, slug, rendered, stderr); err != nil {
 				return err
 			}
 		}
@@ -366,10 +376,10 @@ func translateOne(ctx context.Context, client chatter, root, slug string, retrie
 		fmt.Fprintln(stdout, rendered)
 		return nil
 	}
-	dest := filepath.Join(root, "capabilities", "ja", slug, "index.md")
 	if outPath != "" {
-		dest = outPath
+		return writeOut("-out", outPath, slug, rendered, stderr)
 	}
+	dest := filepath.Join(root, "capabilities", "ja", slug, "index.md")
 	if err := writeAtomic(dest, rendered); err != nil {
 		return err
 	}
@@ -451,31 +461,36 @@ func stripPlamoTail(text string) string {
 	return strings.TrimSpace(text[:cut])
 }
 
-func writeNumbered(path, content, slug string, stderr io.Writer) error {
-	dest, err := numberedPath(path)
+func ensureOutDir(flagName, dir string) error {
+	info, err := os.Stat(dir)
+	if errors.Is(err, os.ErrNotExist) {
+		return os.MkdirAll(dir, 0o755)
+	}
 	if err != nil {
 		return err
 	}
-	if err := writeAtomic(dest, content); err != nil {
-		return err
+	if !info.IsDir() {
+		return fmt.Errorf("%s はディレクトリにしてください", flagName)
 	}
-	fmt.Fprintf(stderr, "%s: wrote %s\n", slug, dest)
 	return nil
 }
 
-// numberedPath keeps an existing file. The next free name is stem-1.ext, stem-2.ext, and so on.
-func numberedPath(path string) (string, error) {
-	_, err := os.Stat(path)
-	if errors.Is(err, os.ErrNotExist) {
-		return path, nil
+func sameDir(a, b string) bool {
+	aa, errA := filepath.Abs(a)
+	bb, errB := filepath.Abs(b)
+	if errA != nil || errB != nil {
+		return filepath.Clean(a) == filepath.Clean(b)
 	}
-	if err != nil {
+	return aa == bb
+}
+
+// outFile is <dir>/<slug>-<index>.md. index starts at 1 and skips names that exist.
+func outFile(flagName, dir, slug string) (string, error) {
+	if err := ensureOutDir(flagName, dir); err != nil {
 		return "", err
 	}
-	ext := filepath.Ext(path)
-	stem := strings.TrimSuffix(path, ext)
 	for n := 1; n < 10000; n++ {
-		candidate := fmt.Sprintf("%s-%d%s", stem, n, ext)
+		candidate := filepath.Join(dir, fmt.Sprintf("%s-%d.md", slug, n))
 		_, err := os.Stat(candidate)
 		if errors.Is(err, os.ErrNotExist) {
 			return candidate, nil
@@ -484,5 +499,17 @@ func numberedPath(path string) (string, error) {
 			return "", err
 		}
 	}
-	return "", fmt.Errorf("空きファイル名がない: %s", path)
+	return "", fmt.Errorf("空きファイル名がない: %s", slug)
+}
+
+func writeOut(flagName, dir, slug, content string, stderr io.Writer) error {
+	dest, err := outFile(flagName, dir, slug)
+	if err != nil {
+		return err
+	}
+	if err := writeAtomic(dest, content); err != nil {
+		return err
+	}
+	fmt.Fprintf(stderr, "%s: wrote %s\n", slug, dest)
+	return nil
 }
