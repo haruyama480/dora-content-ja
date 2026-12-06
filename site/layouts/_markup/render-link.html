@@ -1,25 +1,2 @@
-{{- $dest := .Destination -}}
-{{- $url := $dest -}}
-{{- if hasPrefix $dest "/" -}}
-  {{- $path := replaceRE `[#?].*$` "" $dest -}}
-  {{- $suffix := strings.TrimPrefix $path $dest -}}
-  {{- $trimmed := strings.Trim $path "/" -}}
-  {{- $top := index (split $trimmed "/") 0 -}}
-  {{- $local := false -}}
-  {{- range site.Sections -}}
-    {{- if and (eq .Section $top) (ne $top "original") -}}
-      {{- $local = true -}}
-    {{- end -}}
-  {{- end -}}
-  {{- if $local -}}
-    {{- $clean := strings.TrimSuffix "/" (strings.TrimPrefix "/" $path) -}}
-    {{- if eq .Page.Section "original" -}}
-      {{- $url = printf "%s%s" (printf "original/%s/" $clean | relURL) $suffix -}}
-    {{- else -}}
-      {{- $url = printf "%s%s" (printf "%s/" $clean | relURL) $suffix -}}
-    {{- end -}}
-  {{- else -}}
-    {{- $url = printf "https://dora.dev%s" $dest -}}
-  {{- end -}}
-{{- end -}}
+{{- $url := partial "content-link-url.html" (dict "dest" .Destination "page" .Page) -}}
 <a href="{{ $url | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

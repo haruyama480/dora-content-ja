@@ -1,0 +1,26 @@
+{{- $dest := .dest -}}
+{{- $page := .page -}}
+{{- $url := $dest -}}
+{{- if hasPrefix $dest "/" -}}
+  {{- $path := replaceRE `[#?].*$` "" $dest -}}
+  {{- $suffix := strings.TrimPrefix $path $dest -}}
+  {{- $trimmed := strings.Trim $path "/" -}}
+  {{- $top := index (split $trimmed "/") 0 -}}
+  {{- $local := false -}}
+  {{- range site.Sections -}}
+    {{- if and (eq .Section $top) (ne $top "original") -}}
+      {{- $local = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $local -}}
+    {{- $clean := strings.TrimSuffix "/" (strings.TrimPrefix "/" $path) -}}
+    {{- if eq $page.Section "original" -}}
+      {{- $url = printf "%s%s" (printf "original/%s/" $clean | relURL) $suffix -}}
+    {{- else -}}
+      {{- $url = printf "%s%s" (printf "%s/" $clean | relURL) $suffix -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $url = printf "https://dora.dev%s" $dest -}}
+  {{- end -}}
+{{- end -}}
+{{- $url -}}
