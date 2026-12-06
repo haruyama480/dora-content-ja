@@ -43,6 +43,9 @@ func TestDefaultOutputFlags(t *testing.T) {
 	if !strings.Contains(help, "-jobs") || !strings.Contains(help, "(default 1)") {
 		t.Fatalf("jobs default missing:\n%s", help)
 	}
+	if !strings.Contains(help, "-throttle") || !strings.Contains(help, "0 で待たない") {
+		t.Fatalf("throttle help missing:\n%s", help)
+	}
 	if strings.Contains(help, `(default "high")`) {
 		t.Fatalf("reasoning should default empty:\n%s", help)
 	}
@@ -74,6 +77,87 @@ func TestOutFlag(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "-jobs は 1 以上") {
 		t.Fatalf("jobs: %v", err)
 	}
+	err = run(ctx, []string{"-throttle", "-0.1", "-slug", "version-control"}, io.Discard, io.Discard)
+	if err == nil || !strings.Contains(err.Error(), "-throttle は 0 以上") {
+		t.Fatalf("throttle: %v", err)
+	}
+}
+
+func TestThrottleAfterJob(t *testing.T) {
+	var got time.Duration
+	old := waitFn
+	waitFn = func(ctx context.Context, d time.Duration) error {
+		got = d
+		return nil
+	}
+	t.Cleanup(func() { waitFn = old })
+
+	var stderr strings.Builder
+	if err := throttleAfter(context.Background(), "version-control", "headline", 2*time.Second, 0.5, &stderr); err != nil {
+		t.Fatal(err)
+	}
+	if got != time.Second {
+		t.Fatalf("wait = %s", got)
+	}
+	if !strings.Contains(stderr.String(), "version-control: headline 1.0s 待機") {
+		t.Fatalf("stderr = %q", stderr.String())
+	}
+
+	got = -1
+	if err := throttleAfter(context.Background(), "version-control", "headline", 2*time.Second, 0, &stderr); err != nil {
+		t.Fatal(err)
+	}
+	if got != -1 {
+		t.Fatal("割合 0 で待った")
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if err := throttleAfter(ctx, "version-control", "headline", 2*time.Second, 1, io.Discard); err != nil {
+		t.Fatalf("中断後に待った: %v", err)
+	}
+
+	waitFn = func(ctx context.Context, d time.Duration) error {
+		return context.Canceled
+	}
+	err := throttleAfter(context.Background(), "version-control", "headline", time.Second, 1, io.Discard)
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("待機中の中断: %v", err)
+	}
+}
+
+func TestThrottlePerInference(t *testing.T) {
+	var waits []time.Duration
+	oldWait := waitFn
+	oldNow := monoNow
+	clock := time.Unix(0, 0)
+	monoNow = func() time.Time { return clock }
+	waitFn = func(ctx context.Context, d time.Duration) error {
+		waits = append(waits, d)
+		return nil
+	}
+	t.Cleanup(func() {
+		waitFn = oldWait
+		monoNow = oldNow
+	})
+	ch := &stepChatter{advance: func() { clock = clock.Add(2 * time.Second) }}
+	var stderr strings.Builder
+	text, err := translateSource(context.Background(), ch, "Hello.", 1, 0.5, false, "version-control", "headline", &stderr)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if text != "訳です" {
+		t.Fatalf("text = %q", text)
+	}
+	if ch.calls != 2 {
+		t.Fatalf("calls = %d", ch.calls)
+	}
+	if len(waits) != 2 || waits[0] != time.Second || waits[1] != time.Second {
+		t.Fatalf("waits = %v", waits)
+	}
+	if strings.Count(stderr.String(), "headline 1.0s 待機") != 2 {
+		t.Fatalf("stderr = %q", stderr.String())
+	}
 }
 
 func TestSaveFailedAndSkipCheck(t *testing.T) {
@@ -84,7 +168,7 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 	dir := t.TempDir()
 	out := filepath.Join(dir, "failed.md")
 	raw := &fixedChatter{text: "これは訳ではない"}
-	err = translateOne(context.Background(), raw, root, "version-control", 2, 0, false, false, false, true, out, io.Discard, io.Discard)
+	err = translateOne(context.Background(), raw, root, "version-control", 2, 0, 0, false, false, false, true, out, io.Discard, io.Discard)
 	if err == nil {
 		t.Fatal("検査落ちを成功にした")
 	}
@@ -102,7 +186,7 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 	if raw.calls != translationCalls(art) {
 		t.Fatalf("calls = %d, want %d", raw.calls, translationCalls(art))
 	}
-	err = translateOne(context.Background(), raw, root, "version-control", 0, 0, false, false, false, true, out, io.Discard, io.Discard)
+	err = translateOne(context.Background(), raw, root, "version-control", 0, 0, 0, false, false, false, true, out, io.Discard, io.Discard)
 	if err == nil {
 		t.Fatal("2回目を成功にした")
 	}
@@ -124,7 +208,7 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 
 	parsed := &fixedChatter{text: "見出しです。<|plamo:tag|>"}
 	var stdout strings.Builder
-	err = translateOne(context.Background(), parsed, root, "version-control", 2, 0, true, false, true, false, "", &stdout, io.Discard)
+	err = translateOne(context.Background(), parsed, root, "version-control", 2, 0, 0, true, false, true, false, "", &stdout, io.Discard)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -158,6 +242,22 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 	if !strings.Contains(stdout.String(), "見出しです。") {
 		t.Fatalf("stdout = %q", stdout.String())
 	}
+}
+
+type stepChatter struct {
+	calls   int
+	advance func()
+}
+
+func (s *stepChatter) chat(ctx context.Context, system, input string) (string, usage, error) {
+	s.calls++
+	if s.advance != nil {
+		s.advance()
+	}
+	if s.calls == 1 {
+		return "", usage{}, errors.New("一時的な失敗")
+	}
+	return "訳です", usage{}, nil
 }
 
 type fixedChatter struct {
@@ -383,7 +483,7 @@ func TestTranslateOneRetriesTransportOnly(t *testing.T) {
 	}
 	ch := &failThenChatter{fails: 1, text: "見出しです。"}
 	var stdout strings.Builder
-	err = translateOne(context.Background(), ch, root, "version-control", 2, 0, true, false, true, false, "", &stdout, io.Discard)
+	err = translateOne(context.Background(), ch, root, "version-control", 2, 0, 0, true, false, true, false, "", &stdout, io.Discard)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -583,7 +683,7 @@ func TestTranslateOneDoesNotRetryAfterCancel(t *testing.T) {
 	ch := &cancelChatter{started: make(chan struct{})}
 	errCh := make(chan error, 1)
 	go func() {
-		errCh <- translateOne(ctx, ch, root, "version-control", 2, 0, true, false, false, false, "", io.Discard, io.Discard)
+		errCh <- translateOne(ctx, ch, root, "version-control", 2, 0, 0, true, false, false, false, "", io.Discard, io.Discard)
 	}()
 	select {
 	case <-ch.started:

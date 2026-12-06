@@ -6,6 +6,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -73,6 +74,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	maxOutput := fs.Int("max-output", 65536, "max_tokens")
 	batch := fs.Int("batch", 0, "章をまとめる原文の最大文字数。0 なら段落ごとに訳す")
 	jobs := fs.Int("jobs", 1, "同時に訳す記事数。1記事の中は順番に訳す")
+	throttle := fs.Float64("throttle", 0, "各推論のあと、その推論時間にこの割合を掛けた時間だけ待つ。0 で待たない")
 	reasoning := fs.String("reasoning", "", "chat_template_kwargs の reasoning_effort。空なら送らない")
 	retries := fs.Int("retries", 2, "通信に失敗したときのやり直し回数")
 	dryRun := fs.Bool("dry-run", false, "ファイルへ書かず標準出力へ出す")
@@ -134,6 +136,9 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	if *jobs < 1 {
 		return fmt.Errorf("-jobs は 1 以上")
 	}
+	if math.IsNaN(*throttle) || math.IsInf(*throttle, 0) || *throttle < 0 {
+		return fmt.Errorf("-throttle は 0 以上")
+	}
 	if *outPath != "" && *dryRun {
 		return fmt.Errorf("-out と -dry-run は同時に指定できない")
 	}
@@ -170,7 +175,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 			}
 		}
 		client := base.withLog(log)
-		err := translateOne(ctx, client, root, slug, *retries, *batch, *dryRun, *showStats, *skipCheck, *saveFailed, *outPath, out, disp)
+		err := translateOne(ctx, client, root, slug, *retries, *batch, *throttle, *dryRun, *showStats, *skipCheck, *saveFailed, *outPath, out, disp)
 		if err != nil && !errors.Is(err, context.Canceled) {
 			fmt.Fprintf(disp, "%s: %v\n", slug, err)
 		}
@@ -271,6 +276,41 @@ type chatter interface {
 	chat(ctx context.Context, system, input string) (string, usage, error)
 }
 
+func throttlePause(spent time.Duration, ratio float64) time.Duration {
+	if ratio <= 0 || spent <= 0 || math.IsNaN(ratio) || math.IsInf(ratio, 0) {
+		return 0
+	}
+	pause := time.Duration(float64(spent) * ratio)
+	if pause <= 0 {
+		return 0
+	}
+	return pause
+}
+
+func throttleAfter(ctx context.Context, slug, part string, spent time.Duration, ratio float64, stderr io.Writer) error {
+	pause := throttlePause(spent, ratio)
+	if pause <= 0 || ctx.Err() != nil {
+		return nil
+	}
+	fmt.Fprintf(stderr, "%s: %s %.1fs 待機\n", slug, part, pause.Seconds())
+	return waitFn(ctx, pause)
+}
+
+var waitFn = sleepCtx
+
+var monoNow = time.Now
+
+func sleepCtx(ctx context.Context, d time.Duration) error {
+	timer := time.NewTimer(d)
+	defer timer.Stop()
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-timer.C:
+		return nil
+	}
+}
+
 func streamLog(enabled bool, w io.Writer) io.Writer {
 	if !enabled {
 		return nil
@@ -278,21 +318,21 @@ func streamLog(enabled bool, w io.Writer) io.Writer {
 	return w
 }
 
-func translateOne(ctx context.Context, client chatter, root, slug string, retries, batch int, dryRun, showStats, skipCheck, saveFailed bool, outPath string, stdout, stderr io.Writer) error {
+func translateOne(ctx context.Context, client chatter, root, slug string, retries, batch int, throttle float64, dryRun, showStats, skipCheck, saveFailed bool, outPath string, stdout, stderr io.Writer) error {
 	original := filepath.Join(root, "capabilities", "original")
 	art, err := loadArticle(original, slug)
 	if err != nil {
 		return err
 	}
-	headline, err := translateSource(ctx, client, art.headline, retries, showStats, slug, "headline", stderr)
+	headline, err := translateSource(ctx, client, art.headline, retries, throttle, showStats, slug, "headline", stderr)
 	if err != nil {
 		return err
 	}
-	summary, err := translateBlocks(ctx, client, art.summary, retries, batch, showStats, slug, "summary", stderr)
+	summary, err := translateBlocks(ctx, client, art.summary, retries, batch, throttle, showStats, slug, "summary", stderr)
 	if err != nil {
 		return err
 	}
-	body, err := translateBlocks(ctx, client, art.body, retries, batch, showStats, slug, "body", stderr)
+	body, err := translateBlocks(ctx, client, art.body, retries, batch, throttle, showStats, slug, "body", stderr)
 	if err != nil {
 		return err
 	}
@@ -339,7 +379,7 @@ func translateOne(ctx context.Context, client chatter, root, slug string, retrie
 
 // translateBlocks sends chapters together while they fit in batch runes.
 // batch <= 0 keeps one paragraph per request.
-func translateBlocks(ctx context.Context, client chatter, source string, retries, batch int, showStats bool, slug, label string, stderr io.Writer) (string, error) {
+func translateBlocks(ctx context.Context, client chatter, source string, retries, batch int, throttle float64, showStats bool, slug, label string, stderr io.Writer) (string, error) {
 	blocks := packSourceBlocks(splitSourceBlocks(source), batch)
 	if len(blocks) == 0 {
 		return "", nil
@@ -350,7 +390,7 @@ func translateBlocks(ctx context.Context, client chatter, source string, retries
 		if len(blocks) > 1 {
 			part = fmt.Sprintf("%s %d/%d", label, i+1, len(blocks))
 		}
-		text, err := translateSource(ctx, client, block.text, retries, showStats, slug, part, stderr)
+		text, err := translateSource(ctx, client, block.text, retries, throttle, showStats, slug, part, stderr)
 		if err != nil {
 			return "", err
 		}
@@ -362,7 +402,7 @@ func translateBlocks(ctx context.Context, client chatter, source string, retries
 // translateSource sends one source field as the user message. Retries cover
 // transport and API errors only. The same temperature-0 text is not retried
 // after a check failure, because plamo-translate would translate the complaint.
-func translateSource(ctx context.Context, client chatter, source string, retries int, showStats bool, slug, part string, stderr io.Writer) (string, error) {
+func translateSource(ctx context.Context, client chatter, source string, retries int, throttle float64, showStats bool, slug, part string, stderr io.Writer) (string, error) {
 	if strings.TrimSpace(source) == "" {
 		return "", nil
 	}
@@ -376,9 +416,17 @@ func translateSource(ctx context.Context, client chatter, source string, retries
 			return "", err
 		}
 		fmt.Fprintf(stderr, "%s: %s attempt %d/%d\n", slug, part, attempt, attempts)
+		start := monoNow()
 		text, stats, err := client.chat(ctx, plamoSystem, source)
+		spent := monoNow().Sub(start)
 		if showStats && (stats.InputTokens > 0 || stats.OutputTokens > 0) {
 			fmt.Fprintf(stderr, "%s: %s\n", slug, stats)
+		}
+		if ctx.Err() != nil {
+			return "", ctx.Err()
+		}
+		if sleepErr := throttleAfter(ctx, slug, part, spent, throttle, stderr); sleepErr != nil {
+			return "", sleepErr
 		}
 		if err == nil {
 			text = stripPlamoTail(text)
@@ -386,9 +434,6 @@ func translateSource(ctx context.Context, client chatter, source string, retries
 				return text, nil
 			}
 			err = fmt.Errorf("%s の訳が空", part)
-		}
-		if ctx.Err() != nil {
-			return "", ctx.Err()
 		}
 		last = err
 		fmt.Fprintf(stderr, "%s: %v\n", slug, err)

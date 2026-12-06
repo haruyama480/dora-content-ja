@@ -26,7 +26,7 @@ capabilities/ja/<slug>/index.md
 - 本文はです・ます調にする。見出しと箇条書きは、体言止めか「する」形でよい。
 - 英語の名詞や動詞を助詞でつながない。`qualityは`、`drivesする`、`basedしている` は使わない。
 - 訳す対象は `headline`、`summary`、見出し、本文、表のセル、画像の alt とする。`title`、`slug`、日付、`draft`、`core`、`category`、URL、パスは訳さない。
-- 見出しの階層、順序、個数は原文と揃える。リスト、リンク先、画像パスも変えない。ケイパビリティへのリンクの表示文字は、英語の `title` のままにする。
+- 見出しの階層、順序、個数は原文と揃える。リスト、リンク先、画像パスも変えない。
 - 英語のまま残すのは、次のものだけである。人名、製品名、ツール名、コマンド、識別子。公式の日本語名がない書籍・コース・記事のタイトル。用語集で「英語のまま」とした語。図の中の文字。
 - それ以外の専門語は [capabilities/GLOSSARY.md](capabilities/GLOSSARY.md) の日本語を使う。表にない語は、記事を書く前に表へ足す。記事ごとに別の訳語を作らない。
 - 原文にない説明、訳注、未訳である旨を本文に書かない。出典の引用は、各日本語ファイルの先頭に置く。
@@ -47,7 +47,6 @@ capabilities/ja/<slug>/index.md
 | `undertaken only grudgingly` を「しぶしぶ引き受けるだけの必要な負担」 | 仕方なく引き受ける負担 |
 | 「非難のないポストモーテム（blameless post-mortem）」 | 非難のないポストモーテム |
 | `出典: ... 原文パス: capabilities/original/...` | 上の `> **出典**` の引用。原文パスは `hugo/content/capabilities/<slug>/index.md` |
-| `[継続的インテグレーション](/capabilities/continuous-integration)` | `[Continuous integration](/capabilities/continuous-integration)`。表示がケイパビリティの title そのものなら英語のまま |
 | `[delivery process](/capabilities/deployment-automation)` を title の `Deployment automation` に替える | 表示の語は「デリバリープロセス」と訳す。リンク先の title には取り替えない |
 | `empowered` を「権限を与えられている」 | スキルと判断を発揮できる |
 | `bring the best of themselves` を「自分の最良のものを持ち込む」 | いちばん良いところを仕事に出す |
