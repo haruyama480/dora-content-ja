@@ -112,24 +112,24 @@ bannerSubtitle: "Here are some of the many resources available to help you under
     <item>
         <h3>DORAコアモデル — 概要</h3>
         <content>
-        <a href="/research/core/assets/dora-core-v2.1.0-summary.pdf" target="_blank" rel="noopener"><img src="/research/core/assets/dora-core-v2.1.0-summary.png" alt="DORAコアモデル概要図" style="max-width:120px;"></a>
+        <a href="https://dora.dev/research/core/assets/dora-core-v2.1.0-summary.pdf" target="_blank" rel="noopener"><img src="https://dora.dev/research/core/assets/dora-core-v2.1.0-summary.png" alt="DORAコアモデル概要図" style="max-width:120px;"></a>
         <p>
             DORAコアモデルにおけるケイパビリティ、メトリクス、およびアウトカムの概要。
             <br>
-            <a href="/research/core/assets/dora-core-v2.1.0-summary.png" target="_blank" rel="noopener" aria-label="DORAコアモデル概要をPNG形式でダウンロード">PNG</a> |
-            <a href="/research/core/assets/dora-core-v2.1.0-summary.pdf" target="_blank" rel="noopener" aria-label="DORAコアモデル概要をPDF形式でダウンロード">PDF</a>
+            <a href="https://dora.dev/research/core/assets/dora-core-v2.1.0-summary.png" target="_blank" rel="noopener" aria-label="DORAコアモデル概要をPNG形式でダウンロード">PNG</a> |
+            <a href="https://dora.dev/research/core/assets/dora-core-v2.1.0-summary.pdf" target="_blank" rel="noopener" aria-label="DORAコアモデル概要をPDF形式でダウンロード">PDF</a>
         </p>
         </content>
     </item>
     <item>
         <h3>DORAコアモデル — 詳細</h3>
         <content>
-        <a href="/research/core/assets/dora-core-v2.1.0-detail.pdf" target="_blank" rel="noopener"><img src="/research/core/assets/dora-core-v2.1.0-detail.png" alt="DORAコアモデル詳細図" style="max-width:120px;"></a>
+        <a href="https://dora.dev/research/core/assets/dora-core-v2.1.0-detail.pdf" target="_blank" rel="noopener"><img src="https://dora.dev/research/core/assets/dora-core-v2.1.0-detail.png" alt="DORAコアモデル詳細図" style="max-width:120px;"></a>
         <p>
             DORAコアモデルにおけるケイパビリティ、メトリクス、アウトカム、およびそれらの関係性の詳細図。
             <br>
-            <a href="/research/core/assets/dora-core-v2.1.0-detail.png" target="_blank" rel="noopener" aria-label="DORAコアモデル詳細をPNG形式でダウンロード">PNG</a> |
-            <a href="/research/core/assets/dora-core-v2.1.0-detail.pdf" target="_blank" rel="noopener" aria-label="DORAコアモデル詳細をPDF形式でダウンロード">PDF</a>
+            <a href="https://dora.dev/research/core/assets/dora-core-v2.1.0-detail.png" target="_blank" rel="noopener" aria-label="DORAコアモデル詳細をPNG形式でダウンロード">PNG</a> |
+            <a href="https://dora.dev/research/core/assets/dora-core-v2.1.0-detail.pdf" target="_blank" rel="noopener" aria-label="DORAコアモデル詳細をPDF形式でダウンロード">PDF</a>
         </p>
         </content>
     </item>
