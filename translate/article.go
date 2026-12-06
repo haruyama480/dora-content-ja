@@ -339,7 +339,7 @@ func joinSourceBlocks(blocks []sourceBlock, parts []string) string {
 }
 
 func listSlugs(root string) ([]string, error) {
-	entries, err := os.ReadDir(filepath.Join(root, "capabilities", "original"))
+	entries, err := os.ReadDir(filepath.Join(root, "original", "capabilities"))
 	if err != nil {
 		return nil, err
 	}
@@ -360,7 +360,7 @@ func findRoot(start string) (string, error) {
 	}
 	for {
 		policy := filepath.Join(dir, "TRANSLATION_POLICY.md")
-		original := filepath.Join(dir, "capabilities", "original")
+		original := filepath.Join(dir, "original", "capabilities")
 		if exists(policy) && exists(original) {
 			return dir, nil
 		}

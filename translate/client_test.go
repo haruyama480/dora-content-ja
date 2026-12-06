@@ -188,7 +188,7 @@ func TestSaveFailedSeveralSlugs(t *testing.T) {
 		if !strings.Contains(string(body), "これは訳ではない") {
 			t.Fatalf("%s saved = %q", slug, body)
 		}
-		if _, err := os.Stat(filepath.Join(root, "capabilities", "ja", slug, "index.md")); !os.IsNotExist(err) {
+		if _, err := os.Stat(filepath.Join(root, "ja", "capabilities", slug, "index.md")); !os.IsNotExist(err) {
 			t.Fatalf("%s の index.md を書いた: %v", slug, err)
 		}
 	}
@@ -227,7 +227,7 @@ func TestSaveFailedSeveralSlugs(t *testing.T) {
 
 func writeFixture(t *testing.T, root, slug string) {
 	t.Helper()
-	dir := filepath.Join(root, "capabilities", "original", slug)
+	dir := filepath.Join(root, "original", "capabilities", slug)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -257,7 +257,7 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 	if !strings.Contains(string(first), "これは訳ではない") {
 		t.Fatalf("saved = %q", first)
 	}
-	art, err := loadArticle(filepath.Join(root, "capabilities", "original"), "version-control")
+	art, err := loadArticle(filepath.Join(root, "original", "capabilities"), "version-control")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -555,7 +555,7 @@ func TestTranslateOneRetriesTransportOnly(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	art, err := loadArticle(filepath.Join(root, "capabilities", "original"), "version-control")
+	art, err := loadArticle(filepath.Join(root, "original", "capabilities"), "version-control")
 	if err != nil {
 		t.Fatal(err)
 	}

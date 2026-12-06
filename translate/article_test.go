@@ -32,7 +32,7 @@ func TestLoadAllOriginals(t *testing.T) {
 		t.Fatalf("slugs = %d, want 34", len(slugs))
 	}
 	for _, slug := range slugs {
-		art, err := loadArticle(filepath.Join(root, "capabilities", "original"), slug)
+		art, err := loadArticle(filepath.Join(root, "original", "capabilities"), slug)
 		if err != nil {
 			t.Errorf("%s: %v", slug, err)
 			continue
@@ -53,7 +53,7 @@ func TestFrontMatterKeepsUntouchedFields(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, slug := range slugs {
-		art, err := loadArticle(filepath.Join(root, "capabilities", "original"), slug)
+		art, err := loadArticle(filepath.Join(root, "original", "capabilities"), slug)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -313,7 +313,7 @@ func TestSplitSourceBlocks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	original := filepath.Join(root, "capabilities", "original")
+	original := filepath.Join(root, "original", "capabilities")
 	for _, slug := range slugs {
 		art, err := loadArticle(original, slug)
 		if err != nil {
@@ -415,7 +415,7 @@ func TestPackChaptersRespectsLimit(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	original := filepath.Join(root, "capabilities", "original")
+	original := filepath.Join(root, "original", "capabilities")
 	for _, limit := range []int{0, 500, 2000, 10000} {
 		for _, slug := range slugs {
 			art, err := loadArticle(original, slug)

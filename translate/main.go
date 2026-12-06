@@ -78,7 +78,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	reasoning := fs.String("reasoning", "", "chat_template_kwargs の reasoning_effort。空なら送らない")
 	retries := fs.Int("retries", 2, "通信に失敗したときのやり直し回数")
 	dryRun := fs.Bool("dry-run", false, "ファイルへ書かず標準出力へ出す")
-	outPath := fs.String("out", "", "成功した訳の出力先ディレクトリ。ファイルは <slug>-<番号>.md。省略時は capabilities/ja/<slug>/index.md")
+	outPath := fs.String("out", "", "成功した訳の出力先ディレクトリ。ファイルは <slug>-<番号>.md。省略時は ja/capabilities/<slug>/index.md")
 	failOut := fs.String("fail-out", "", "検査に落ちた訳の出力先ディレクトリ。ファイルは <slug>-<番号>.md。省略時は書かない")
 	skipCheck := fs.Bool("skip-check", false, "検査をしない")
 	showStream := fs.Bool("stream", true, "記事ごとに1行で thinking と output を標準エラーへ出す。端末では古い文字を消して1行に保つ。止めるときは -stream=false")
@@ -87,7 +87,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 	list := fs.Bool("list", false, "記事の slug を一覧する")
 	rootFlag := fs.String("root", "", "リポジトリのルート。省略時はカレントから探す")
 	fs.Usage = func() {
-		fmt.Fprintf(stderr, "使い方: translate [flags]\n\ncapabilities/original の headline、summary、本文を plamo-3-translate で capabilities/ja へ訳す。\n先に blum8 の mlx_lm.server をローカルへポートフォワードする。\n\n")
+		fmt.Fprintf(stderr, "使い方: translate [flags]\n\noriginal/capabilities の headline、summary、本文を plamo-3-translate で ja/capabilities へ訳す。\n先に blum8 の mlx_lm.server をローカルへポートフォワードする。\n\n")
 		fs.PrintDefaults()
 	}
 	if err := fs.Parse(args); err != nil {
@@ -329,7 +329,7 @@ func streamLog(enabled bool, w io.Writer) io.Writer {
 }
 
 func translateOne(ctx context.Context, client chatter, root, slug string, retries, batch int, throttle float64, dryRun, showStats, skipCheck bool, outPath, failOut string, stdout, stderr io.Writer) error {
-	original := filepath.Join(root, "capabilities", "original")
+	original := filepath.Join(root, "original", "capabilities")
 	art, err := loadArticle(original, slug)
 	if err != nil {
 		return err
@@ -379,7 +379,7 @@ func translateOne(ctx context.Context, client chatter, root, slug string, retrie
 	if outPath != "" {
 		return writeOut("-out", outPath, slug, rendered, stderr)
 	}
-	dest := filepath.Join(root, "capabilities", "ja", slug, "index.md")
+	dest := filepath.Join(root, "ja", "capabilities", slug, "index.md")
 	if err := writeAtomic(dest, rendered); err != nil {
 		return err
 	}
