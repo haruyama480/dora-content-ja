@@ -14,11 +14,6 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-type capTitle struct {
-	slug  string
-	title string
-}
-
 type article struct {
 	slug     string
 	headline string
@@ -27,33 +22,16 @@ type article struct {
 	front    []byte
 }
 
-func loadCorpus(root string) (policy, glossary string, titles []capTitle, err error) {
+func loadCorpus(root string) (policy, glossary string, err error) {
 	policyBytes, err := os.ReadFile(filepath.Join(root, "TRANSLATION_POLICY.md"))
 	if err != nil {
-		return "", "", nil, err
+		return "", "", err
 	}
 	glossaryBytes, err := os.ReadFile(filepath.Join(root, "capabilities", "GLOSSARY.md"))
 	if err != nil {
-		return "", "", nil, err
+		return "", "", err
 	}
-	original := filepath.Join(root, "capabilities", "original")
-	entries, err := os.ReadDir(original)
-	if err != nil {
-		return "", "", nil, err
-	}
-	for _, entry := range entries {
-		if !entry.IsDir() {
-			continue
-		}
-		slug := entry.Name()
-		art, err := loadArticle(original, slug)
-		if err != nil {
-			return "", "", nil, err
-		}
-		titles = append(titles, capTitle{slug: slug, title: artTitle(art.front)})
-	}
-	sort.Slice(titles, func(i, j int) bool { return titles[i].slug < titles[j].slug })
-	return string(policyBytes), string(glossaryBytes), titles, nil
+	return string(policyBytes), string(glossaryBytes), nil
 }
 
 func artTitle(front []byte) string {
@@ -576,7 +554,7 @@ func translatable(summary, body string) string {
 	return strings.Trim(summary, "\n") + "\n\n" + strings.Trim(body, "\n")
 }
 
-func checkTranslation(src article, headline, summary, body string, titles map[string]string) []string {
+func checkTranslation(src article, headline, summary, body string) []string {
 	var problems []string
 	if !hasKana(headline) {
 		problems = append(problems, "headline にひらがなまたはカタカナがない")
@@ -603,7 +581,6 @@ func checkTranslation(src article, headline, summary, body string, titles map[st
 	problems = append(problems, diffSeq("HTML の href", htmlAttrs(srcText, "href"), htmlAttrs(dstText, "href"))...)
 	problems = append(problems, diffSeq("HTML の src", htmlAttrs(srcText, "src"), htmlAttrs(dstText, "src"))...)
 	problems = append(problems, diffSeq("HTML タグ", htmlTagNames(srcText), htmlTagNames(dstText))...)
-	problems = append(problems, titleLinkProblems(srcLinks, dstLinks, titles)...)
 	return compact(problems)
 }
 
@@ -981,79 +958,4 @@ func parseMDDest(s string, bracket int) (text, dest string, next int, ok bool) {
 		dest = strings.TrimSpace(dest[:sp])
 	}
 	return text, dest, rest + end + 1, true
-}
-
-func titleLinkProblems(src, dst []mdLink, titles map[string]string) []string {
-	type needed struct {
-		dest  string
-		title string
-		count int
-	}
-	var needs []needed
-	index := map[string]int{}
-	for _, link := range src {
-		title, ok := capabilityTitle(link, titles)
-		if !ok || !strings.EqualFold(normSpace(link.text), normSpace(title)) {
-			continue
-		}
-		if i, ok := index[link.dest]; ok {
-			needs[i].count++
-			continue
-		}
-		index[link.dest] = len(needs)
-		needs = append(needs, needed{dest: link.dest, title: title, count: 1})
-	}
-	have := map[string]int{}
-	for _, link := range dst {
-		title, ok := capabilityTitle(link, titles)
-		if !ok || normSpace(link.text) != normSpace(title) {
-			continue
-		}
-		have[link.dest]++
-	}
-	var problems []string
-	for _, n := range needs {
-		if have[n.dest] < n.count {
-			problems = append(problems, fmt.Sprintf("リンク表示を title のままにする: [%s](%s)", n.title, n.dest))
-		}
-	}
-	return problems
-}
-
-func capabilityTitle(link mdLink, titles map[string]string) (string, bool) {
-	slug, ok := capabilitySlug(link.dest)
-	if !ok {
-		return "", false
-	}
-	title, ok := titles[slug]
-	return title, ok
-}
-
-func capabilitySlug(dest string) (string, bool) {
-	d := strings.TrimSpace(dest)
-	if i := strings.IndexAny(d, "?#"); i >= 0 {
-		d = d[:i]
-	}
-	d = strings.TrimSuffix(d, "/")
-	const prefix = "/capabilities/"
-	if !strings.HasPrefix(d, prefix) {
-		return "", false
-	}
-	slug := strings.TrimPrefix(d, prefix)
-	if slug == "" || strings.Contains(slug, "/") {
-		return "", false
-	}
-	return slug, true
-}
-
-func normSpace(s string) string {
-	return strings.Join(strings.Fields(s), " ")
-}
-
-func titleMap(titles []capTitle) map[string]string {
-	m := make(map[string]string, len(titles))
-	for _, t := range titles {
-		m[t.slug] = t.title
-	}
-	return m
 }

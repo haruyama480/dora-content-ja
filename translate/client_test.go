@@ -40,6 +40,9 @@ func TestDefaultOutputFlags(t *testing.T) {
 	if !strings.Contains(help, "-batch") || !strings.Contains(help, "-slug a,b") {
 		t.Fatalf("batch or comma slug help missing:\n%s", help)
 	}
+	if !strings.Contains(help, "-jobs") || !strings.Contains(help, "(default 1)") {
+		t.Fatalf("jobs default missing:\n%s", help)
+	}
 	if strings.Contains(help, `(default "high")`) {
 		t.Fatalf("reasoning should default empty:\n%s", help)
 	}
@@ -67,6 +70,10 @@ func TestOutFlag(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "-batch は 0 以上") {
 		t.Fatalf("negative batch: %v", err)
 	}
+	err = run(ctx, []string{"-jobs", "0", "-slug", "version-control"}, io.Discard, io.Discard)
+	if err == nil || !strings.Contains(err.Error(), "-jobs は 1 以上") {
+		t.Fatalf("jobs: %v", err)
+	}
 }
 
 func TestSaveFailedAndSkipCheck(t *testing.T) {
@@ -77,7 +84,7 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 	dir := t.TempDir()
 	out := filepath.Join(dir, "failed.md")
 	raw := &fixedChatter{text: "これは訳ではない"}
-	err = translateOne(context.Background(), raw, root, nil, "version-control", 2, 0, false, false, false, true, out, io.Discard, io.Discard)
+	err = translateOne(context.Background(), raw, root, "version-control", 2, 0, false, false, false, true, out, io.Discard, io.Discard)
 	if err == nil {
 		t.Fatal("検査落ちを成功にした")
 	}
@@ -95,7 +102,7 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 	if raw.calls != translationCalls(art) {
 		t.Fatalf("calls = %d, want %d", raw.calls, translationCalls(art))
 	}
-	err = translateOne(context.Background(), raw, root, nil, "version-control", 0, 0, false, false, false, true, out, io.Discard, io.Discard)
+	err = translateOne(context.Background(), raw, root, "version-control", 0, 0, false, false, false, true, out, io.Discard, io.Discard)
 	if err == nil {
 		t.Fatal("2回目を成功にした")
 	}
@@ -117,7 +124,7 @@ func TestSaveFailedAndSkipCheck(t *testing.T) {
 
 	parsed := &fixedChatter{text: "見出しです。<|plamo:tag|>"}
 	var stdout strings.Builder
-	err = translateOne(context.Background(), parsed, root, nil, "version-control", 2, 0, true, false, true, false, "", &stdout, io.Discard)
+	err = translateOne(context.Background(), parsed, root, "version-control", 2, 0, true, false, true, false, "", &stdout, io.Discard)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -376,7 +383,7 @@ func TestTranslateOneRetriesTransportOnly(t *testing.T) {
 	}
 	ch := &failThenChatter{fails: 1, text: "見出しです。"}
 	var stdout strings.Builder
-	err = translateOne(context.Background(), ch, root, nil, "version-control", 2, 0, true, false, true, false, "", &stdout, io.Discard)
+	err = translateOne(context.Background(), ch, root, "version-control", 2, 0, true, false, true, false, "", &stdout, io.Discard)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -385,6 +392,65 @@ func TestTranslateOneRetriesTransportOnly(t *testing.T) {
 	}
 	if !strings.Contains(stdout.String(), "見出しです。") {
 		t.Fatalf("stdout = %q", stdout.String())
+	}
+}
+
+func TestTranslateSlugsParallel(t *testing.T) {
+	started := make(chan string, 2)
+	release := make(chan struct{})
+	errCh := make(chan error, 1)
+	go func() {
+		errCh <- translateSlugs(context.Background(), []string{"a", "b"}, 2, func(ctx context.Context, slug string) error {
+			started <- slug
+			<-release
+			return nil
+		})
+	}()
+	got := map[string]bool{}
+	for i := 0; i < 2; i++ {
+		select {
+		case slug := <-started:
+			got[slug] = true
+		case <-time.After(2 * time.Second):
+			t.Fatal("2件が同時に始まらない")
+		}
+	}
+	if len(got) != 2 {
+		t.Fatalf("started = %v", got)
+	}
+	close(release)
+	if err := <-errCh; err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestTranslateSlugsStaySerialWithinLimit(t *testing.T) {
+	started := make(chan struct{}, 2)
+	release := make(chan struct{})
+	done := make(chan struct{})
+	go func() {
+		_ = translateSlugs(context.Background(), []string{"a", "b"}, 1, func(ctx context.Context, slug string) error {
+			started <- struct{}{}
+			<-release
+			return nil
+		})
+		close(done)
+	}()
+	select {
+	case <-started:
+	case <-time.After(2 * time.Second):
+		t.Fatal("1件目が始まらない")
+	}
+	select {
+	case <-started:
+		t.Fatal("jobs=1 で2件目が始まった")
+	case <-time.After(150 * time.Millisecond):
+	}
+	close(release)
+	select {
+	case <-done:
+	case <-time.After(2 * time.Second):
+		t.Fatal("終わらない")
 	}
 }
 
@@ -517,7 +583,7 @@ func TestTranslateOneDoesNotRetryAfterCancel(t *testing.T) {
 	ch := &cancelChatter{started: make(chan struct{})}
 	errCh := make(chan error, 1)
 	go func() {
-		errCh <- translateOne(ctx, ch, root, nil, "version-control", 2, 0, true, false, false, false, "", io.Discard, io.Discard)
+		errCh <- translateOne(ctx, ch, root, "version-control", 2, 0, true, false, false, false, "", io.Discard, io.Discard)
 	}()
 	select {
 	case <-ch.started:

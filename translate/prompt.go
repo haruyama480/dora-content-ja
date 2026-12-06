@@ -20,7 +20,7 @@ const outputContract = `あなたは DORA の capabilities を日本語に訳す
 
 出力は次の3つの印だけにする。印はそれぞれ行頭に置く。コードフェンス、前置き、解説、出典の引用、フロントマターは付けない。改行は \n という2文字にせず、実際の改行で書く。
 
-英文の文は残さない。英語のままにするのは、方針にある語、人名、製品名、リンクの title、書籍・コース・記事の題名だけである。Excerpted from のような地の文は訳す。technical capability は「技術的な能力」、technical practice は「技術的プラクティス」と訳し分ける。our research や our findings は「DORAの研究」「DORAの調査結果」と書く。
+英文の文は残さない。英語のままにするのは、方針にある語、人名、製品名、書籍・コース・記事の題名だけである。Excerpted from のような地の文は訳す。technical capability は「技術的な能力」、technical practice は「技術的プラクティス」と訳し分ける。our research や our findings は「DORAの研究」「DORAの調査結果」と書く。
 
 <<<HEADLINE>>>
 headline の日本語。1行。YAML の引用符は付けない。
@@ -33,17 +33,12 @@ summary の日本語。Markdown を書いてよい。YAML の | や引用符は�
 - 見出しの個数と # の段数を揃える。見出しを足さない。削らない。
 - リスト記号（- * + と番号）の種類、個数、並びを揃える。
 - Markdown のリンク先と画像パス、HTML の href と src、タグの名前と順、表の行、バッククォート内、HTML の実体参照を変えない。
-- リンク先が /capabilities/<slug> で、表示文字がその capability の title と大文字小文字を無視して一致するときは、表示を下の title の英語そのものにする。一致しない表示文字は訳す。リンク先の title に取り替えない。
 - 英語のまま残すものは、方針に書いてあるものだけである。
 `
 
-func systemPrompt(policy, glossary string, titles []capTitle) string {
+func systemPrompt(policy, glossary string) string {
 	var b strings.Builder
 	b.WriteString(outputContract)
-	b.WriteString("\nケイパビリティの title。リンク表示がこれと一致するときは、この英語のまま残す。\n")
-	for _, t := range titles {
-		fmt.Fprintf(&b, "- %s: %s\n", t.slug, t.title)
-	}
 	b.WriteString("\n===== TRANSLATION_POLICY.md =====\n")
 	b.WriteString(strings.TrimSpace(policy))
 	b.WriteString("\n\n===== capabilities/GLOSSARY.md =====\n")

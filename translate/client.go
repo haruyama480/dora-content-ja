@@ -580,6 +580,15 @@ func trimBody(b []byte) string {
 	return s
 }
 
+func (c *apiClient) withLog(w io.Writer) *apiClient {
+	next := *c
+	if w == nil {
+		w = io.Discard
+	}
+	next.log = w
+	return &next
+}
+
 func newAPIClient(endpoint, model string, maxTokens int, reasoning string, timeout time.Duration, log io.Writer) *apiClient {
 	if log == nil {
 		log = io.Discard

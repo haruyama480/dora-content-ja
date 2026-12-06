@@ -146,10 +146,6 @@ func TestCheckTranslation(t *testing.T) {
 			"<table><tr><td>One</td></tr></table>",
 		}, "\n"),
 	}
-	titles := map[string]string{
-		"continuous-integration": "Continuous integration",
-		"deployment-automation":  "Deployment automation",
-	}
 	goodBody := strings.Join([]string{
 		"[Continuous integration](/capabilities/continuous-integration) と [デリバリープロセス](/capabilities/deployment-automation) を見ます。",
 		"",
@@ -161,19 +157,19 @@ func TestCheckTranslation(t *testing.T) {
 		"",
 		"<table><tr><td>一つ</td></tr></table>",
 	}, "\n")
-	problems := checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", goodBody, titles)
+	problems := checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", goodBody)
 	if len(problems) > 0 {
 		t.Fatalf("正しい訳が落ちた: %s", strings.Join(problems, "; "))
 	}
 
-	badTitle := strings.Replace(goodBody, "[Continuous integration](/capabilities/continuous-integration)", "[継続的インテグレーション](/capabilities/continuous-integration)", 1)
-	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", badTitle, titles)
-	if !hasProblem(problems, "title") {
-		t.Fatalf("title の改変を見落とした: %v", problems)
+	translatedTitle := strings.Replace(goodBody, "[Continuous integration](/capabilities/continuous-integration)", "[継続的インテグレーション](/capabilities/continuous-integration)", 1)
+	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", translatedTitle)
+	if len(problems) > 0 {
+		t.Fatalf("リンク表示の翻訳を落とした: %s", strings.Join(problems, "; "))
 	}
 
 	badLink := strings.Replace(goodBody, "./continuous-delivery-2.png", "./missing.png", 1)
-	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", badLink, titles)
+	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", badLink)
 	if !hasProblem(problems, "画像パス") {
 		t.Fatalf("画像パスの改変を見落とした: %v", problems)
 	}
@@ -189,36 +185,29 @@ func TestCheckTranslation(t *testing.T) {
 		"",
 		"<table><tr><td>一つ</td></tr></table>",
 	}, "\n")
-	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", reordered, titles)
+	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", reordered)
 	if len(problems) > 0 {
 		t.Fatalf("リンクの並べ替えを落とした: %s", strings.Join(problems, "; "))
 	}
 
 	changed := strings.Replace(goodBody, "/capabilities/deployment-automation", "/capabilities/continuous-delivery", 1)
-	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", changed, titles)
+	problems = checkTranslation(src, "バージョン管理は再現性を保証します", "[Git](https://git-scm.com) を `main` に使います。", changed)
 	if !hasProblem(problems, "リンク先") {
 		t.Fatalf("リンク先の改変を見落とした: %v", problems)
 	}
 }
 
-func TestTitleStaysWithItsDest(t *testing.T) {
+func TestSwappedLinkTextIsAllowed(t *testing.T) {
 	src := article{
 		slug:     "version-control",
 		headline: "Version control ensures reproducibility.",
 		summary:  "See [Continuous integration](/capabilities/continuous-integration) and [Deployment automation](/capabilities/deployment-automation).",
 		body:     "Keep the history.",
 	}
-	titles := map[string]string{
-		"continuous-integration": "Continuous integration",
-		"deployment-automation":  "Deployment automation",
-	}
 	swapped := "[Deployment automation](/capabilities/continuous-integration) と [Continuous integration](/capabilities/deployment-automation) を見ます。"
-	problems := checkTranslation(src, "見出しです", swapped, "履歴を残します。", titles)
-	if hasProblem(problems, "リンク先") {
-		t.Fatalf("宛先の組は残っている: %v", problems)
-	}
-	if !hasProblem(problems, "title") {
-		t.Fatalf("入れ替わった title を見落とした: %v", problems)
+	problems := checkTranslation(src, "見出しです", swapped, "履歴を残します。")
+	if len(problems) > 0 {
+		t.Fatalf("表示を入れ替えた訳を落とした: %v", problems)
 	}
 }
 
@@ -419,12 +408,12 @@ func TestPackChaptersRespectsLimit(t *testing.T) {
 
 func TestSystemPromptIncludesPolicy(t *testing.T) {
 	root := repoRoot(t)
-	policy, glossary, titles, err := loadCorpus(root)
+	policy, glossary, err := loadCorpus(root)
 	if err != nil {
 		t.Fatal(err)
 	}
-	system := systemPrompt(policy, glossary, titles)
-	for _, needle := range []string{"してください", "継続的デリバリー", "What's next", "Version control", "<<<BODY>>>"} {
+	system := systemPrompt(policy, glossary)
+	for _, needle := range []string{"してください", "継続的デリバリー", "What's next", "<<<BODY>>>"} {
 		if !strings.Contains(system, needle) {
 			t.Errorf("system prompt に %q がない", needle)
 		}
