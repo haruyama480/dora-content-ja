@@ -33,3 +33,8 @@ hugo server --source site
 記事中の `/capabilities/...` はこのサイトの記事へ、`/research/`、`/guides/`、`/quickcheck/` などは dora.dev へリンクします。
 
 ドキュメントは Copyright 2026 Google LLC、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。日本語は原文の翻訳です。
+
+## 翻訳コマンド
+```
+go run ./translate -stats -batch 2000 -jobs 1 -throttle 0.5 -fail-out tmp/fail -slug documentation-quality
+```
