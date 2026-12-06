@@ -347,7 +347,8 @@ func checkTranslation(src article, headline, summary, body string, titles map[st
 	dstText := stripFences(translatable(summary, body))
 	srcLinks, srcImages, srcCodes := scanMarkdown(srcText)
 	dstLinks, dstImages, dstCodes := scanMarkdown(dstText)
-	problems = append(problems, diffSeq("リンク先", linkDests(srcLinks), linkDests(dstLinks))...)
+	// 文の順が変わるとリンクの並びも変わる。宛先の多重集合が同じならよい。
+	problems = append(problems, diffBag("リンク先", linkDests(srcLinks), linkDests(dstLinks))...)
 	problems = append(problems, diffSeq("画像パス", srcImages, dstImages)...)
 	problems = append(problems, diffSeq("インラインコード", srcCodes, dstCodes)...)
 	problems = append(problems, diffSeq("見出し", headingMarks(src.body), headingMarks(body))...)
@@ -358,9 +359,7 @@ func checkTranslation(src article, headline, summary, body string, titles map[st
 	problems = append(problems, diffSeq("HTML の href", htmlAttrs(srcText, "href"), htmlAttrs(dstText, "href"))...)
 	problems = append(problems, diffSeq("HTML の src", htmlAttrs(srcText, "src"), htmlAttrs(dstText, "src"))...)
 	problems = append(problems, diffSeq("HTML タグ", htmlTagNames(srcText), htmlTagNames(dstText))...)
-	if len(srcLinks) == len(dstLinks) {
-		problems = append(problems, titleLinkProblems(srcLinks, dstLinks, titles)...)
-	}
+	problems = append(problems, titleLinkProblems(srcLinks, dstLinks, titles)...)
 	return compact(problems)
 }
 
@@ -473,6 +472,73 @@ func hasKana(s string) bool {
 		}
 	}
 	return false
+}
+
+func diffBag(name string, want, got []string) []string {
+	if bagEqual(want, got) {
+		return nil
+	}
+	missing := bagSubtract(want, got)
+	extra := bagSubtract(got, want)
+	sort.Strings(missing)
+	sort.Strings(extra)
+	msg := fmt.Sprintf("%s が一致しない（原文 %d、訳 %d）", name, len(want), len(got))
+	if len(missing) > 0 {
+		msg += "。訳にない " + quoteList(missing)
+	}
+	if len(extra) > 0 {
+		msg += "。原文にない " + quoteList(extra)
+	}
+	return []string{msg}
+}
+
+func bagEqual(a, b []string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	count := make(map[string]int, len(a))
+	for _, s := range a {
+		count[s]++
+	}
+	for _, s := range b {
+		if count[s] == 0 {
+			return false
+		}
+		count[s]--
+	}
+	return true
+}
+
+func bagSubtract(a, b []string) []string {
+	count := make(map[string]int, len(b))
+	for _, s := range b {
+		count[s]++
+	}
+	var out []string
+	for _, s := range a {
+		if count[s] > 0 {
+			count[s]--
+			continue
+		}
+		out = append(out, s)
+	}
+	return out
+}
+
+func quoteList(items []string) string {
+	limit := len(items)
+	if limit > 3 {
+		limit = 3
+	}
+	parts := make([]string, limit)
+	for i := 0; i < limit; i++ {
+		parts[i] = fmt.Sprintf("%q", shorten(items[i]))
+	}
+	s := strings.Join(parts, "、")
+	if len(items) > limit {
+		s += fmt.Sprintf(" ほか %d", len(items)-limit)
+	}
+	return s
 }
 
 func diffSeq(name string, want, got []string) []string {
@@ -674,24 +740,49 @@ func parseMDDest(s string, bracket int) (text, dest string, next int, ok bool) {
 }
 
 func titleLinkProblems(src, dst []mdLink, titles map[string]string) []string {
+	type needed struct {
+		dest  string
+		title string
+		count int
+	}
+	var needs []needed
+	index := map[string]int{}
+	for _, link := range src {
+		title, ok := capabilityTitle(link, titles)
+		if !ok || !strings.EqualFold(normSpace(link.text), normSpace(title)) {
+			continue
+		}
+		if i, ok := index[link.dest]; ok {
+			needs[i].count++
+			continue
+		}
+		index[link.dest] = len(needs)
+		needs = append(needs, needed{dest: link.dest, title: title, count: 1})
+	}
+	have := map[string]int{}
+	for _, link := range dst {
+		title, ok := capabilityTitle(link, titles)
+		if !ok || normSpace(link.text) != normSpace(title) {
+			continue
+		}
+		have[link.dest]++
+	}
 	var problems []string
-	for i, link := range src {
-		slug, ok := capabilitySlug(link.dest)
-		if !ok {
-			continue
-		}
-		title, ok := titles[slug]
-		if !ok {
-			continue
-		}
-		if !strings.EqualFold(normSpace(link.text), normSpace(title)) {
-			continue
-		}
-		if normSpace(dst[i].text) != normSpace(title) {
-			problems = append(problems, fmt.Sprintf("リンク表示を title のままにする: [%s](%s)", title, link.dest))
+	for _, n := range needs {
+		if have[n.dest] < n.count {
+			problems = append(problems, fmt.Sprintf("リンク表示を title のままにする: [%s](%s)", n.title, n.dest))
 		}
 	}
 	return problems
+}
+
+func capabilityTitle(link mdLink, titles map[string]string) (string, bool) {
+	slug, ok := capabilitySlug(link.dest)
+	if !ok {
+		return "", false
+	}
+	title, ok := titles[slug]
+	return title, ok
 }
 
 func capabilitySlug(dest string) (string, bool) {
