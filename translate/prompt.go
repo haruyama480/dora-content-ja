@@ -5,9 +5,16 @@ import (
 	"strings"
 )
 
-// plamoSystem is the system message for plamo-3-translate. The model translates
-// the user message and does not follow instructions. No newline follows "---".
-const plamoSystem = "[plamo-translate]\ntarget_lang=ja\nform=plain\n---"
+// plamoSystem is the system message for plamo-3-translate. Glossary lines set
+// terms. Text after "---" is context, not source text to translate.
+const plamoSystem = "[plamo-translate]\n" +
+	"target_lang=ja\n" +
+	"form=plain\n" +
+	"glossary=research program => 研究プログラム\n" +
+	"glossary=our research program => DORAの研究プログラム\n" +
+	"glossary=Explore our DevOps => DORAの\n" +
+	"---\n" +
+	"Markdown article. Keep each list marker on the same line as the words that follow it. Never leave \"-\", \"*\", \"+\", or a numbered marker alone on its own line. \"Explore our DevOps\" followed by a linked \"research program\" is DORAの研究プログラム, not 当社の DevOps or リサーチプログラム."
 
 // plamoStop cuts the tags the model emits after a translation.
 var plamoStop = []string{"<|plamo:tag|>", "<|plamo:bos|>"}

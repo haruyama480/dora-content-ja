@@ -584,11 +584,22 @@ func checkTranslation(src article, headline, summary, body string) []string {
 	return compact(problems)
 }
 
-// unescapeBreaks turns a model that wrote the two characters \ and n into real line breaks.
+// bareListMarker is a list marker with nothing after it. CommonMark needs one
+// space after the marker, and the model often leaves that line blank once the
+// English verb moves onto the following line.
+var bareListMarker = regexp.MustCompile(`^[ \t]*([-*+]|[0-9]+\.)$`)
+
+// trimLineSpaces drops trailing spaces. A marker-only line keeps one space so
+// it remains a list item after the trim.
 func trimLineSpaces(s string) string {
 	lines := strings.Split(s, "\n")
 	for i, line := range lines {
-		lines[i] = strings.TrimRight(line, " \t")
+		trimmed := strings.TrimRight(line, " \t")
+		if bareListMarker.MatchString(trimmed) {
+			lines[i] = trimmed + " "
+			continue
+		}
+		lines[i] = trimmed
 	}
 	return strings.Trim(strings.Join(lines, "\n"), "\n")
 }
@@ -809,7 +820,7 @@ func shorten(s string) string {
 
 var (
 	headingRE = regexp.MustCompile(`(?m)^(#{1,6})[ \t]+\S`)
-	listRE    = regexp.MustCompile(`(?m)^[ \t]*([-*+]|[0-9]+\.)[ \t]+`)
+	listRE    = regexp.MustCompile(`(?m)^[ \t]*([-*+]|[0-9]+\.)(?:[ \t]+|$)`)
 	tableRE   = regexp.MustCompile(`(?m)^[ \t]*\|`)
 	hrefRE    = regexp.MustCompile(`(?i)(?:^|[\s<])href\s*=\s*["']([^"']+)["']`)
 	srcAttrRE = regexp.MustCompile(`(?i)(?:^|[\s<])src\s*=\s*["']([^"']+)["']`)

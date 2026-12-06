@@ -197,6 +197,45 @@ func TestCheckTranslation(t *testing.T) {
 	}
 }
 
+func TestBareListMarkerStillCounts(t *testing.T) {
+	src := article{
+		slug:     "job-satisfaction",
+		headline: "Know why the work matters.",
+		summary:  "People do their best work.",
+		body: strings.Join([]string{
+			"## What's next",
+			"",
+			"-   Take the",
+			"    [DORA quick check](/quickcheck/)",
+			"    to compare.",
+		}, "\n"),
+	}
+	body := trimLineSpaces(strings.Join([]string{
+		"## 次のステップ",
+		"",
+		"-",
+		"    [DORAクイックチェック](/quickcheck/)",
+		"    を受けて比べます。",
+	}, "\n"))
+	if !strings.Contains(body, "- \n") {
+		t.Fatalf("marker lost its space: %q", body)
+	}
+	spaced := trimLineSpaces("-   \n    [DORAクイックチェック](/quickcheck/)")
+	if !strings.HasPrefix(spaced, "- ") {
+		t.Fatalf("spaced marker collapsed: %q", spaced)
+	}
+	if trimLineSpaces("- 項目   ") != "- 項目" {
+		t.Fatal("本文の行末空白が残った")
+	}
+	if len(listMarkers("---\n***\n")) != 0 {
+		t.Fatal("水平線をリスト記号にした")
+	}
+	problems := checkTranslation(src, "仕事の意味を知る。", "力を発揮します。", body)
+	if len(problems) > 0 {
+		t.Fatalf("記号だけの箇条書きを落とした: %s", strings.Join(problems, "; "))
+	}
+}
+
 func TestSwappedLinkTextIsAllowed(t *testing.T) {
 	src := article{
 		slug:     "version-control",
